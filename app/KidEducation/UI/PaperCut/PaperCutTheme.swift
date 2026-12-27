@@ -25,7 +25,9 @@ enum PaperCutTheme {
     /// 地圖的三層山丘。
     static let hillBack = Color(hex: 0xCFE3A2)
     static let hillMiddle = Color(hex: 0xB7D584)
-    static let hillFront = Color(hex: 0xA6CB72)
+    static let hillFront = Color(hex: 0xAED07A)
+    /// 站牌外框：比一般卡片深，對三層山丘都有 3:1。
+    static let signEdge = Color(hex: 0x6B6455)
     /// 遊戲畫面的山丘：亮橘、草綠按鈕的外框對它們至少 3:1，不要再加深。
     static let hillPale = Color(hex: 0xE4EDC4)
     static let hillPaleFront = Color(hex: 0xDBE8B4)

@@ -31,10 +31,12 @@ struct PaperButtonStyle<S: InsettableShape>: ButtonStyle {
     var edge: Color = PaperCutTheme.orangeEdge
     var depth: CGFloat = PaperCutTheme.buttonDepth
     var stitched = false
+    /// 標籤凸出按鈕外時，把可點範圍往上和左右擴大。
+    var touchOutset = CGSize.zero
 
     func makeBody(configuration: Configuration) -> some View {
         PaperButtonBody(configuration: configuration, shape: shape, face: face, edge: edge, depth: depth,
-                        stitched: stitched)
+                        stitched: stitched, touchOutset: touchOutset)
     }
 }
 
@@ -45,6 +47,7 @@ private struct PaperButtonBody<S: InsettableShape>: View {
     let edge: Color
     let depth: CGFloat
     let stitched: Bool
+    let touchOutset: CGSize
     @Environment(\.isEnabled) private var isEnabled
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -57,10 +60,22 @@ private struct PaperButtonBody<S: InsettableShape>: View {
                     .overlay(shape.strokeBorder(edge, lineWidth: 2))
             }
             .offset(y: sink)
-            .contentShape(shape)
+            .contentShape(TouchArea(shape: shape, outset: touchOutset))
             .compositingGroup()
             .opacity(isEnabled ? 1 : 0.5)
             .animation(reduceMotion ? nil : .easeOut(duration: 0.12), value: configuration.isPressed)
+    }
+}
+
+/// 按鈕的可點範圍：形狀本身，需要時再往上和左右擴大。
+private struct TouchArea<S: Shape>: Shape {
+    let shape: S
+    let outset: CGSize
+
+    func path(in rect: CGRect) -> Path {
+        guard outset != .zero else { return shape.path(in: rect) }
+        return Path(CGRect(x: rect.minX - outset.width, y: rect.minY - outset.height,
+                           width: rect.width + outset.width * 2, height: rect.height + outset.height))
     }
 }
 

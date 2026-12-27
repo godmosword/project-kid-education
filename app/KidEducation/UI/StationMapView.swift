@@ -67,7 +67,8 @@ struct StationMapView: View {
                     StationSign(station: station, isCurrent: station == current)
                 }
                 .buttonStyle(PaperButtonStyle(shape: RoundedRectangle(cornerRadius: Theme.cardRadius),
-                                              face: PaperCutTheme.card, edge: Theme.cardStroke))
+                                              face: PaperCutTheme.card, edge: PaperCutTheme.signEdge,
+                                              touchOutset: CGSize(width: 16, height: 22)))
                 .anchorPreference(key: SignCenters.self, value: .center) { [$0] }
                 .frame(maxWidth: .infinity, alignment: station.number.isMultiple(of: 2) ? .trailing : .leading)
                 .accessibilityLabel(station.spokenLabel)

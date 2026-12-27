@@ -15,7 +15,7 @@ struct CelebrationView: View {
     @State private var appeared = false
 
     var body: some View {
-        VStack(spacing: 16) {
+        VStack(spacing: 12) {
             Group {
                 if let mergedPlates {
                     MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final, burst: false)
@@ -34,7 +34,7 @@ struct CelebrationView: View {
                 }
             }
                 .frame(height: 140)
-                .scaleEffect(appeared && !reduceMotion ? 1 : 0.85)
+                .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
                 .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
                 .accessibilityHidden(true)
             Text("太棒了")
@@ -44,10 +44,11 @@ struct CelebrationView: View {
             HStack(spacing: 12) {
                 ForEach(0..<3, id: \.self) { index in
                     star(earned: index < stars)
-                        .scaleEffect(appeared && !reduceMotion ? 1 : 0.6)
+                        .scaleEffect(appeared || reduceMotion ? 1 : 0.6)
                         .animation(reduceMotion ? nil : .spring(duration: 0.45).delay(Double(index) * 0.08), value: appeared)
                 }
             }
+            .accessibilityElement(children: .ignore)
             .accessibilityLabel("得到 \(stars) 顆星")
             .accessibilityIdentifier("lesson.stars")
             Text(title)
@@ -58,7 +59,7 @@ struct CelebrationView: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
         // 掛在上緣的空白處，不佔高度，小螢幕才不用捲動。
-        .background(alignment: .top) { Bunting().offset(y: -10) }
+        .background(alignment: .top) { Bunting().offset(y: -8) }
         .accessibilityIdentifier("lesson.celebrate")
         .onAppear { appeared = true }
     }

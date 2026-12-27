@@ -28,7 +28,8 @@
       "trail-stitch": { "$value": "#B08968", "$description": "小路的縫線與彩旗的線（裝飾）" },
       "hill-back": { "$value": "#CFE3A2", "$description": "地圖後層山丘（裝飾）" },
       "hill-middle": { "$value": "#B7D584", "$description": "地圖中層山丘（裝飾）" },
-      "hill-front": { "$value": "#A6CB72", "$description": "地圖前層山丘（裝飾）" },
+      "hill-front": { "$value": "#AED07A", "$description": "地圖前層山丘；action 對它 3.1:1，不要再加深" },
+      "sign-edge": { "$value": "#6B6455", "$description": "地圖站牌的外框與側面；對三層山丘 3.4:1 以上" },
       "hill-pale": { "$value": "#E4EDC4", "$description": "遊戲與完成頁後層山丘；orange-edge 對它 3.2:1、ink 11.7:1" },
       "hill-pale-front": { "$value": "#DBE8B4", "$description": "遊戲與完成頁前層山丘；orange-edge 對它 3.0:1、green-edge 3.2:1，不要再加深" },
       "lighthouse": { "$value": "#D8432E", "$description": "燈塔的紅條紋（裝飾，不用來表示對錯）" }
