@@ -10,25 +10,16 @@ struct FindCarView: View {
     var body: some View {
         VStack(spacing: 16) {
             Text(store.promptText)
-                .font(.title.bold())
+                .font(PaperCutTheme.font(.title))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier("findcar.prompt")
-            Button(action: store.replay) {
-                Image(systemName: "speaker.wave.2.fill")
-                    .font(.system(size: 36, weight: .bold))
-                    .foregroundStyle(.white)
-                    .frame(width: 88, height: 88)
-                    .background(Theme.action, in: Circle())
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("再聽一次")
-            .accessibilityIdentifier("listen.play")
-            .frame(maxWidth: .infinity)
-            .overlay(alignment: .trailing) {
-                if let onMerge { mergeButton(onMerge) }
-            }
+            PaperListenButton(action: store.replay)
+                .frame(maxWidth: .infinity)
+                .overlay(alignment: .trailing) {
+                    if let onMerge { mergeButton(onMerge) }
+                }
             VStack(spacing: store.round.options.count == 3 ? 8 : 12) {
                 ForEach(store.round.options, id: \.self) { option in
                     carButton(option)
@@ -47,14 +38,12 @@ struct FindCarView: View {
         Button(action: action) {
             VStack(spacing: 2) {
                 Image(systemName: "link").font(.title2.bold())
-                Text("玩合體").font(.headline)
+                Text("玩合體").font(PaperCutTheme.font(.headline))
             }
-            .foregroundStyle(Theme.action)
             .frame(width: 84, height: 72)
-            .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
-            .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius).stroke(Theme.action, lineWidth: 2))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PaperButtonStyle(shape: RoundedRectangle(cornerRadius: Theme.cardRadius),
+                                      face: PaperCutTheme.green, edge: PaperCutTheme.greenEdge))
         .dynamicTypeSize(...DynamicTypeSize.xLarge)
         .accessibilityIdentifier("game.toMerge")
     }

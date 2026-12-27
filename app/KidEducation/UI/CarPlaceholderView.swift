@@ -12,7 +12,7 @@ struct CarPlaceholderView: View {
             carBody
                 .frame(maxWidth: .infinity, minHeight: compact ? 56 : 88)
             Text(plate)
-                .font(compact ? .title2.bold() : .title.bold())
+                .font(PaperCutTheme.font(compact ? .title2 : .title))
                 .foregroundStyle(Theme.ink)
                 .padding(.horizontal, 16)
                 .padding(.vertical, compact ? 4 : 8)
@@ -136,7 +136,7 @@ struct MergeCarPlaceholder: View {
             .frame(height: bodyHeight)
             // 車牌注音字級固定：跟著系統放大的話，「ㄨㄚ」會超出車牌。
             Text(glyph)
-                .font(.custom("PingFangTC-Semibold", fixedSize: 40))
+                .font(PaperCutTheme.fixedFont(size: 40))
                 .foregroundStyle(Theme.ink)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)

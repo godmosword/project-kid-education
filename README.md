@@ -39,6 +39,7 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 
 - **程式碼採 [MIT](LICENSE)：** `app/`、`pipeline/`、`content/schema/`、`.claude/`、`.github/`。
 - **保留所有權利，不適用 MIT：** `content/zhuyin/` 與 `content/episodes/`（教學內容）、`design/`、`docs/`。說明見 [content/LICENSE](content/LICENSE)、[design/LICENSE](design/LICENSE)、[docs/LICENSE](docs/LICENSE)。
+- **內嵌字型採 SIL OFL 1.1：** `app/KidEducation/Fonts/` 的 jf open 粉圓，全文在同一個資料夾，不適用 MIT。
 
 根目錄 [LICENSE](LICENSE) 是 MIT 全文。GitHub 會依這個檔辨識成 MIT；教學內容、設計稿與文件仍以各資料夾的 LICENSE 為準。
 

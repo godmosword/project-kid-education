@@ -166,8 +166,8 @@ struct HoldToExitButton: View {
 
     var body: some View {
         ZStack {
-            Circle().fill(Theme.surface)
-            Circle().stroke(Theme.cardStroke, lineWidth: 2)
+            PaperSheet(shape: Circle(), edge: Theme.cardStroke, depth: 3)
+            Circle().strokeBorder(Theme.cardStroke, lineWidth: 2)
             Circle()
                 .trim(from: 0, to: holding ? 1 : 0)
                 .stroke(Theme.ink, lineWidth: 4)
@@ -184,7 +184,7 @@ struct HoldToExitButton: View {
         .overlay(alignment: .topLeading) {
             if showHint {
                 Text("按住不放")
-                    .font(.headline)
+                    .font(PaperCutTheme.font(.headline))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 10).padding(.vertical, 6)
                     .background(Theme.ink, in: Capsule())

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 主要按鈕：深綠底白字，放在畫面下方拇指碰得到的地方。`secondary` 是白底綠框（例如「再說一次」）。
+/// 主要按鈕：亮橘厚紙，放在畫面下方拇指碰得到的地方。`secondary` 是草綠（例如「再玩一次」）。兩種都用深色字。
 struct PrimaryButton: View {
     let title: String
     var systemImage: String?
@@ -10,17 +10,17 @@ struct PrimaryButton: View {
     var body: some View {
         Button(action: action) {
             Label {
-                Text(title)
+                Text(title).font(PaperCutTheme.font(.title2))
             } icon: {
                 if let systemImage { Image(systemName: systemImage) }
             }
             .font(.title2.bold())
-            .foregroundStyle(secondary ? Theme.action : .white)
             .frame(maxWidth: .infinity, minHeight: Theme.touch)
-            .background(secondary ? Theme.surface : Theme.action, in: RoundedRectangle(cornerRadius: Theme.buttonRadius))
-            .overlay(RoundedRectangle(cornerRadius: Theme.buttonRadius).stroke(Theme.action, lineWidth: secondary ? 3 : 0))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PaperButtonStyle(shape: RoundedRectangle(cornerRadius: Theme.buttonRadius),
+                                      face: secondary ? PaperCutTheme.green : PaperCutTheme.orange,
+                                      edge: secondary ? PaperCutTheme.greenEdge : PaperCutTheme.orangeEdge))
+        .padding(.bottom, PaperCutTheme.buttonDepth)
     }
 }
 
@@ -32,14 +32,17 @@ enum OptionState: Equatable {
     case chosen
 }
 
-/// 卡片外框：一律有看得見的邊框；正確答案加粗；正在播聲音時換底色並加聲波圖示（不和答案混淆）。
+/// 厚卡紙卡片：一律有看得見的邊框；正確答案加粗；正在播聲音時換底色並加聲波圖示（不和答案混淆）。
 struct CardChrome: ViewModifier {
     var state: OptionState = .normal
     var isHighlighted = false
 
     func body(content: Content) -> some View {
         content
-            .background(isHighlighted ? Theme.speaking : Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+            .background {
+                PaperSheet(shape: RoundedRectangle(cornerRadius: Theme.cardRadius),
+                           face: isHighlighted ? Theme.speaking : PaperCutTheme.card, stitched: true)
+            }
             .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
                 .stroke(state == .correct ? Theme.ink : Theme.cardStroke, lineWidth: state == .correct ? 4 : 2))
             .overlay(alignment: .topTrailing) {
@@ -48,6 +51,7 @@ struct CardChrome: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
+            .compositingGroup()
             .opacity(state == .disabled ? 0.35 : 1)
     }
 }
@@ -62,7 +66,7 @@ struct OptionMark: View {
             Image(systemName: "checkmark.circle.fill").font(.title2).foregroundStyle(Theme.ink)
                 .accessibilityLabel("答案")
         case .chosen:
-            Text("你選的").font(.headline).foregroundStyle(Theme.ink)
+            Text("你選的").font(PaperCutTheme.font(.headline)).foregroundStyle(Theme.ink)
                 .padding(.horizontal, 10).padding(.vertical, 4)
                 .background(Theme.neutralRetry, in: Capsule())
         default:
@@ -86,7 +90,7 @@ struct OptionCard: View {
             VStack(spacing: 8) {
                 if option.image != nil { ArtView(key: option.image, size: 56) }
                 Text(option.label.zhHant)
-                    .font(.title2.bold())
+                    .font(PaperCutTheme.font(.title2))
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                 OptionMark(state: state)
@@ -120,9 +124,9 @@ struct SoundOptionRow: View {
                 HStack(spacing: 12) {
                     if option.image != nil { ArtView(key: option.image, size: 48) }
                     VStack(alignment: .leading, spacing: 4) {
-                        Text(option.label.zhHant).font(.title2.bold()).foregroundStyle(Theme.ink)
+                        Text(option.label.zhHant).font(PaperCutTheme.font(.title2)).foregroundStyle(Theme.ink)
                         if heard, let script = option.soundScript {
-                            Text("「\(script)」").font(.title3).foregroundStyle(Theme.ink)
+                            Text("「\(script)」").font(PaperCutTheme.font(.title3)).foregroundStyle(Theme.ink)
                         }
                     }
                     Spacer(minLength: 0)
@@ -236,11 +240,13 @@ struct SpeechBubble: View {
                     .scaleEffect(isSpeaking && !reduceMotion ? 1.08 : 1)
             }
             Text(text)
-                .font(.title2.weight(.semibold))
+                .font(PaperCutTheme.font(.title2))
                 .foregroundStyle(Theme.ink)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(16)
-                .background(Theme.surface, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
+                .background {
+                    PaperSheet(shape: RoundedRectangle(cornerRadius: Theme.cardRadius), face: PaperCutTheme.plate)
+                }
                 .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
                     .stroke(Theme.action, lineWidth: isSpeaking ? 4 : 1.5))
         }
@@ -260,12 +266,9 @@ struct IconButton: View {
         Button(action: action) {
             Image(systemName: systemImage)
                 .font(.title2)
-                .foregroundStyle(Theme.ink)
                 .frame(width: size, height: size)
-                .background(Theme.surface, in: Circle())
-                .overlay(Circle().stroke(Theme.cardStroke, lineWidth: 2))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(PaperButtonStyle(shape: Circle(), face: PaperCutTheme.card, edge: Theme.cardStroke, depth: 3))
         .accessibilityLabel(label)
     }
 }
