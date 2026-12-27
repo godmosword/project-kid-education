@@ -5,6 +5,8 @@
 
 ---
 
+> **紙雕小動物不用本檔的方向 A 模板。** 規格見 [art-spec.md](art-spec.md) 第 3.1 節；實際使用的完整提示詞在圖片入庫時登錄到 [provenance.md](provenance.md)。
+
 ## 1. 固定區塊（每次生圖必貼）
 
 **2026-10-03 Michael 已選定方向 A（扁平圓角）**，注音版全面沿用同一套筆觸、圓角外框與色票，不再混用其他畫風。參考基準圖位於 [design/art/README.md](../../design/art/README.md)。
