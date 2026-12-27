@@ -19,7 +19,8 @@ struct MergeCarsView: View {
     var body: some View {
         VStack(spacing: 0) {
             GameTopBar(current: store.phase == .celebrate ? store.roundCount : store.roundIndex,
-                       total: store.roundCount, onExit: onExit, onReplay: store.replay)
+                       total: store.roundCount, onExit: onExit,
+                       onReplay: store.phase == .celebrate ? nil : { store.replay() })
             ScrollView {
                 content
                     .padding(.horizontal, 20)

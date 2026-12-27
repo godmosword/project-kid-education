@@ -9,12 +9,15 @@ enum Flow {
     /// 啟動 App。每次都 `-resetProgress`；沒有其他參數就停在地圖。`round` 對應 Debug 的 `-round`（0 起算），只用來準備前置狀態。
     /// `episode` 對應 `-openEpisode`（例如 `st_03`），沒給就是第 1 站。
     /// `stage` 對應 `-openStage`（例如 `merge_cars`），`round` 就是該階的題號。
-    static func launch(episode: String? = nil, stage: String? = nil, round: Int? = nil) -> XCUIApplication {
+    /// `completeOthers` 對應 `-completeOthers`：其他玩法都先標成完成。
+    static func launch(episode: String? = nil, stage: String? = nil, round: Int? = nil,
+                       completeOthers: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         var arguments = ["-resetProgress"]
         if let episode { arguments += ["-openEpisode", episode] }
         if let stage { arguments += ["-openStage", stage] }
         if let round { arguments += ["-round", "\(round)"] }
+        if completeOthers { arguments.append("-completeOthers") }
         app.launchArguments = arguments
         app.launch()
         return app

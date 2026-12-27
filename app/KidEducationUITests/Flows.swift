@@ -124,14 +124,18 @@ final class FlowStationTwo: FlowTestCase {
 final class FlowStationLast: FlowTestCase {
     @MainActor
     func testFlow() {
-        let app = Flow.launch(episode: "st_03", stage: "merge_cars")
+        let app = Flow.launch(episode: "st_03", stage: "merge_cars", completeOthers: true)
         Flow.waitHittable(Flow.element(app, "merge.initial.sym_m"))
         Frames.begin()
         for (initial, final) in [("sym_m", "sym_a"), ("sym_t", "sym_i"), ("sym_g", "sym_e"), ("sym_sh", "sym_u")] {
             MergeFlow.merge(app, initial: initial, final: final)
             Frames.tap(Flow.element(app, "unit.next"))
         }
-        Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖") { Flow.element(app, "station.st_03").exists }
+        Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖，全部完成") {
+            let sign = Flow.element(app, "station.st_03")
+            let title = Flow.element(app, "stationmap.title")
+            return sign.exists && sign.label.contains("合體已完成") && title.exists && title.label == "全部完成了"
+        }
         Frames.end()
     }
 }
@@ -164,6 +168,7 @@ final class FlowFindCarCompleteHoldExit: FlowTestCase {
         playRound(app, answer: "sym_d")
         let celebrate = Flow.element(app, "lesson.celebrate")
         Frames.until("看到完成頁") { celebrate.exists && Flow.element(app, "game.playAgain").exists }
+        XCTAssertFalse(Flow.element(app, "unit.replay").exists, "完成頁沒有題目可念，不該有喇叭")
         Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
         Frames.tap(Flow.element(app, "station.ep_06"), until: "同一站接到合體") { Flow.element(app, "merge.home").exists }
         Frames.end()

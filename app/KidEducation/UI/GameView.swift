@@ -16,7 +16,8 @@ struct GameView: View {
     var body: some View {
         VStack(spacing: 0) {
             GameTopBar(current: store.phase == .celebrate ? store.roundCount : store.roundIndex,
-                       total: store.roundCount, onExit: onExit, onReplay: store.replay)
+                       total: store.roundCount, onExit: onExit,
+                       onReplay: store.phase == .celebrate ? nil : { store.replay() })
             ScrollView {
                 content
                     .padding(.horizontal, 20)
@@ -80,12 +81,12 @@ struct GameView: View {
     }
 }
 
-/// 遊戲頂列：長按離開、進度點、再念一次。一階與二階共用。
+/// 遊戲頂列：長按離開、進度點、再念一次。一階與二階共用。完成頁沒有題目可念，`onReplay` 是 nil，喇叭就不出現。
 struct GameTopBar: View {
     let current: Int
     let total: Int
     let onExit: () -> Void
-    let onReplay: () -> Void
+    let onReplay: (() -> Void)?
 
     var body: some View {
         HStack {
@@ -94,8 +95,13 @@ struct GameTopBar: View {
             Spacer()
             ProgressDots(current: current, total: max(total, 1))
             Spacer()
-            IconButton(systemImage: "speaker.wave.2.fill", label: "再念一次", action: onReplay)
-                .accessibilityIdentifier("unit.replay")
+            if let onReplay {
+                IconButton(systemImage: "speaker.wave.2.fill", label: "再念一次", action: onReplay)
+                    .accessibilityIdentifier("unit.replay")
+            } else {
+                // 留著位置，進度點才會在正中間。
+                Color.clear.frame(width: Theme.touch, height: Theme.touch)
+            }
         }
         .padding(.horizontal, 16)
         .padding(.top, 8)

@@ -48,9 +48,10 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`。
+    /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`、`-completeOthers`。
     /// `-resetProgress` 只清進度，仍停在地圖；其他三個才會跳進某一站。
     /// `-openStage merge_cars` 直接開二階，`-round` 是該階的題號（0 起算）。
+    /// `-completeOthers` 把要打開的那一階以外都標成完成，用來準備「差最後一步就全部玩完」。
     /// 舊的 `-openUnit`／`-openLesson`／`-beat`／`-unlockAll` 仍留在 Debug binary，但入口已改成車車流程。
     private func openFromLaunchArguments() {
         let arguments = ProcessInfo.processInfo.arguments
@@ -64,7 +65,11 @@ final class AppModel {
         }
         let episodeID = value("-openEpisode") ?? episodes?.index.episodes.first ?? "ep_06"
         let round = intValue("-round") ?? 0
-        if value("-openStage") == "merge_cars" {
+        let opensMerge = value("-openStage") == "merge_cars"
+        if arguments.contains("-completeOthers") {
+            completeStages(except: "\(episodeID).\(opensMerge ? "merge_cars" : "find_car")")
+        }
+        if opensMerge {
             startMergeCars(episodeID: episodeID, startRound: round)
         } else if arguments.contains("-openEpisode") || arguments.contains("-round") {
             startFindCar(episodeID: episodeID, startRound: round)
@@ -74,6 +79,15 @@ final class AppModel {
         _ = intValue("-openLesson")
         _ = intValue("-beat")
         _ = unlockAll
+    }
+
+    private func completeStages(except openID: String) {
+        for station in stations {
+            for stage in ["find_car", "merge_cars"] where stage == "find_car" || station.mergeCarsDone != nil {
+                let id = "\(station.id).\(stage)"
+                if id != openID { progress.completeStage(id, stars: 3) }
+            }
+        }
     }
     #endif
 
