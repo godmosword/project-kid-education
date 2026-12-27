@@ -81,7 +81,7 @@ struct FindCarView: View {
                 .overlay { if hinting { HintMark() } }
                 .modifier(Wobble(count: store.hintCounts[id] ?? 0))
         }
-        .buttonStyle(.plain)
+        .buttonStyle(OptionButtonStyle())
         .disabled(store.outcome != nil)
         .accessibilityLabel(name(of: id))
         .accessibilityValue(hinting ? "點這個" : "")
@@ -112,10 +112,17 @@ struct FindCarView: View {
     private func state(for id: String) -> OptionState {
         switch store.outcome {
         case .success(let selected)?:
-            return selected == id ? .correct : .normal
+            return selected == id ? .correct : .disabled
         default:
             return .normal
         }
+    }
+}
+
+/// 停用時不自動變淡。`.plain` 會把答對的卡片也一起變淡，孩子剛選對就看不清楚；要不要變淡由 `OptionState` 決定。
+private struct OptionButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.contentShape(Rectangle())
     }
 }
 
