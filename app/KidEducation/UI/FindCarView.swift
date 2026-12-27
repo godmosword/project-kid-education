@@ -5,7 +5,6 @@ struct FindCarView: View {
     let store: GameStore
     /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
     var onMerge: (() -> Void)?
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 12) {
@@ -98,9 +97,9 @@ struct FindCarView: View {
                     .frame(maxHeight: .infinity)
                     .accessibilityHidden(true)
                 Text(store.glyph(of: id))
-                    .font(PaperCutTheme.fixedFont(size: 52))
+                    .font(PaperCutTheme.fixedFont(size: 60))
                     .foregroundStyle(Theme.ink)
-                    .frame(height: 58)
+                    .frame(height: 66)
             }
             .padding(.top, 8)
             .padding(.bottom, 4)
@@ -120,9 +119,9 @@ struct FindCarView: View {
     }
 
     /// 上下兩排卡片用掉剩下的高度：扣掉題目 44、喇叭 88、間距 36、上下留白 24。
-    /// 標題會變高（大字級、語音提示）時用最小高度，小螢幕才放得下。
+    /// 缺中文語音時多一段提示，改用最小高度；小螢幕仍要捲一點。
     private func cardHeight(in height: CGFloat) -> CGFloat {
-        if typeSize.isAccessibilitySize || store.needsVoice { return Theme.optionCard }
+        if store.needsVoice { return Theme.optionCard }
         return min(max((height - 192) / 2, Theme.optionCard), 200)
     }
 

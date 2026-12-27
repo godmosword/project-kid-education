@@ -40,6 +40,19 @@ struct EpisodeContentTests {
         }
     }
 
+    @Test("動物和注音不打架：ㄏ在狐狸那張，三張卡時ㄇ在貓頭鷹那張")
+    func animalPositions() throws {
+        let episodes = try RepoContent.episodes()
+        for id in episodes.index.episodes {
+            let episode = try #require(episodes.episode(id: id))
+            for round in episode.findCar.rounds {
+                let options = round.options
+                if options.contains("sym_h") { #expect(options.first == "sym_h", "\(id) \(round.id)") }
+                if options.count == 3, options.contains("sym_m") { #expect(options.last == "sym_m", "\(id) \(round.id)") }
+            }
+        }
+    }
+
     @Test("第 2 站起，合體只用這站或前面找過的注音")
     func mergeUsesTaughtSymbols() throws {
         let catalog = try RepoContent.course().catalog

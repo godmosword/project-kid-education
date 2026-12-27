@@ -25,7 +25,7 @@ enum ArtResources {
     static let runtime: Set<String> = Set(["char_diandian", "char_diandian_cheer"] + cardAnimals)
 
     /// 找注音的卡片動物，由第一張卡到第三張卡。
-    /// 「狐」是ㄏ開頭、「貓」是ㄇ開頭，內容固定把ㄏ放第一張、ㄇ放第三張，順序不要改。
+    /// 「狐」是ㄏ開頭、「貓」是ㄇ開頭，所以ㄏ一定在第一張；三張卡時ㄇ在第三張。順序不要改。
     static let cardAnimals = ["char_fox_sit", "char_bear_sit", "char_owl_sit"]
 
     /// 由共用角色渲染負責的內容 key。注音版沒有角色渲染。
