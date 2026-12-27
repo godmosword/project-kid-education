@@ -1,6 +1,6 @@
 # ㄅㄆㄇ冒險島
 
-給 3–8 歲孩子的 iOS 注音學習 App。打開 App 會看到冒險島地圖，點第 1 站（ep-6〈安安救護車〉）進入一階「聽聲音找注音」；第 1 題點卡片之前，或一階完成頁，可以按「玩合體」進入二階「兩台車車合體」。舊的 L1–L4 地圖與課堂畫面還留在程式裡，目前沒有入口。協作規則見 [AGENTS.md](AGENTS.md)，目前待辦見 [TODOS.md](TODOS.md)。
+給 3–8 歲孩子的 iOS 注音學習 App。打開 App 會看到冒險島地圖，共三站：第 1 站 ep-6、第 2 站 ㄚㄜㄧㄨ、第 3 站 ㄇㄊㄍㄕ。三站一開始就都能點、沒有上鎖，第一個還沒玩完的站標「玩這站」。每站先玩一階「聽聲音找注音」：孩子點紙雕小動物卡片選出聽到的注音。一階第 1 題點卡片之前，或一階完成頁，可以按「玩合體」進入二階：紙雕小動物拿著注音卡從左右跑來碰在一起合體。二階完成頁由三隻紙雕小動物歡呼並寫入進度，按「下一站」接著玩下一站，最後一站是「回地圖」。舊的 L1–L4 地圖與課堂畫面還留在程式裡，目前沒有入口。協作規則見 [AGENTS.md](AGENTS.md)，目前待辦見 [TODOS.md](TODOS.md)。
 
 App 顯示名稱是「ㄅㄆㄇ冒險島」。Xcode 專案、Target、Scheme 與 Swift Module 名稱是 `KidEducation`，Bundle ID 是 `com.godmosword.kideducation`。最低系統是 iOS 17，首版只做 iPhone。
 
@@ -40,6 +40,8 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 - **程式碼採 [MIT](LICENSE)：** `app/`、`pipeline/`、`content/schema/`、`.claude/`、`.github/`。
 - **保留所有權利，不適用 MIT：** `content/zhuyin/` 與 `content/episodes/`（教學內容）、`design/`、`docs/`。說明見 [content/LICENSE](content/LICENSE)、[design/LICENSE](design/LICENSE)、[docs/LICENSE](docs/LICENSE)。
 - **內嵌字型採 SIL OFL 1.1：** `app/KidEducation/Fonts/` 的 jf open 粉圓，全文在同一個資料夾，不適用 MIT。
+
+紙雕小動物插圖由 Michael 用個人帳號的 Grok 產生，已在地圖頁標示「動物插圖：Created with Grok」，條款查核紀錄見 [docs/art/provenance.md](docs/art/provenance.md)。
 
 根目錄 [LICENSE](LICENSE) 是 MIT 全文。GitHub 會依這個檔辨識成 MIT；教學內容、設計稿與文件仍以各資料夾的 LICENSE 為準。
 
