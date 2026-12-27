@@ -1,6 +1,6 @@
 {
   "kind": "episode",
-  "schema_version": "1.0.0",
+  "schema_version": "1.1.0",
   "episode_id": "ep_06",
   "source_slug": "ep-6",
   "title": "安安救護車",
@@ -190,43 +190,41 @@
       "rounds": [
         {
           "id": "r1",
-          "prompt": "word",
-          "target": "w_jiuhuche",
+          "prompt": "symbol",
+          "target": "sym_b",
           "options": [
-            "car_ambulance_anan",
-            "car_bus_blue"
+            "sym_h",
+            "sym_b"
           ]
         },
         {
           "id": "r2",
-          "prompt": "initial",
-          "target": "w_bashi",
-          "spoken_prefix": "巴士的",
+          "prompt": "symbol",
+          "target": "sym_h",
           "options": [
-            "car_bus_blue",
-            "car_tricycle",
-            "car_excavator_dongdong"
+            "sym_h",
+            "sym_d",
+            "sym_b"
           ]
         },
         {
           "id": "r3",
-          "prompt": "word",
-          "target": "w_watuji",
+          "prompt": "symbol",
+          "target": "sym_ch",
           "options": [
-            "car_excavator_dongdong",
-            "car_ambulance_anan",
-            "car_racer_red"
+            "sym_b",
+            "sym_d",
+            "sym_ch"
           ]
         },
         {
           "id": "r4",
-          "prompt": "initial",
-          "target": "w_sanlunche",
-          "spoken_prefix": "三輪車的",
+          "prompt": "symbol",
+          "target": "sym_d",
           "options": [
-            "car_tricycle",
-            "car_bus_blue",
-            "car_ambulance_anan"
+            "sym_h",
+            "sym_d",
+            "sym_ch"
           ]
         }
       ]

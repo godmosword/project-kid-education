@@ -4,7 +4,7 @@ import SwiftUI
 struct MergeCarsView: View {
     let store: MergeStore
     let onPlayAgain: () -> Void
-    /// 回一階：完成頁的「玩找車車」和長按 X 都走這裡。
+    /// 回一階：完成頁的「玩找注音」和長按 X 都走這裡。
     let onFindCar: () -> Void
     var onCelebrate: () -> Void = {}
     @Environment(\.scenePhase) private var scenePhase
@@ -88,7 +88,7 @@ struct MergeCarsView: View {
                 card(.head, store.round.initialCar, mark: store.initialSelected ? .selected : .yourTurn)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("聲母車，\(store.spokenName(of: store.round.initialCar))")
+            .accessibilityLabel("左邊的注音，\(store.spokenName(of: store.round.initialCar))")
             .accessibilityAddTraits(store.initialSelected ? .isSelected : [])
             .accessibilityIdentifier("merge.initial.\(store.round.initialCar)")
             .accessibilitySortPriority(3)
@@ -100,7 +100,7 @@ struct MergeCarsView: View {
                     .buttonStyle(.plain)
                     .disabled(store.finalsLocked)
                     .opacity(store.finalsLocked ? 0.55 : 1)
-                    .accessibilityLabel("韻母車，\(store.spokenName(of: car))")
+                    .accessibilityLabel("右邊的注音，\(store.spokenName(of: car))")
                     .accessibilityIdentifier("merge.final.\(car)")
                     .accessibilitySortPriority(Double(2 - index))
                 }
@@ -139,7 +139,7 @@ struct MergeCarsView: View {
         VStack(spacing: 8) {
             if store.phase == .celebrate {
                 CelebrationButtons(
-                    next: .init(title: "玩找車車", systemImage: "car.fill", id: "merge.toFindCar", action: onFindCar),
+                    next: .init(title: "玩找注音", systemImage: "ear.fill", id: "merge.toFindCar", action: onFindCar),
                     again: .init(title: "再玩合體", systemImage: "arrow.clockwise", id: "merge.playAgain", action: onPlayAgain)
                 )
             } else if store.canAdvance {
@@ -188,7 +188,7 @@ private struct MergeCardChrome: ViewModifier {
 }
 
 /// 次數一變就左右輕晃一次；減少動態效果時不動。
-private struct Wobble: ViewModifier {
+struct Wobble: ViewModifier {
     let count: Int
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 

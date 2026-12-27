@@ -49,6 +49,18 @@ def course_files() -> dict[str, dict]:
     }
 
 
+# ep-6 改成找注音之前的題目。`word`、`initial` 題型仍受支援，用它產生這兩種題型的正反例。
+WORD_ROUNDS = [
+    {"id": "r1", "prompt": "word", "target": "w_jiuhuche", "options": ["car_ambulance_anan", "car_bus_blue"]},
+    {"id": "r2", "prompt": "initial", "target": "w_bashi", "spoken_prefix": "巴士的",
+     "options": ["car_bus_blue", "car_tricycle", "car_excavator_dongdong"]},
+    {"id": "r3", "prompt": "word", "target": "w_watuji",
+     "options": ["car_excavator_dongdong", "car_ambulance_anan", "car_racer_red"]},
+    {"id": "r4", "prompt": "initial", "target": "w_sanlunche", "spoken_prefix": "三輪車的",
+     "options": ["car_tricycle", "car_bus_blue", "car_ambulance_anan"]},
+]
+
+
 def main() -> None:
     for child in list(FIXTURES.glob("valid/*")) + list(FIXTURES.glob("invalid/*")):
         if child.is_dir():
@@ -56,6 +68,10 @@ def main() -> None:
 
     base = course_files()
     write_case("valid", "base", base, None)
+
+    word_base = deepcopy(base)
+    word_base["ep-06.json"]["stages"]["find_car"]["rounds"] = deepcopy(WORD_ROUNDS)
+    write_case("valid", "word_rounds", word_base, None)
 
     missing = deepcopy(base)
     missing["symbols.json"]["symbols"] = missing["symbols.json"]["symbols"][:-1]
@@ -90,19 +106,29 @@ def main() -> None:
     dup["symbols.json"]["symbols"][1]["id"] = "sym_b"
     write_case("invalid", "duplicate_id", dup, ["R-DUP-ID", "R-REF"])
 
-    missing_ref = deepcopy(base)
+    missing_ref = deepcopy(word_base)
     missing_ref["ep-06.json"]["stages"]["find_car"]["rounds"][0]["target"] = "w_missing"
     write_case("invalid", "episode_missing_ref", missing_ref, ["R-EP-OPTIONS", "R-EP-REF"])
 
-    bad_options = deepcopy(base)
+    bad_options = deepcopy(word_base)
     bad_options["ep-06.json"]["stages"]["find_car"]["rounds"][0]["options"] = ["car_bus_blue", "car_tricycle"]
     write_case("invalid", "episode_bad_options", bad_options, ["R-EP-OPTIONS"])
 
-    same_initial = deepcopy(base)
+    same_initial = deepcopy(word_base)
     same_initial["ep-06.json"]["stages"]["find_car"]["rounds"][3]["options"] = [
         "car_tricycle", "car_racer_red", "car_bus_blue",
     ]
     write_case("invalid", "episode_same_initial", same_initial, ["R-EP-INITIAL"])
+
+    def symbol_case(name: str, codes: list[str], **change) -> None:
+        files = deepcopy(base)
+        files["ep-06.json"]["stages"]["find_car"]["rounds"][0].update(change)
+        write_case("invalid", f"symbol_{name}", files, codes)
+
+    symbol_case("unknown", ["R-EP-REF"], options=["sym_missing", "sym_b"])
+    symbol_case("repeated_option", ["R-EP-OPTIONS"], options=["sym_b", "sym_b"])
+    symbol_case("answer_missing", ["R-EP-OPTIONS"], options=["sym_h", "sym_d"])
+    symbol_case("spoken_prefix", ["R-CLOSED"], spoken_prefix="巴士的")
 
     glyph_tts = deepcopy(base)
     glyph_tts["ep-06.json"]["words"][0]["tts_text"] = "ㄐ"

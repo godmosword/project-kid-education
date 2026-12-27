@@ -12,15 +12,16 @@ final class ImmediateSpeaker: LineSpeaker {
 }
 
 @MainActor
-@Suite("聽聲音找車車狀態")
+@Suite("聽聲音找注音狀態")
 struct GameStoreTests {
-    private func makeStore(startRound: Int = 0) throws -> GameStore {
+    private func makeStore(startRound: Int = 0,
+                           pronunciation: any PronunciationProvider = MockPronunciationProvider()) throws -> GameStore {
         let course = try RepoContent.course()
         let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
         return GameStore(
             episode: episode,
             catalog: course.catalog,
-            pronunciation: MockPronunciationProvider(),
+            pronunciation: pronunciation,
             speaker: ImmediateSpeaker(),
             startRound: startRound
         )
@@ -38,13 +39,13 @@ struct GameStoreTests {
         let store = try makeStore()
         store.start()
         try await waitUntilUnlocked(store)
-        let answer = try #require(store.episode.answerCharacterID(for: store.round))
+        let answer = try #require(store.episode.answerOption(for: store.round))
         let wrong = try #require(store.round.options.first { $0 != answer })
         store.select(wrong)
         #expect(store.outcome == nil)
         #expect(store.wrongAttempts == 1)
         #expect(store.feedback == "再試一次")
-        #expect(store.hintCharacterID == answer)
+        #expect(store.hintOption == answer)
         #expect(!store.canAdvance)
         try await waitUntilUnlocked(store)
         store.select(answer)
@@ -54,13 +55,40 @@ struct GameStoreTests {
         #expect(store.starsEarned == 0)
     }
 
+    @Test("首播與答錯重唸都走發音來源，每次答錯都再提示一次")
+    func symbolPromptReplaysThroughPronunciation() async throws {
+        let voice = MockPronunciationProvider()
+        let store = try makeStore(pronunciation: voice)
+        #expect(store.promptText == "聽一聽，找注音")
+        store.start()
+        try await waitUntilUnlocked(store)
+        for count in 1...2 {
+            store.select("sym_h")
+            #expect(store.hintOption == "sym_b")
+            #expect(store.hintCounts["sym_b"] == count)
+            try await waitUntilUnlocked(store)
+        }
+        #expect(voice.played == Array(repeating: .symbol("sym_b"), count: 3))
+        #expect(store.learnedGlyphs == ["ㄅ", "ㄏ", "ㄔ", "ㄉ"])
+        #expect(store.spokenName(of: "sym_b") == "玻")
+    }
+
+    @Test("沒有中文語音時，題目直接寫出要找的注音")
+    func showsAnswerWithoutVoice() throws {
+        let voice = MockPronunciationProvider()
+        voice.available = false
+        let store = try makeStore(pronunciation: voice)
+        #expect(store.needsVoice)
+        #expect(store.promptText == "找出ㄅ")
+    }
+
     @Test("四題都答對後進入完成頁並給 3 顆星")
     func completesWithThreeStars() async throws {
         let store = try makeStore()
         store.start()
         for _ in 0..<store.roundCount {
             try await waitUntilUnlocked(store)
-            let answer = try #require(store.episode.answerCharacterID(for: store.round))
+            let answer = try #require(store.episode.answerOption(for: store.round))
             store.select(answer)
             store.advance()
         }
@@ -69,13 +97,13 @@ struct GameStoreTests {
         #expect(store.wrongAttempts == 0)
     }
 
-    @Test("玩合體只在第 1 題還沒點過車時出現")
+    @Test("玩合體只在第 1 題還沒點過卡片時出現")
     func untouchedOnlyBeforeFirstTap() async throws {
         let store = try makeStore()
         store.start()
         #expect(store.isUntouched)
         try await waitUntilUnlocked(store)
-        let answer = try #require(store.episode.answerCharacterID(for: store.round))
+        let answer = try #require(store.episode.answerOption(for: store.round))
         store.select(try #require(store.round.options.first { $0 != answer }))
         #expect(!store.isUntouched)
         try await waitUntilUnlocked(store)
@@ -91,7 +119,7 @@ struct GameStoreTests {
         let store = try makeStore()
         store.start()
         try await waitUntilUnlocked(store)
-        let answer = try #require(store.episode.answerCharacterID(for: store.round))
+        let answer = try #require(store.episode.answerOption(for: store.round))
         let wrong = try #require(store.round.options.first { $0 != answer })
         store.select(wrong)
         try await waitUntilUnlocked(store)
@@ -103,7 +131,7 @@ struct GameStoreTests {
         store.advance()
         for _ in 1..<store.roundCount {
             try await waitUntilUnlocked(store)
-            store.select(try #require(store.episode.answerCharacterID(for: store.round)))
+            store.select(try #require(store.episode.answerOption(for: store.round)))
             store.advance()
         }
         #expect(store.phase == .celebrate)
@@ -143,7 +171,7 @@ struct GameRestartTests {
         try await settle(old)
         if finishFirst {
             for _ in 0..<old.roundCount {
-                old.select(try #require(old.episode.answerCharacterID(for: old.round)))
+                old.select(try #require(old.episode.answerOption(for: old.round)))
                 old.advance()
                 try await settle(old)
             }
@@ -158,9 +186,8 @@ struct GameRestartTests {
         #expect(new.roundIndex == 0)
         #expect(new.phase == .play)
         try await settle(new)
-        let word = try #require(new.episode.word(id: new.round.target))
-        #expect(pronunciation.plays == [.play(.word(word.audioKey))])
-        #expect(pronunciation.events.last == .play(.word(word.audioKey)))
+        #expect(pronunciation.plays == [.play(.symbol("sym_b"))])
+        #expect(pronunciation.events.last == .play(.symbol("sym_b")))
     }
 
     private func settle(_ store: GameStore) async throws {
@@ -202,7 +229,7 @@ struct GameProgressTests {
         store.start()
         for _ in 0..<store.roundCount {
             store.pause()
-            store.select(try #require(store.episode.answerCharacterID(for: store.round)))
+            store.select(try #require(store.episode.answerOption(for: store.round)))
             store.advance()
         }
         #expect(store.phase == .celebrate)

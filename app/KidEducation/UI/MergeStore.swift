@@ -45,7 +45,7 @@ final class MergeStore {
     var progressID: String { "\(episode.episodeID).\(stageID)" }
     var syllable: EpisodeSyllable? { episode.syllable(id: round.syllable) }
     var word: EpisodeWord? { round.word.flatMap { episode.word(id: $0) } }
-    var promptText: String { "聽一聽，把車車合起來" }
+    var promptText: String { "聽一聽，把注音合起來" }
 
     /// 右邊的車由上到下。正解的位置每題輪流換，不能每次都點同一個位置。
     var finals: [String] {

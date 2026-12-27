@@ -54,7 +54,8 @@ struct GameView: View {
                 cheerText: "這一局完成了",
                 carID: store.episode.coverImage,
                 plate: store.episode.word(id: store.episode.character(id: store.episode.coverImage)?.vehicleWord ?? "")?.text
-                    ?? store.episode.title
+                    ?? store.episode.title,
+                learnedGlyphs: store.learnedGlyphs
             )
         }
     }

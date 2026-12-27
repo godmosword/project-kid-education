@@ -3,6 +3,8 @@ import Foundation
 enum FindCarPrompt: String, Codable, Hashable, Sendable {
     case word
     case initial
+    /// 聽音找注音：`target` 與 `options` 都是注音符號 id。
+    case symbol
 }
 
 struct EpisodeCharacter: Hashable, Sendable {
@@ -75,9 +77,10 @@ struct Episode: Hashable, Sendable {
     func word(id: String) -> EpisodeWord? { words.first { $0.id == id } }
     func syllable(id: String) -> EpisodeSyllable? { syllables.first { $0.id == id } }
 
-    /// 一階正解：目標詞對應的那台車。
-    func answerCharacterID(for round: FindCarRound) -> String? {
-        characters.first { $0.vehicleWord == round.target }?.id
+    /// 一階正解的選項 id：找注音就是目標注音，找車車是目標詞對應的那台車。
+    func answerOption(for round: FindCarRound) -> String? {
+        if round.prompt == .symbol { return round.target }
+        return characters.first { $0.vehicleWord == round.target }?.id
     }
 
     var imageKeys: Set<String> {
@@ -156,8 +159,8 @@ extension FindCarRound: Decodable {
         if prompt == .initial, spokenPrefix == nil {
             throw c.fail("開頭音題目要有 spoken_prefix")
         }
-        if prompt == .word, spokenPrefix != nil {
-            throw c.fail("唸詞題目不得出現 spoken_prefix")
+        if prompt != .initial, spokenPrefix != nil {
+            throw c.fail("只有開頭音題目可以有 spoken_prefix")
         }
     }
 }

@@ -22,6 +22,8 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 - `symbols.json`：21 聲母、3 介音、13 韻母、四聲與輕聲、結合韻。`tts_text` 是系統語音原型要念的字；`audio_key` 是之後預錄音檔的檔名（不含副檔名）。
 - `level_1_symbols.json`～`level_4_mixed.json`：分級課程。L1 一開始開放；其後等級的 `unlock_requires` 指向前一級 `level_id`。
 
+- `ep-06.json` 的一階題型：`symbol` 是聽音找注音（`target`、`options` 填注音符號 id）；`word`、`initial` 是找車車（`target` 填詞、`options` 填角色）。目前四題都是 `symbol`，注音選二階四題的聲母。
+
 ## 規則代號
 
 | 代號 | 意思 |
@@ -45,7 +47,7 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 | R-UNLOCK | 解鎖前置不存在或等級不對 |
 | R-LEVEL-ORDER | 不是剛好 L1–L4 且順序正確 |
 | R-EP-REF | 車車小遊戲引用了不存在的角色、詞、符號或集數 |
-| R-EP-OPTIONS | 一階選項不是 2–3 個，或正解車不在選項裡 |
+| R-EP-OPTIONS | 一階選項不是 2–3 個、有重複，或正解不在選項裡 |
 | R-EP-INITIAL | 開頭音題的干擾車和正解開頭音相同 |
 | R-EP-TTS | 詞或音節的 `tts_text` 缺少，或只是注音字形 |
 | R-EP-SPELL | 音節的 `parts` 和 `zhuyin` 不一致，或二階兩台車合起來不等於音節 |

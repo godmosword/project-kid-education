@@ -1,6 +1,6 @@
 import XCTest
 
-/// 冷啟動直接進入 ep-6 一階聽聲音找車車。
+/// 冷啟動直接進入 ep-6 一階聽聲音找注音。
 final class FlowFindCarLaunch: FlowTestCase {
     @MainActor
     func testFlow() {
@@ -8,7 +8,7 @@ final class FlowFindCarLaunch: FlowTestCase {
         let home = Flow.element(app, "findcar.home")
         Flow.waitHittable(Flow.element(app, "listen.play"))
         Frames.begin()
-        Frames.until("進入聽聲音找車車") { home.exists && Flow.element(app, "option.car_ambulance_anan").exists }
+        Frames.until("進入聽聲音找注音") { home.exists && Flow.element(app, "option.sym_b").exists }
         Frames.end()
     }
 }
@@ -21,10 +21,10 @@ final class FlowFindCarWrongThenRight: FlowTestCase {
         let play = Flow.element(app, "listen.play")
         Flow.waitHittable(play)
         Frames.begin()
-        Frames.tap(Flow.element(app, "option.car_bus_blue"), until: "看到再試一次") {
+        Frames.tap(Flow.element(app, "option.sym_h"), until: "看到再試一次") {
             Flow.element(app, "feedback").exists
         }
-        Frames.tap(Flow.element(app, "option.car_ambulance_anan"), until: "看到下一步") {
+        Frames.tap(Flow.element(app, "option.sym_b"), until: "看到下一步") {
             Flow.element(app, "unit.next").exists
         }
         Frames.end()
@@ -67,7 +67,7 @@ final class FlowMergeCarsWrongThenRight: FlowTestCase {
     }
 }
 
-/// 打完二階 4 題到完成頁，長按 X 回到找車車。
+/// 打完二階 4 題到完成頁，長按 X 回到找注音。
 final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
     @MainActor
     func testFlow() {
@@ -82,7 +82,7 @@ final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
             Flow.element(app, "lesson.celebrate").exists && Flow.element(app, "merge.playAgain").exists
         }
         Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
-        Frames.until("長按離開後回到找車車") { Flow.element(app, "findcar.home").exists }
+        Frames.until("長按離開後回到找注音") { Flow.element(app, "findcar.home").exists }
         Frames.end()
     }
 }
@@ -109,15 +109,15 @@ final class FlowFindCarCompleteHoldExit: FlowTestCase {
         let app = Flow.launch()
         Flow.waitHittable(Flow.element(app, "listen.play"))
         Frames.begin()
-        playRound(app, answer: "car_ambulance_anan")
-        playRound(app, answer: "car_bus_blue")
-        playRound(app, answer: "car_excavator_dongdong")
-        playRound(app, answer: "car_tricycle")
+        playRound(app, answer: "sym_b")
+        playRound(app, answer: "sym_h")
+        playRound(app, answer: "sym_ch")
+        playRound(app, answer: "sym_d")
         let celebrate = Flow.element(app, "lesson.celebrate")
         Frames.until("看到完成頁") { celebrate.exists && Flow.element(app, "game.playAgain").exists }
         Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
-        Frames.until("長按離開後回到找車車") {
-            Flow.element(app, "findcar.home").exists && Flow.element(app, "option.car_ambulance_anan").exists
+        Frames.until("長按離開後回到找注音") {
+            Flow.element(app, "findcar.home").exists && Flow.element(app, "option.sym_b").exists
         }
         Frames.end()
     }
@@ -131,10 +131,10 @@ final class FlowFindCarPlayAgain: FlowTestCase {
         let app = Flow.launch(round: 3)
         Flow.waitHittable(Flow.element(app, "listen.play"))
         Frames.begin()
-        playRound(app, answer: "car_tricycle")
+        playRound(app, answer: "sym_d")
         Frames.tap(Flow.element(app, "game.playAgain"), until: "回到第 1 題") {
-            // 第 1 題只有救護車和巴士兩張卡
-            Flow.element(app, "option.car_ambulance_anan").exists && !Flow.element(app, "option.car_tricycle").exists
+            // 第 1 題只有ㄏ和ㄅ兩張卡
+            Flow.element(app, "option.sym_b").exists && !Flow.element(app, "option.sym_d").exists
         }
         Frames.end()
     }

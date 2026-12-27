@@ -1,37 +1,62 @@
 import SwiftUI
 
-/// 一階：聽聲音找車車。2–3 張超大卡，只點擊。
+/// 一階：聽聲音找注音（舊題型是找車車）。2–3 張超大卡，只點擊。
 struct FindCarView: View {
     let store: GameStore
     /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
     var onMerge: (() -> Void)?
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(spacing: 16) {
-            Text(store.promptText)
-                .font(PaperCutTheme.font(.title))
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
-                .accessibilityAddTraits(.isHeader)
-                .accessibilityIdentifier("findcar.prompt")
-            PaperListenButton(action: store.replay)
+        VStack(spacing: 12) {
+            heading
+            PaperListenButton(isPlaying: store.isPlaying, action: store.replay)
                 .frame(maxWidth: .infinity)
                 .overlay(alignment: .trailing) {
                     if let onMerge { mergeButton(onMerge) }
                 }
-            VStack(spacing: store.round.options.count == 3 ? 8 : 12) {
-                ForEach(store.round.options, id: \.self) { option in
-                    carButton(option)
-                }
-            }
-            if let feedback = store.feedback {
-                SpeechBubble(text: feedback, isSpeaking: store.isPlaying)
-                    .accessibilityIdentifier("feedback")
-            }
+            options
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("findcar.home")
+    }
+
+    /// 回饋直接換掉題目文字，不另外佔位置，小螢幕也放得下（和二階一樣）。
+    @ViewBuilder private var heading: some View {
+        Text(store.feedback ?? store.promptText)
+            .font(PaperCutTheme.font(.title))
+            .foregroundStyle(Theme.ink)
+            .multilineTextAlignment(.center)
+            .frame(maxWidth: .infinity, minHeight: 44)
+            .accessibilityAddTraits(.isHeader)
+            .accessibilityIdentifier(store.feedback == nil ? "findcar.prompt" : "feedback")
+        if store.needsVoice {
+            Text("聽不到聲音？請大人在「設定」安裝中文（台灣）語音")
+                .font(PaperCutTheme.font(.body))
+                .foregroundStyle(Theme.ink)
+                .multilineTextAlignment(.center)
+        }
+    }
+
+    @ViewBuilder private var options: some View {
+        let ids = store.round.options
+        if store.round.prompt != .symbol || typeSize.isAccessibilitySize {
+            VStack(spacing: ids.count == 3 ? 8 : 12) {
+                ForEach(ids, id: \.self) { optionButton($0) }
+            }
+        } else {
+            VStack(spacing: 12) {
+                HStack(spacing: 12) {
+                    ForEach(ids.prefix(2), id: \.self) { optionButton($0) }
+                }
+                // 第三張放在下面中間，和上面的卡片一樣寬：內容區最寬 700，左右各留 20。
+                if ids.count == 3 {
+                    optionButton(ids[2])
+                        .containerRelativeFrame(.horizontal) { width, _ in (min(width, 700) - 40 - 12) / 2 }
+                }
+            }
+        }
     }
 
     private func mergeButton(_ action: @escaping () -> Void) -> some View {
@@ -48,23 +73,40 @@ struct FindCarView: View {
         .accessibilityIdentifier("game.toMerge")
     }
 
-    private func carButton(_ id: String) -> some View {
-        let character = store.episode.character(id: id)
-        let plate = store.episode.word(id: character?.vehicleWord ?? "")?.text ?? (character?.name ?? id)
-        let hinting = store.hintCharacterID == id
-        let compact = store.round.options.count == 3
+    private func optionButton(_ id: String) -> some View {
+        let hinting = store.hintOption == id
         return Button { store.select(id) } label: {
-            CarPlaceholderView(characterID: id, plate: plate, highlighted: store.selected == id && store.outcome != nil, compact: compact)
-                .frame(maxWidth: .infinity, minHeight: compact ? 112 : 168)
+            face(of: id)
                 .modifier(CardChrome(state: state(for: id), isHighlighted: store.selected == id && store.isPlaying))
-                .rotationEffect(.degrees(hinting && !reduceMotion ? 2.4 : 0))
-                .animation(hinting && !reduceMotion ? .easeInOut(duration: 0.18).repeatCount(3, autoreverses: true) : nil,
-                           value: store.hintCharacterID)
+                .overlay { if hinting { HintMark() } }
+                .modifier(Wobble(count: store.hintCounts[id] ?? 0))
         }
         .buttonStyle(.plain)
         .disabled(store.outcome != nil)
-        .accessibilityLabel(character?.name ?? plate)
+        .accessibilityLabel(name(of: id))
+        .accessibilityValue(hinting ? "點這個" : "")
         .accessibilityIdentifier("option.\(id)")
+    }
+
+    @ViewBuilder private func face(of id: String) -> some View {
+        if store.round.prompt == .symbol {
+            Text(store.glyph(of: id))
+                .font(PaperCutTheme.fixedFont(size: 72))
+                .foregroundStyle(Theme.ink)
+                .frame(maxWidth: .infinity, minHeight: Theme.optionCard)
+        } else {
+            let compact = store.round.options.count == 3
+            CarPlaceholderView(characterID: id, plate: name(of: id), highlighted: store.selected == id && store.outcome != nil,
+                               compact: compact)
+                .frame(maxWidth: .infinity, minHeight: compact ? 112 : 168)
+        }
+    }
+
+    /// 找注音唸發音字（玻），不唸字形；找車車是車牌上的詞。
+    private func name(of id: String) -> String {
+        if store.round.prompt == .symbol { return store.spokenName(of: id) }
+        let character = store.episode.character(id: id)
+        return store.episode.word(id: character?.vehicleWord ?? "")?.text ?? character?.name ?? id
     }
 
     private func state(for id: String) -> OptionState {
@@ -74,5 +116,20 @@ struct FindCarView: View {
         default:
             return .normal
         }
+    }
+}
+
+/// 答錯後指出正解：粗框加手指。不靠動畫，減少動態效果時也看得到。
+private struct HintMark: View {
+    var body: some View {
+        RoundedRectangle(cornerRadius: Theme.cardRadius)
+            .stroke(Theme.action, lineWidth: 5)
+            .overlay(alignment: .topLeading) {
+                Image(systemName: "hand.point.down.fill")
+                    .font(.system(size: 26, weight: .bold))
+                    .foregroundStyle(Theme.action)
+                    .padding(8)
+            }
+            .accessibilityHidden(true)
     }
 }

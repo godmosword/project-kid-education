@@ -15,7 +15,7 @@ struct EpisodeContentTests {
         #expect(episode.characters.count == 5)
         for round in episode.findCar.rounds {
             #expect((2...3).contains(round.options.count))
-            let answer = try #require(episode.answerCharacterID(for: round))
+            let answer = try #require(episode.answerOption(for: round))
             #expect(round.options.contains(answer))
         }
     }
@@ -26,13 +26,51 @@ struct EpisodeContentTests {
         #expect(try ContentLoader.bundledEpisodes(catalog: course.catalog) == RepoContent.episodes())
     }
 
-    @Test("開頭音題的干擾車不得和正解同一個開頭音")
-    func rejectsSharedInitialDistractor() throws {
-        var episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
-        let round = episode.findCar.rounds[3]
-        #expect(round.prompt == .initial)
-        #expect(episode.answerCharacterID(for: round) == "car_tricycle")
-        #expect(!round.options.contains("car_racer_red"))
+    @Test("一階四題是二階會用到的聲母；有ㄏ的題目，ㄏ都在第一張")
+    func findSymbolRounds() throws {
+        let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
+        let rounds = episode.findCar.rounds
+        #expect(rounds.allSatisfy { $0.prompt == .symbol })
+        #expect(rounds.map(\.target) == ["sym_b", "sym_h", "sym_ch", "sym_d"])
+        let mergeInitials = try #require(episode.mergeCars).rounds.map(\.initialCar)
+        #expect(Set(rounds.map(\.target)) == Set(mergeInitials))
+        // 第一張之後會放狐狸，「狐」是ㄏ開頭；ㄏ放在別張會把孩子引到錯的卡。
+        for round in rounds where round.options.contains("sym_h") {
+            #expect(round.options.first == "sym_h")
+        }
+    }
+
+    @Test("找注音的內容不合規則就載入失敗", arguments: [
+        (#""options": ["sym_h", "sym_b"]"#, #""options": ["sym_missing", "sym_b"]"#),
+        (#""options": ["sym_h", "sym_b"]"#, #""options": ["sym_b", "sym_b"]"#),
+        (#""options": ["sym_h", "sym_b"]"#, #""options": ["sym_h", "sym_d"]"#),
+        (#""options": ["sym_h", "sym_b"]"#, #""spoken_prefix": "巴士的", "options": ["sym_h", "sym_b"]"#),
+    ])
+    func rejectsBadSymbolRound(original: String, replacement: String) throws {
+        let catalog = try RepoContent.course().catalog
+        #expect(throws: (any Error).self) {
+            try Self.load(catalog: catalog) { $0.replacingOccurrences(of: original, with: replacement) }
+        }
+    }
+
+    @Test("舊的找車車題型仍能載入；干擾車和正解同一個開頭音就失敗")
+    func wordRoundsStillLoad() throws {
+        let catalog = try RepoContent.course().catalog
+        func load(lastOptions: [String]) throws -> EpisodeCatalog {
+            try Self.load(catalog: catalog) { json in
+                var root = try #require(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
+                var stages = try #require(root["stages"] as? [String: Any])
+                stages["find_car"] = ["rounds": [
+                    ["id": "r1", "prompt": "word", "target": "w_jiuhuche", "options": ["car_ambulance_anan", "car_bus_blue"]],
+                    ["id": "r2", "prompt": "initial", "target": "w_sanlunche", "spoken_prefix": "三輪車的", "options": lastOptions],
+                ] as [[String: Any]]]
+                root["stages"] = stages
+                return String(decoding: try JSONSerialization.data(withJSONObject: root), as: UTF8.self)
+            }
+        }
+        let episode = try #require(try load(lastOptions: ["car_tricycle", "car_bus_blue"]).episodes.first)
+        #expect(episode.answerOption(for: episode.findCar.rounds[1]) == "car_tricycle")
+        #expect(throws: ContentError.self) { try load(lastOptions: ["car_tricycle", "car_racer_red"]) }
     }
 
     @Test("二階有 4 題，第 1 題沒有干擾車，之後各一台")

@@ -224,13 +224,20 @@ enum EpisodeContractCheck {
         let roundIDs = episode.findCar.rounds.map(\.id)
         guard Set(roundIDs).count == roundIDs.count else { throw fail("\(episode.episodeID) 的題目 id 重複") }
         for round in episode.findCar.rounds {
-            guard let word = words[round.target] else { throw fail("\(round.id) 的 target 不存在") }
             guard (2...3).contains(round.options.count) else { throw fail("\(round.id) 的選項必須是 2–3 個") }
             guard Set(round.options).count == round.options.count else { throw fail("\(round.id) 的選項重複") }
+            if round.prompt == .symbol {
+                for id in [round.target] + round.options where !symbolIDs.contains(id) {
+                    throw fail("\(round.id) 引用了不存在的注音：\(id)")
+                }
+                guard round.options.contains(round.target) else { throw fail("\(round.id) 的正解注音不在選項裡") }
+                continue
+            }
+            guard let word = words[round.target] else { throw fail("\(round.id) 的 target 不存在") }
             for option in round.options where characters[option] == nil {
                 throw fail("\(round.id) 引用了不存在的車：\(option)")
             }
-            guard let answer = episode.answerCharacterID(for: round), round.options.contains(answer) else {
+            guard let answer = episode.answerOption(for: round), round.options.contains(answer) else {
                 throw fail("\(round.id) 的正解車不在選項裡")
             }
             if round.prompt == .initial {

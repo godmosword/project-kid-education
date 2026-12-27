@@ -299,6 +299,9 @@ def check_episode(doc: dict, catalog: dict | None) -> list[Issue]:
     for index, round_ in enumerate(rounds):
         path = f"$.stages.find_car.rounds[{index}]"
         target = round_.get("target")
+        if round_.get("prompt") == "symbol":
+            issues += _check_symbol_round(round_, path, symbol_ids if catalog is not None else None)
+            continue
         word = word_map.get(target)
         if word is None:
             issues.append(Issue("R-EP-REF", f"{path}.target", f"找不到詞：{target}"))
@@ -329,6 +332,23 @@ def check_episode(doc: dict, catalog: dict | None) -> list[Issue]:
             issues.append(Issue("R-CLOSED", f"{path}.spoken_prefix", "唸詞題目不得出現 spoken_prefix"))
     issues += _check_syllables(doc.get("syllables") or [], catalog)
     issues += _check_merge_cars(doc, catalog)
+    return issues
+
+
+def _check_symbol_round(round_: dict, path: str, symbol_ids: set[str] | None) -> list[Issue]:
+    """聽音找注音：target 與 options 都是注音符號 id。"""
+    issues: list[Issue] = []
+    target, options = round_.get("target"), round_.get("options") or []
+    if symbol_ids is not None:
+        missing = [item for item in dict.fromkeys([target, *options]) if item not in symbol_ids]
+        if missing:
+            issues.append(Issue("R-EP-REF", path, f"注音不存在：{'、'.join(map(str, missing))}"))
+    if not (2 <= len(options) <= 3) or len(options) != len(set(options)):
+        issues.append(Issue("R-EP-OPTIONS", f"{path}.options", "一階每題要有 2–3 個不重複選項"))
+    if target not in options:
+        issues.append(Issue("R-EP-OPTIONS", f"{path}.options", "正解的注音必須在選項中"))
+    if "spoken_prefix" in round_:
+        issues.append(Issue("R-CLOSED", f"{path}.spoken_prefix", "找注音的題目不得出現 spoken_prefix"))
     return issues
 
 
