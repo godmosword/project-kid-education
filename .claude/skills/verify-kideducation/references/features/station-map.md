@@ -21,9 +21,8 @@
 - `record --flow find-car-launch`：冷啟動、看到地圖、點第 1 站。
 - `record --flow merge-cars-next`：第 1 站二階完成頁按「下一站」，進入第 2 站。
 - `record --flow station-two`：從地圖點第 2 站，打完找注音，再合起第一題。
-- `record --flow station-last`：第 3 站合體 4 題，按「回地圖」，看得到第 3 站的合體標記變黃。
+- `record --flow station-last`：第 3 站合體 4 題，按「回地圖」，第 3 站的合體標記變黃，標題變「全部完成了」並掛彩旗。其他玩法先用 `-completeOthers` 標成完成。
 - `record --flow find-car-complete-hold-exit`：長按 X 回地圖，再點同一站接到合體。
-- `all-done`：needs-flow。
 
 ## Gotchas
 

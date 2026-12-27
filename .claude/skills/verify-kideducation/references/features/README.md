@@ -27,7 +27,7 @@
 | `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
 | `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中 |
 | `feedback` | 回饋文字（答對了！／再試一次／先點這台／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
-| `unit.replay` | 頂列再念一次 | 遊戲中與完成頁（兩階共用頂列） |
+| `unit.replay` | 頂列再念一次 | 遊戲中（兩階共用頂列）；完成頁不出現 |
 | `unit.next` | 下一個／完成 | 該題答對（或合體）後 |
 | `game.toMerge` | 玩合體 | 一階第 1 題點卡片之前（喇叭旁），以及一階完成頁 |
 | `merge.home` | 二階作答區容器 | 二階作答中（合體後仍在） |
@@ -41,7 +41,7 @@
 | `unit.exit` | 頂列的 X（長按離開） | 遊戲中與完成頁 |
 
 - 頂列的進度點沒有 identifier，只有無障礙標籤（例如「第 1 關，共 4 關」）；完成頁也還在頂列，不要拿它當「完成頁沒有點點」的反證。
-- 冷啟動證明不要用 `-round` 或 `-openStage`。`Flow.launch(episode:stage:round:)` 只能準備前置狀態。
+- 冷啟動證明不要用 `-round` 或 `-openStage`。`Flow.launch(episode:stage:round:completeOthers:)` 只能準備前置狀態。
 
 ## Full sweep
 
@@ -50,7 +50,7 @@
 | [station-map](./station-map.md) | `open-station`：打開 App → 地圖 → 點第 1 站 | 可證明：`record --flow find-car-launch` |
 | station-map | `next-station`：第 1 站二階完成頁 → 下一站 → 第 2 站 | 可證明：`record --flow merge-cars-next` |
 | station-map | `station-two`：地圖 → 第 2 站找注音 4 題 → 合體 | 可證明：`record --flow station-two` |
-| station-map | `leave-station`：最後一站合體 4 題 → 回地圖 | 可證明：`record --flow station-last` |
+| station-map | `leave-station`、`all-done`：最後一站合體 4 題 → 回地圖，全部完成 | 可證明：`record --flow station-last` |
 | [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 地圖 → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
