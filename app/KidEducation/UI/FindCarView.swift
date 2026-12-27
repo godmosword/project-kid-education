@@ -95,6 +95,7 @@ struct FindCarView: View {
                     .resizable()
                     .scaledToFit()
                     .frame(maxHeight: .infinity)
+                    .accessibilityIgnoresInvertColors()
                     .accessibilityHidden(true)
                 Text(store.glyph(of: id))
                     .font(PaperCutTheme.fixedFont(size: 60))
