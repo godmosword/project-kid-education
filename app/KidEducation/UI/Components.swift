@@ -58,6 +58,17 @@ struct CardChrome: ViewModifier {
     }
 }
 
+/// 停用時不自動變淡。`.plain` 會自己再淡一層，卡片就看不清楚；要不要變淡由各畫面決定。
+struct OptionButtonStyle: ButtonStyle {
+    /// 按住時的透明度；1 是不變。
+    var pressedOpacity: Double = 1
+
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.contentShape(Rectangle())
+            .opacity(configuration.isPressed ? pressedOpacity : 1)
+    }
+}
+
 /// 卡上的標記：✓ 只給正確答案；沒有對錯時標「你選的」。
 struct OptionMark: View {
     let state: OptionState

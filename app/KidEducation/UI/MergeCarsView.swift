@@ -70,16 +70,26 @@ struct MergeCarsView: View {
         }
     }
 
-    /// 回饋直接換掉題目文字，不另外佔位置，卡片不會跳動，小螢幕也放得下。
+    /// 回饋直接換掉題目文字，不另外佔位置，小螢幕也放得下。
+    /// 大字級的題目是兩行、回饋只有一行，所以作答中一律留著題目的高度，卡片才不會上下跳。
     private var heading: some View {
-        Text(store.feedback ?? store.promptText)
+        ZStack {
+            if !store.isMerged {
+                headingText(store.promptText).hidden().accessibilityHidden(true)
+            }
+            headingText(store.feedback ?? store.promptText)
+                .accessibilityAddTraits(.isHeader)
+                .accessibilityIdentifier(store.feedback == nil ? "merge.prompt" : "feedback")
+                .accessibilitySortPriority(5)
+        }
+    }
+
+    private func headingText(_ text: String) -> some View {
+        Text(text)
             .font(PaperCutTheme.font(.title))
             .foregroundStyle(Theme.ink)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 44)
-            .accessibilityAddTraits(.isHeader)
-            .accessibilityIdentifier(store.feedback == nil ? "merge.prompt" : "feedback")
-            .accessibilitySortPriority(5)
     }
 
     private var listenButton: some View {
@@ -100,11 +110,10 @@ struct MergeCarsView: View {
             VStack(spacing: 16) {
                 ForEach(Array(store.finals.enumerated()), id: \.element) { index, car in
                     Button { store.selectFinal(car) } label: {
-                        card(.final, car, mark: store.initialSelected ? .yourTurn : .none)
+                        card(.final, car, mark: store.finalsAreNext ? .yourTurn : .none, dimmed: store.finalsLocked)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(OptionButtonStyle(pressedOpacity: 0.8))
                     .disabled(store.finalsLocked)
-                    .opacity(store.finalsLocked ? 0.55 : 1)
                     .accessibilityLabel("右邊的注音，\(store.spokenName(of: car))")
                     .accessibilityIdentifier("merge.final.\(car)")
                     .accessibilitySortPriority(Double(2 - index))
@@ -114,12 +123,12 @@ struct MergeCarsView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func card(_ animal: MergeAnimal, _ car: String, mark: MergeCardMark) -> some View {
+    private func card(_ animal: MergeAnimal, _ car: String, mark: MergeCardMark, dimmed: Bool = false) -> some View {
         let small = typeSize.isAccessibilitySize
         return MergeAnimalFace(animal: animal, glyph: store.glyph(of: car), animalHeight: small ? 32 : 64)
             .padding(small ? 4 : 10)
             .frame(maxWidth: .infinity, minHeight: small ? 96 : Theme.optionCard)
-            .modifier(MergeCardChrome(mark: mark))
+            .modifier(MergeCardChrome(mark: mark, dimmed: dimmed))
             .modifier(Wobble(count: store.wobbles[car] ?? 0))
     }
 
@@ -135,7 +144,7 @@ struct MergeCarsView: View {
         }
         .frame(maxWidth: .infinity)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("合起來，\(store.syllable?.ttsText ?? "")")
+        .accessibilityLabel(store.resultLabel)
         .accessibilityIdentifier("merge.result")
         .accessibilityFocused($resultFocused)
     }
@@ -168,6 +177,8 @@ private enum MergeCardMark {
 /// 「輪到我」是虛線粗框加手指，「已選」是實線粗框加箭頭。兩者都不靠動畫，也不借用答對與播放中的樣式。
 private struct MergeCardChrome: ViewModifier {
     let mark: MergeCardMark
+    /// 還不能點時變淡一層。
+    var dimmed = false
 
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: Theme.cardRadius)
@@ -190,6 +201,9 @@ private struct MergeCardChrome: ViewModifier {
                 }
             }
             .compositingGroup()
+            .opacity(dimmed ? 0.55 : 1)
+            // 變淡時墊一張不透明的紙，背景的雲和山丘才不會透出來。
+            .background(PaperCutTheme.card, in: shape)
             .contentShape(shape)
     }
 }

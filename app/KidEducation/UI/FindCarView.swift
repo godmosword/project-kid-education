@@ -143,13 +143,6 @@ struct FindCarView: View {
     }
 }
 
-/// 停用時不自動變淡。`.plain` 會把答對的卡片也一起變淡，孩子剛選對就看不清楚；要不要變淡由 `OptionState` 決定。
-private struct OptionButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View {
-        configuration.label.contentShape(Rectangle())
-    }
-}
-
 /// 答錯後指出正解：粗框加手指。不靠動畫，減少動態效果時也看得到。
 private struct HintMark: View {
     var body: some View {

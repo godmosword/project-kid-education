@@ -75,11 +75,17 @@ struct MergeStoreTests {
         for car in store.finals {
             try await settle(store)
             store.selectFinal(car)
-            #expect(store.feedback == "先點這張")
+            #expect(store.feedback == "先點左邊這張")
             #expect(!store.isMerged)
         }
         #expect(store.wobbles[store.round.initialCar] == 2)
         #expect(store.wrongAttempts == 0)
+    }
+
+    @Test("合體結果唸音節，有詞就接著唸詞")
+    func resultLabelIncludesWord() throws {
+        #expect(try makeStore(startRound: 0).resultLabel == "合起來，巴。巴士")
+        #expect(try makeStore(startRound: 1).resultLabel == "合起來，車", "ㄔㄜ這題沒有詞")
     }
 
     @Test("點到干擾車算答錯，聲母車維持已選，並重唸音節")
@@ -112,6 +118,28 @@ struct MergeStoreTests {
         #expect(!store.isMerged)
         store.pause()
         #expect(!store.finalsLocked)
+    }
+
+    @Test("輪到韻母車：選了聲母車而且唸完才算，點錯重唸時先收起來")
+    func finalsAreNextOnlyWhenTappable() async throws {
+        let store = try makeStore(startRound: 1, pronunciation: HeldPronunciation())
+        store.start()
+        store.selectInitial()
+        #expect(!store.finalsAreNext)
+        store.pause()
+        #expect(store.finalsAreNext)
+        store.selectFinal(try #require(store.round.distractors.first))
+        #expect(!store.finalsAreNext)
+        store.pause()
+        #expect(store.finalsAreNext)
+    }
+
+    @Test("還沒選聲母車時，不會輪到韻母車")
+    func finalsAreNotNextBeforeInitial() async throws {
+        let store = try makeStore()
+        store.start()
+        try await settle(store)
+        #expect(!store.finalsAreNext)
     }
 
     @Test("點到干擾車的次數換成星星", arguments: [(0, 3), (1, 2), (3, 1)])

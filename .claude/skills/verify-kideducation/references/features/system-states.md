@@ -15,7 +15,7 @@
 ## Driving it with control-kideducation
 
 - `background-cover`：needs-flow。`control-kideducation` 沒有把 App 切到背景的命令，`Flows.swift` 也還沒有背景流程，所以目前自動化到不了這個畫面（2026-12-26 確認）。
-- `dynamic-type`：可證明。`control-kideducation sim text-size --size ax2`（accessibility-large）之後跑 `record --flow find-car-complete-hold-exit` 與 `merge-cars-complete-hold-exit`，錄完一定要 `sim text-size --size default` 改回來（doctor 的 text-size 會擋）。
+- `dynamic-type`：可證明。`control-kideducation sim text-size --size ax2`（accessibility-large）之後跑 `record --flow find-car-complete-hold-exit`、`merge-cars-complete-hold-exit` 與 `merge-cars-wrong-then-right`（卡片不會上下跳，只有大字級驗得到），錄完一定要 `sim text-size --size default` 改回來（doctor 的 text-size 會擋）。
 
 ## Gotchas
 
