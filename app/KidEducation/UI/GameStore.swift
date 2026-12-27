@@ -105,8 +105,9 @@ final class GameStore {
         enterRound(playAudio: true)
     }
 
+    /// 完成頁沒有題目，不重唸最後一題（和二階一樣）。
     func replay() {
-        playPrompt()
+        if phase == .play { playPrompt() }
     }
 
     func select(_ id: String) {

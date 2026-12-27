@@ -197,6 +197,31 @@ struct GameRestartTests {
         #expect(!store.inputLocked)
     }
 
+    @Test("完成頁按重聽不會再唸最後一題")
+    func replayOnCelebrateStaysQuiet() async throws {
+        let pronunciation = RecordingPronunciation()
+        let course = try RepoContent.course()
+        let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
+        let store = GameStore(episode: episode, catalog: course.catalog, pronunciation: pronunciation,
+                              speaker: ImmediateSpeaker(), startRound: episode.findCar.rounds.count - 1)
+        store.start()
+        try await settle(store)
+        store.replay()
+        try await settle(store)
+        #expect(pronunciation.plays.count == 2)
+        store.select(try #require(episode.answerOption(for: store.round)))
+        store.advance()
+        try await settle(store)
+        #expect(store.phase == .celebrate)
+        pronunciation.events = []
+
+        store.replay()
+
+        #expect(!store.isPlaying)
+        try await settle(store)
+        #expect(pronunciation.events.isEmpty)
+    }
+
     @Test("完成頁按再玩一次")
     func playAgain() async throws {
         try await check(finishFirst: true) { $0.finishGame() }

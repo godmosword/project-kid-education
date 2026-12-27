@@ -25,7 +25,7 @@ struct CelebrationView: View {
                             Text(glyph)
                                 .font(PaperCutTheme.fixedFont(size: 48))
                                 .foregroundStyle(Theme.ink)
-                                .frame(width: 68, height: 88)
+                                .frame(maxWidth: 68, minHeight: 88, maxHeight: 88)
                                 .modifier(CardChrome())
                         }
                     }

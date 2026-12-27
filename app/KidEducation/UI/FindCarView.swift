@@ -6,8 +6,6 @@ struct FindCarView: View {
     /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
     var onMerge: (() -> Void)?
 
-    @Environment(\.dynamicTypeSize) private var typeSize
-
     var body: some View {
         VStack(spacing: 12) {
             heading
@@ -41,7 +39,7 @@ struct FindCarView: View {
 
     @ViewBuilder private var options: some View {
         let ids = store.round.options
-        if store.round.prompt != .symbol || typeSize.isAccessibilitySize {
+        if store.round.prompt != .symbol {
             VStack(spacing: ids.count == 3 ? 8 : 12) {
                 ForEach(ids, id: \.self) { optionButton($0) }
             }
@@ -50,6 +48,7 @@ struct FindCarView: View {
                 HStack(spacing: 12) {
                     ForEach(ids.prefix(2), id: \.self) { optionButton($0) }
                 }
+                // 注音是固定字級，輔助使用字級也維持上二下一；改直排反而會把第三張擠出小螢幕。
                 // 第三張放在下面中間，和上面的卡片一樣寬：內容區最寬 700，左右各留 20。
                 if ids.count == 3 {
                     optionButton(ids[2])
