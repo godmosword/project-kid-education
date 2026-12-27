@@ -32,6 +32,9 @@ targets:
         TARGETED_DEVICE_FAMILY: "1"  # 首版只做 iPhone
         ENABLE_PREVIEWS: "YES"
         GENERATE_INFOPLIST_FILE: "YES"
+        # 只放 build setting 表達不了的陣列（UIAppFonts），由 Xcode 併進自動產生的 Info.plist。
+        # 不用 XcodeGen 的 info:，它會寫死版本 1.0，蓋過 MARKETING_VERSION。
+        INFOPLIST_FILE: KidEducation-Info.plist
         # XcodeGen 給 iOS app target 的預設值是 ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon。
         # 加入 KidEducation/Assets.xcassets 之後 actool 才真的跑，找不到 AppIcon 就讓 Debug／Release build 失敗。
         # 還沒有已核准的圖示；先宣告「這個 target 不指定圖示」。

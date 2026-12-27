@@ -19,9 +19,9 @@ enum Theme {
     static let islands: [Color] = [Color(hex: 0xF5B82E), Color(hex: 0x3BAA6E), Color(hex: 0xF08A3C), Color(hex: 0xA98BF0)]
     static let islandIcons = ["book.fill", "waveform", "square.grid.3x3.fill", "flag.checkered"]
 
-    /// 注音符號要走支援注音的中文字型，避免模擬器或缺字時畫成方框。
-    static func zhuyinFont(size: CGFloat, weight: Font.Weight = .bold) -> Font {
-        .custom("PingFangTC-Semibold", size: size).weight(weight)
+    /// 注音符號用 App 內嵌的粉圓，字形完整由 `FontCoverageTests` 把關。
+    static func zhuyinFont(size: CGFloat) -> Font {
+        .custom(PaperCutTheme.fontName, size: size)
     }
     static let islandNames = ["符號認讀", "聲調結合", "拼讀練習", "聽音闖關"]
 

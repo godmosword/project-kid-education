@@ -24,7 +24,7 @@ struct GameView: View {
             }
             bottomBar
         }
-        .background(Theme.bg.ignoresSafeArea())
+        .background { PaperBackground() }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.roundIndex)
         .onAppear {
             store.start()
@@ -102,7 +102,7 @@ struct GameTopBar: View {
     }
 }
 
-/// 完成頁的按鈕：上面是另一個玩法（綠底），下面是重玩（白底）。
+/// 完成頁的按鈕：上面是另一個玩法（亮橘），下面是重玩（草綠）。
 /// 出現 0.8 秒後才生效，避免連點「完成」就跳過星星。
 struct CelebrationButtons: View {
     struct Item {

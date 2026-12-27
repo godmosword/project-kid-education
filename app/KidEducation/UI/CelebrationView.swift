@@ -26,14 +26,14 @@ struct CelebrationView: View {
                 .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
                 .accessibilityHidden(true)
             Text("太棒了")
-                .font(.largeTitle.bold())
+                .font(PaperCutTheme.font(.largeTitle))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
             HStack(spacing: 12) {
                 ForEach(0..<3, id: \.self) { index in
                     Image(systemName: index < stars ? "star.fill" : "star")
                         .font(.system(size: 44))
-                        .foregroundStyle(index < stars ? Theme.accent : Theme.cardStroke)
+                        .foregroundStyle(index < stars ? PaperCutTheme.orangeEdge : Theme.cardStroke)
                         .scaleEffect(appeared && !reduceMotion ? 1 : 0.6)
                         .animation(reduceMotion ? nil : .spring(duration: 0.45).delay(Double(index) * 0.08), value: appeared)
                 }
@@ -41,7 +41,7 @@ struct CelebrationView: View {
             .accessibilityLabel("得到 \(stars) 顆星")
             .accessibilityIdentifier("lesson.stars")
             Text(title)
-                .font(.title2.bold())
+                .font(PaperCutTheme.font(.title2))
                 .foregroundStyle(Theme.ink)
             SpeechBubble(text: cheerText, showMascot: false)
         }

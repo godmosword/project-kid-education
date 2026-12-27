@@ -25,7 +25,7 @@ struct MergeCarsView: View {
             }
             bottomBar
         }
-        .background(Theme.bg.ignoresSafeArea())
+        .background { PaperBackground() }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.roundIndex)
         .onAppear {
             store.start()
@@ -68,7 +68,7 @@ struct MergeCarsView: View {
     /// 回饋直接換掉題目文字，不另外佔位置，車子不會跳動，小螢幕也放得下。
     private var heading: some View {
         Text(store.feedback ?? store.promptText)
-            .font(.title.bold())
+            .font(PaperCutTheme.font(.title))
             .foregroundStyle(Theme.ink)
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity, minHeight: 44)
@@ -78,18 +78,8 @@ struct MergeCarsView: View {
     }
 
     private var listenButton: some View {
-        Button(action: store.replay) {
-            Image(systemName: "speaker.wave.2.fill")
-                .font(.system(size: 36, weight: .bold))
-                .foregroundStyle(.white)
-                .frame(width: 88, height: 88)
-                .background(Theme.action, in: Circle())
-                .overlay(Circle().stroke(Theme.speaking, lineWidth: store.isPlaying ? 6 : 0))
-        }
-        .buttonStyle(.plain)
-        .accessibilityLabel("再聽一次")
-        .accessibilityIdentifier("listen.play")
-        .accessibilitySortPriority(4)
+        PaperListenButton(isPlaying: store.isPlaying, action: store.replay)
+            .accessibilitySortPriority(4)
     }
 
     private var cars: some View {
@@ -132,10 +122,10 @@ struct MergeCarsView: View {
         VStack(spacing: 8) {
             MergedCarsView(initial: store.glyph(of: store.round.initialCar), final: store.glyph(of: store.round.finalCar))
             Text(store.syllable?.zhuyin ?? "")
-                .font(.custom("PingFangTC-Semibold", fixedSize: 72))
+                .font(PaperCutTheme.fixedFont(size: 72))
                 .foregroundStyle(Theme.ink)
             if let word = store.word {
-                Text(word.text).font(.title.bold()).foregroundStyle(Theme.ink)
+                Text(word.text).font(PaperCutTheme.font(.title)).foregroundStyle(Theme.ink)
             }
         }
         .frame(maxWidth: .infinity)
@@ -175,7 +165,7 @@ private struct MergeCardChrome: ViewModifier {
     func body(content: Content) -> some View {
         let shape = RoundedRectangle(cornerRadius: Theme.cardRadius)
         content
-            .background(mark == .selected ? Theme.neutralRetry : Theme.surface, in: shape)
+            .background { PaperSheet(shape: shape, face: mark == .selected ? Theme.neutralRetry : PaperCutTheme.card) }
             .overlay {
                 switch mark {
                 case .none: shape.stroke(Theme.cardStroke, lineWidth: 2)
@@ -192,6 +182,7 @@ private struct MergeCardChrome: ViewModifier {
                         .accessibilityHidden(true)
                 }
             }
+            .compositingGroup()
             .contentShape(shape)
     }
 }

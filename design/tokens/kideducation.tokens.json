@@ -13,7 +13,18 @@
       "verify": { "$value": "#F08A3C", "$description": "L3 拼讀練習島（橘，舊 key 保留）；配 ink 5.6:1" },
       "create": { "$value": "#A98BF0", "$description": "L4 聽音闖關島（紫，舊 key 保留）；配 ink 5.1:1" }
     },
-    "action": { "$value": "#1A7A4B", "$description": "主要按鈕（出發、下一個、完成）；配白字 5.3:1" },
+    "paper": {
+      "base": { "$value": "#FCF1DC", "$description": "車車小遊戲的紙底；配 ink 12.75:1、card-stroke 3.3:1" },
+      "card": { "$value": "#FFFAF0", "$description": "厚卡紙正面；配 ink 13.7:1、card-stroke 3.6:1" },
+      "plate": { "$value": "#F7EEDA", "$description": "對話框等寫字的紙牌；配 ink 12.4:1" },
+      "edge": { "$value": "#D9CBAE", "$description": "厚卡紙側面（裝飾）" },
+      "shadow": { "$value": "#C9B28C", "$description": "紙片投影（裝飾，35% 透明度）" },
+      "orange": { "$value": "#F27336", "$description": "主按鈕與大喇叭；配 ink 4.95:1，不可配白字（2.88:1）" },
+      "orange-edge": { "$value": "#D85A22", "$description": "亮橘按鈕的側面與外框、完成頁星星；paper.base 上 3.5:1" },
+      "green": { "$value": "#76A43E", "$description": "次按鈕；配 ink 4.86:1，不可配白字（2.94:1）" },
+      "green-edge": { "$value": "#5C8A2E", "$description": "草綠按鈕的側面與外框；paper.base 上 3.7:1" }
+    },
+    "action": { "$value": "#1A7A4B", "$description": "狀態框（輪到我、已選、旁白播放中）與舊畫面的大喇叭；paper.card 上 5.1:1。主按鈕已改用 paper.orange" },
     "on-action": { "$value": "#FFFFFF" },
     "neutral-retry": { "$value": "#E9E4DA", "$description": "再聽一次／再試一次與未遷移圖卡暫代色（不用紅色）；配 ink" },
     "card-stroke": { "$value": "#8C8475", "$description": "卡片與按鈕的 2pt 邊框；surface 上 3.7:1、bg 上 3.5:1" },
@@ -27,7 +38,8 @@
   "font": {
     "family": {
       "$type": "fontFamily",
-      "system": { "$value": ["PingFang TC", "-apple-system", "system-ui", "sans-serif"], "$description": "App 用系統字型並支援 Dynamic Type" }
+      "system": { "$value": ["PingFang TC", "-apple-system", "system-ui", "sans-serif"], "$description": "尚未改版的舊畫面；支援 Dynamic Type" },
+      "rounded": { "$value": ["jf-openhuninn-2.1", "PingFang TC", "sans-serif"], "$description": "App 內嵌的 jf open 粉圓 2.1（SIL OFL 1.1）；只有 Regular，不加粗；支援 Dynamic Type" }
     },
     "size": {
       "$type": "dimension",
