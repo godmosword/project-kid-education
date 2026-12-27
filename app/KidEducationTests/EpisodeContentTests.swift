@@ -51,7 +51,8 @@ struct EpisodeContentTests {
             guard index > 0 else { continue }
             for round in try #require(episode.mergeCars).rounds {
                 for car in [round.initialCar, round.finalCar] + round.distractors {
-                    #expect(Set(catalog.compound(id: car)?.parts ?? [car]).isSubset(of: taught), "\(id) \(round.id)")
+                    let symbols = catalog.compound(id: car)?.parts ?? [car]
+                    #expect(taught.isSuperset(of: symbols), "\(id) \(round.id)")
                 }
             }
         }
