@@ -9,7 +9,7 @@
 - 專用模擬器 `KidEducation-Verify` 已開機，status bar 已覆寫（每日維護是 `KidEducation-Maintain`）。
 - 已用 `control-kideducation build && control-kideducation install` 裝上**目前原始碼**的 Debug build。
 - `control-kideducation doctor` 回傳 `"ok": true`。
-- 每次冷啟動都直接進入 ep-6 一階「聽聲音找注音」。
+- 每次冷啟動都停在冒險島地圖。
 
 ## Driving conventions
 
@@ -17,6 +17,9 @@
 
 | identifier | 元素 | 何時存在 |
 |---|---|---|
+| `stationmap.home` | 地圖最外層容器 | 在地圖上 |
+| `stationmap.title` | 「選一站出發」；全部玩完是「全部完成了」 | 在地圖上 |
+| `station.<集數 id>` | 站牌，例如 `station.ep_06` | 在地圖上 |
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
 | `findcar.home` | 找注音畫面容器 | 一階作答中 |
@@ -31,7 +34,7 @@
 | `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
 | `merge.initial.<符號 id>`、`merge.final.<符號 id>` | 左邊的注音、右邊的注音（干擾也用後者） | 二階合體之前 |
 | `merge.result` | 合體後的車＋注音（部分題目另加詞） | 二階該題合體後 |
-| `merge.playAgain`、`merge.toFindCar` | 再玩合體、玩找注音 | 二階完成頁 |
+| `merge.next`、`merge.playAgain` | 下一站（最後一站是「回地圖」）、再玩合體 | 二階完成頁 |
 | `game.playAgain` | 完成頁再玩一次 | 一階完成頁 |
 | `lesson.celebrate` | 完成慶祝頁 | 一局完成後（兩階共用） |
 | `lesson.stars` | 完成頁星星列 | 一局完成後 |
@@ -44,11 +47,13 @@
 
 | 功能 | 進入點 | 怎麼證明 |
 |---|---|---|
-| [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 找注音 | 可證明：`record --flow find-car-launch` |
+| [station-map](./station-map.md) | `open-station`：打開 App → 地圖 → 點第 1 站 | 可證明：`record --flow find-car-launch` |
+| station-map | `leave-station`：二階完成頁主按鈕 → 地圖 | 可證明：`record --flow merge-cars-next` |
+| [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 地圖 → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
-| [progress](./progress.md) | 完成頁長按離開仍保留進度 | 可證明：`record --flow find-car-complete-hold-exit` |
-| [merge-cars](./merge-cars.md) | `from-find-car`：冷啟動 → 玩合體 → 合起第一題 | 可證明：`record --flow merge-cars-from-find-car` |
+| [progress](./progress.md) | 完成頁長按離開 → 地圖 → 同一站接到合體 | 可證明：`record --flow find-car-complete-hold-exit` |
+| [merge-cars](./merge-cars.md) | `from-find-car`：冷啟動 → 地圖 → 第 1 站 → 玩合體 → 合起第一題 | 可證明：`record --flow merge-cars-from-find-car` |
 | merge-cars | `wrong-then-right`：順序點反 → 點干擾車 → 點對 | 可證明：`record --flow merge-cars-wrong-then-right` |
 | merge-cars、progress | `complete-hold-exit`：打完二階、完成頁長按離開 | 可證明：`record --flow merge-cars-complete-hold-exit` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
@@ -57,7 +62,8 @@
 
 ## Features
 
-- [聽聲音找注音](./find-car.md)：冷啟動、聽題、點卡、完成頁。
+- [冒險島地圖](./station-map.md)：選站、完成標記、離開一站。
+- [聽聲音找注音](./find-car.md)：聽題、點卡、完成頁。
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩、輔助使用字級。

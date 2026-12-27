@@ -6,15 +6,16 @@
 
 - `stage-stars`：完成頁顯示 1–3 顆星。
 - `persist`：看到完成頁後，不論按「再玩一次」或長按 X 離開，這局都已記為完成。
+- `station-marks`：地圖站牌的完成標記來自這份進度，見 [station-map](./station-map.md)。
 - `reset`：測試用 `-resetProgress` 清掉進度。
 
 ## How to get to it (user POV)
 
-- 玩完 ep-6 一階 4 題，看到完成頁。此時進度已寫入；可按「再玩一次」，或長按 X 回到找注音。
+- 玩完 ep-6 一階 4 題，看到完成頁。此時進度已寫入；可按「再玩一次」，或長按 X 回地圖。
 
 ## Driving it with control-kideducation
 
-- `record --flow find-car-complete-hold-exit`：打完一局、完成頁長按 X，回到找注音。
+- `record --flow find-car-complete-hold-exit`：打完一局、完成頁長按 X 回地圖，再點同一站接到合體。
 - `record --flow merge-cars-complete-hold-exit`：二階同樣的路徑。
 
 ## Gotchas

@@ -1,14 +1,14 @@
 import XCTest
 
-/// 冷啟動直接進入 ep-6 一階聽聲音找注音。
+/// 冷啟動看到地圖，點第 1 站進入聽聲音找注音。
 final class FlowFindCarLaunch: FlowTestCase {
     @MainActor
     func testFlow() {
         let app = Flow.launch()
-        let home = Flow.element(app, "findcar.home")
-        Flow.waitHittable(Flow.element(app, "listen.play"))
+        Flow.waitHittable(Flow.element(app, "station.ep_06"))
         Frames.begin()
-        Frames.until("進入聽聲音找注音") { home.exists && Flow.element(app, "option.sym_b").exists }
+        Flow.openFirstStation(app)
+        Frames.until("看到注音卡") { Flow.element(app, "option.sym_b").exists }
         Frames.end()
     }
 }
@@ -17,7 +17,7 @@ final class FlowFindCarLaunch: FlowTestCase {
 final class FlowFindCarWrongThenRight: FlowTestCase {
     @MainActor
     func testFlow() {
-        let app = Flow.launch()
+        let app = Flow.launch(round: 0)
         let play = Flow.element(app, "listen.play")
         Flow.waitHittable(play)
         Frames.begin()
@@ -31,13 +31,14 @@ final class FlowFindCarWrongThenRight: FlowTestCase {
     }
 }
 
-/// 冷啟動後從一階第 1 題按「玩合體」，合起第一題。
+/// 從地圖進第 1 站，在一階第 1 題按「玩合體」，合起第一題。
 final class FlowMergeCarsFromFindCar: FlowTestCase {
     @MainActor
     func testFlow() {
         let app = Flow.launch()
-        Flow.waitHittable(Flow.element(app, "game.toMerge"))
+        Flow.waitHittable(Flow.element(app, "station.ep_06"))
         Frames.begin()
+        Flow.openFirstStation(app)
         Frames.tap(Flow.element(app, "game.toMerge"), until: "進入兩台車車合體") {
             Flow.element(app, "merge.initial.sym_b").exists
         }
@@ -67,7 +68,7 @@ final class FlowMergeCarsWrongThenRight: FlowTestCase {
     }
 }
 
-/// 打完二階 4 題到完成頁，長按 X 回到找注音。
+/// 打完二階 4 題到完成頁，長按 X 回到地圖。
 final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
     @MainActor
     func testFlow() {
@@ -82,7 +83,23 @@ final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
             Flow.element(app, "lesson.celebrate").exists && Flow.element(app, "merge.playAgain").exists
         }
         Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
-        Frames.until("長按離開後回到找注音") { Flow.element(app, "findcar.home").exists }
+        Frames.until("長按離開後回到地圖") { Flow.element(app, "station.ep_06").exists }
+        Frames.end()
+    }
+}
+
+/// 打完二階最後一題，按完成頁的主按鈕離開這一站。
+final class FlowMergeCarsNext: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        // 從最後一題開始準備前置狀態；要證明的是「完成 → 主按鈕 → 離開這一站」。
+        let app = Flow.launch(stage: "merge_cars", round: 3)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_d"))
+        Frames.begin()
+        MergeFlow.merge(app, initial: "sym_d", final: "sym_eng")
+        Frames.tap(Flow.element(app, "unit.next"))
+        // 目前只有一站，主按鈕是「回地圖」。
+        Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖") { Flow.element(app, "station.ep_06").exists }
         Frames.end()
     }
 }
@@ -102,11 +119,11 @@ private enum MergeFlow {
     }
 }
 
-/// 打完一局到完成頁，長按 X 離開後仍可再進入，進度已在完成頁寫入。
+/// 打完一局到完成頁，長按 X 回到地圖；再點同一站會接到合體，證明進度已在完成頁寫入。
 final class FlowFindCarCompleteHoldExit: FlowTestCase {
     @MainActor
     func testFlow() {
-        let app = Flow.launch()
+        let app = Flow.launch(round: 0)
         Flow.waitHittable(Flow.element(app, "listen.play"))
         Frames.begin()
         playRound(app, answer: "sym_b")
@@ -116,9 +133,7 @@ final class FlowFindCarCompleteHoldExit: FlowTestCase {
         let celebrate = Flow.element(app, "lesson.celebrate")
         Frames.until("看到完成頁") { celebrate.exists && Flow.element(app, "game.playAgain").exists }
         Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
-        Frames.until("長按離開後回到找注音") {
-            Flow.element(app, "findcar.home").exists && Flow.element(app, "option.sym_b").exists
-        }
+        Frames.tap(Flow.element(app, "station.ep_06"), until: "同一站接到合體") { Flow.element(app, "merge.home").exists }
         Frames.end()
     }
 }
@@ -155,7 +170,9 @@ final class SnapshotTree: FlowTestCase {
         let app = XCUIApplication()
         app.launchArguments = arguments.isEmpty ? ["-resetProgress"] : arguments
         app.launch()
-        Flow.waitHittable(Flow.element(app, "unit.exit"))
+        // 地圖上等站牌，遊戲裡等頂列的 X。
+        let ready = NSPredicate(format: "identifier == 'unit.exit' OR identifier BEGINSWITH 'station.'")
+        Flow.waitHittable(app.descendants(matching: .any).matching(ready).firstMatch)
         guard let directory = Handshake.directory else { return }
         try? app.debugDescription.write(to: directory.appendingPathComponent("tree.txt"), atomically: true, encoding: .utf8)
     }

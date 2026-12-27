@@ -166,7 +166,9 @@ struct StageSwitchTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         let progress = ProgressStore(defaults: defaults, key: "progress.v1")
         let voice = RecordingPronunciation()
-        try await body(AppModel(progress: progress, speaker: ImmediateSpeaker(), pronunciation: voice), progress, voice)
+        let model = AppModel(progress: progress, speaker: ImmediateSpeaker(), pronunciation: voice)
+        model.openStation("ep_06")
+        try await body(model, progress, voice)
     }
 
     @Test("不必先玩一階；換階後第一句剛好唸一次，舊的一局遲來的暫停不會切斷")
@@ -174,7 +176,6 @@ struct StageSwitchTests {
         try await withModel { model, _, voice in
             #expect(model.canPlayMergeCars)
             let oldGame = try #require(model.gameStore)
-            oldGame.start()
             voice.events = []
 
             model.playMergeCars()
@@ -197,13 +198,12 @@ struct StageSwitchTests {
             #expect(voice.plays.count == 1)
 
             voice.events = []
-            model.exitGame()
-            let game = try #require(model.gameStore)
+            model.returnToMap()
             #expect(model.mergeStore == nil)
-            for _ in 0..<100 where game.inputLocked { try await Task.sleep(for: .milliseconds(20)) }
+            #expect(model.gameStore == nil)
             again.pause()
-            #expect(voice.events.last == .play(.symbol("sym_b")))
-            #expect(voice.plays.count == 1)
+            again.resume()
+            #expect(voice.plays.isEmpty)
         }
     }
 
@@ -216,7 +216,7 @@ struct StageSwitchTests {
             #expect(store.phase == .celebrate)
             model.persistCelebrationIfNeeded()
             model.persistCelebrationIfNeeded()
-            model.exitGame()
+            model.returnToMap()
             #expect(progress.isCompleted("ep_06.merge_cars"))
             #expect(progress.stars(for: "ep_06.merge_cars") == 3)
             #expect(progress.item("ep_06.merge_cars").attempts == 1)
@@ -229,7 +229,7 @@ struct StageSwitchTests {
         try await withModel { model, progress, _ in
             model.playMergeCars()
             try await mergeRound(try #require(model.mergeStore))
-            model.exitGame()
+            model.returnToMap()
             #expect(!progress.isCompleted("ep_06.merge_cars"))
         }
     }

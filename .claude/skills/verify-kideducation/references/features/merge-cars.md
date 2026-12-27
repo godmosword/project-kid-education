@@ -6,18 +6,21 @@ ep-6〈安安救護車〉的二階。系統語音唸一個音節，題目是「�
 
 - `from-find-car`：一階第 1 題點卡片之前，或一階完成頁，按「玩合體」進入。不必先玩完一階。
 - `wrong-then-right`：先點韻母車顯示「先點這台」，不扣星；選了聲母車後點干擾車顯示「再試一次」並重唸，聲母車維持已選；點對就合體。
-- `complete-hold-exit`：完成頁依點到干擾車的次數給星星，寫入 `ep_06.merge_cars`。長按 X 或「玩找注音」回一階，「再玩合體」從第 1 題重來。
+- `complete-hold-exit`：完成頁依點到干擾車的次數給星星，寫入 `ep_06.merge_cars`。長按 X 回地圖，「再玩合體」從第 1 題重來。
+- `next`：完成頁主按鈕是「下一站」，最後一站是「回地圖」。
 
 ## How to get to it (user POV)
 
-- 打開 App，在第 1 題還沒點卡片之前按喇叭旁的「玩合體」。
+- 打開 App 點第 1 站，在第 1 題還沒點卡片之前按喇叭旁的「玩合體」。
 - 或打完找注音，在完成頁按「玩合體」。
+- 或在地圖點一個找注音已完成、合體還沒完成的站。
 
 ## Driving it with control-kideducation
 
-- `record --flow merge-cars-from-find-car`：冷啟動、按「玩合體」、合起第一題。
+- `record --flow merge-cars-from-find-car`：冷啟動、點第 1 站、按「玩合體」、合起第一題。
 - `record --flow merge-cars-wrong-then-right`：從第 2 題開始，順序點反、點干擾車、再點對。
-- `record --flow merge-cars-complete-hold-exit`：打完 4 題、完成頁長按離開。
+- `record --flow merge-cars-complete-hold-exit`：打完 4 題、完成頁長按離開回地圖。
+- `record --flow merge-cars-next`：打完最後一題，按完成頁主按鈕回地圖。
 
 ## Gotchas
 

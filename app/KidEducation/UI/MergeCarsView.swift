@@ -4,8 +4,11 @@ import SwiftUI
 struct MergeCarsView: View {
     let store: MergeStore
     let onPlayAgain: () -> Void
-    /// 回一階：完成頁的「玩找注音」和長按 X 都走這裡。
-    let onFindCar: () -> Void
+    /// 長按 X：回地圖。
+    let onExit: () -> Void
+    /// 完成頁的主按鈕：下一站，最後一站是回地圖。
+    let onNext: () -> Void
+    let hasNextStation: Bool
     var onCelebrate: () -> Void = {}
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -15,7 +18,7 @@ struct MergeCarsView: View {
     var body: some View {
         VStack(spacing: 0) {
             GameTopBar(current: store.phase == .celebrate ? store.roundCount : store.roundIndex,
-                       total: store.roundCount, onExit: onFindCar, onReplay: store.replay)
+                       total: store.roundCount, onExit: onExit, onReplay: store.replay)
             ScrollView {
                 content
                     .padding(.horizontal, 20)
@@ -139,7 +142,9 @@ struct MergeCarsView: View {
         VStack(spacing: 8) {
             if store.phase == .celebrate {
                 CelebrationButtons(
-                    next: .init(title: "玩找注音", systemImage: "ear.fill", id: "merge.toFindCar", action: onFindCar),
+                    next: .init(title: hasNextStation ? "下一站" : "回地圖",
+                                systemImage: hasNextStation ? "arrow.right" : "map.fill",
+                                id: "merge.next", action: onNext),
                     again: .init(title: "再玩合體", systemImage: "arrow.clockwise", id: "merge.playAgain", action: onPlayAgain)
                 )
             } else if store.canAdvance {

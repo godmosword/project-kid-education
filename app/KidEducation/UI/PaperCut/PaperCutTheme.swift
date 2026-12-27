@@ -17,6 +17,11 @@ enum PaperCutTheme {
     static let orangeEdge = Color(hex: 0xD85A22)
     static let green = Color(hex: 0x76A43E)
     static let greenEdge = Color(hex: 0x5C8A2E)
+    /// 完成標記和彩旗。
+    static let yellow = Color(hex: 0xF6C431)
+    /// 地圖上的小路和縫線。
+    static let trail = Color(hex: 0xE8C48A)
+    static let trailStitch = Color(hex: 0xB08968)
 
     static let cardDepth: CGFloat = 4
     static let buttonDepth: CGFloat = 5
