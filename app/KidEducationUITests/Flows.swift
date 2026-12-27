@@ -43,6 +43,7 @@ final class FlowMergeCarsFromFindCar: FlowTestCase {
             Flow.element(app, "merge.initial.sym_b").exists
         }
         MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        XCTAssertTrue(Flow.element(app, "merge.result").label.contains("巴士"), "VoiceOver 要唸出合體後的詞")
         Frames.end()
     }
 }
@@ -52,17 +53,21 @@ final class FlowMergeCarsWrongThenRight: FlowTestCase {
     @MainActor
     func testFlow() {
         let app = Flow.launch(stage: "merge_cars", round: 1)
-        Flow.waitHittable(Flow.element(app, "merge.initial.sym_ch"))
+        let head = Flow.element(app, "merge.initial.sym_ch")
+        Flow.waitHittable(head)
+        // 題目換成回饋時卡片不能上下跳；大字級的題目是兩行，回饋只有一行。
+        let top = head.frame.minY
         Frames.begin()
-        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "看到先點這張") {
-            MergeFlow.feedback(app, is: "先點這張")
+        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "看到先點左邊這張") {
+            MergeFlow.feedback(app, is: "先點左邊這張")
         }
-        Frames.tap(Flow.element(app, "merge.initial.sym_ch"), until: "聲母車已選") {
-            Flow.element(app, "merge.initial.sym_ch").isSelected
-        }
+        XCTAssertEqual(head.frame.minY, top, accuracy: 0.5, "順序點反後卡片移動了")
+        Frames.tap(head, until: "聲母車已選") { head.isSelected }
+        XCTAssertEqual(head.frame.minY, top, accuracy: 0.5, "選了聲母後卡片移動了")
         Frames.tap(Flow.element(app, "merge.final.sym_a"), until: "看到再試一次") {
             MergeFlow.feedback(app, is: "再試一次")
         }
+        XCTAssertEqual(head.frame.minY, top, accuracy: 0.5, "點錯後卡片移動了")
         Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "合體") { Flow.element(app, "merge.result").exists }
         Frames.end()
     }
