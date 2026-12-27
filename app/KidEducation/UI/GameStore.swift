@@ -98,7 +98,7 @@ final class GameStore {
         }
     }
 
-    /// 每一局只生效一次：換局時由 `AppModel` 呼叫，冷啟動時由畫面出現呼叫。
+    /// 每一局只生效一次：進站或換局時由 `AppModel` 呼叫，用啟動參數打開時由畫面出現呼叫。
     func start() {
         guard !started, !closed else { return }
         started = true

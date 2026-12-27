@@ -25,6 +25,7 @@ FLOWS = {
     "merge-cars-from-find-car": "FlowMergeCarsFromFindCar",
     "merge-cars-wrong-then-right": "FlowMergeCarsWrongThenRight",
     "merge-cars-complete-hold-exit": "FlowMergeCarsCompleteHoldExit",
+    "merge-cars-next": "FlowMergeCarsNext",
 }
 FLAG_POLLS = 900        # ×0.2 秒＝180 秒：等測試寫 done／failed（安裝 runner、啟動 App、旁白）
 EXIT_AFTER_FLAG = 150   # ×0.2 秒＝30 秒：旗標出現後等 xcodebuild 收尾；還沒結束就視為卡住

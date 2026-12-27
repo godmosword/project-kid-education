@@ -22,7 +22,10 @@
       "orange": { "$value": "#F27336", "$description": "主按鈕與大喇叭；配 ink 4.95:1，不可配白字（2.88:1）" },
       "orange-edge": { "$value": "#D85A22", "$description": "亮橘按鈕的側面與外框、完成頁星星；paper.base 上 3.5:1" },
       "green": { "$value": "#76A43E", "$description": "次按鈕；配 ink 4.86:1，不可配白字（2.94:1）" },
-      "green-edge": { "$value": "#5C8A2E", "$description": "草綠按鈕的側面與外框；paper.base 上 3.7:1" }
+      "green-edge": { "$value": "#5C8A2E", "$description": "草綠按鈕的側面與外框；paper.base 上 3.7:1" },
+      "yellow": { "$value": "#F6C431", "$description": "地圖站牌的完成標記與彩旗；配 ink 8.7:1，另加 ✓，不只靠顏色" },
+      "trail": { "$value": "#E8C48A", "$description": "地圖上的小路（裝飾）" },
+      "trail-stitch": { "$value": "#B08968", "$description": "小路的縫線（裝飾）" }
     },
     "action": { "$value": "#1A7A4B", "$description": "狀態框（輪到我、已選、旁白播放中）與舊畫面的大喇叭；paper.card 上 5.1:1。主按鈕已改用 paper.orange" },
     "on-action": { "$value": "#FFFFFF" },

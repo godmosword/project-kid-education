@@ -166,8 +166,8 @@ struct GameRestartTests {
         let pronunciation = RecordingPronunciation()
         let model = AppModel(progress: ProgressStore(defaults: defaults, key: "progress.v1"),
                              speaker: ImmediateSpeaker(), pronunciation: pronunciation)
+        model.openStation("ep_06")
         let old = try #require(model.gameStore)
-        old.start()
         try await settle(old)
         if finishFirst {
             for _ in 0..<old.roundCount {
@@ -224,17 +224,15 @@ struct GameRestartTests {
 
     @Test("完成頁按再玩一次")
     func playAgain() async throws {
-        try await check(finishFirst: true) { $0.finishGame() }
+        try await check(finishFirst: true) { $0.replayFindCar() }
     }
 
-    @Test("完成頁長按 X")
-    func holdExitFromCelebrate() async throws {
-        try await check(finishFirst: true) { $0.exitGame() }
-    }
-
-    @Test("玩到一半長按 X")
-    func holdExitMidGame() async throws {
-        try await check(finishFirst: false) { $0.exitGame() }
+    @Test("玩到一半回地圖，再進同一站")
+    func reopenAfterLeaving() async throws {
+        try await check(finishFirst: false) {
+            $0.returnToMap()
+            $0.openStation("ep_06")
+        }
     }
 }
 
@@ -246,12 +244,13 @@ struct GameProgressTests {
         let defaults = UserDefaults(suiteName: suite)!
         defaults.removePersistentDomain(forName: suite)
         let progress = ProgressStore(defaults: defaults, key: "progress.v1")
-        return (AppModel(progress: progress), progress, defaults, suite)
+        let model = AppModel(progress: progress)
+        model.openStation("ep_06")
+        return (model, progress, defaults, suite)
     }
 
     private func finishGame(_ model: AppModel) throws {
         let store = try #require(model.gameStore)
-        store.start()
         for _ in 0..<store.roundCount {
             store.pause()
             store.select(try #require(store.episode.answerOption(for: store.round)))
@@ -278,18 +277,17 @@ struct GameProgressTests {
         defer { defaults.removePersistentDomain(forName: suite) }
         try finishGame(model)
         model.persistCelebrationIfNeeded()
-        model.exitGame()
+        model.returnToMap()
         #expect(progress.isCompleted("ep_06.find_car"))
         #expect(progress.item("ep_06.find_car").attempts == 1)
-        #expect(model.gameStore?.phase == .play)
+        #expect(model.gameStore == nil)
     }
 
     @Test("還沒到完成頁就離開，這局不算完成")
     func leavingBeforeCelebrateDoesNotComplete() throws {
         let (model, progress, defaults, suite) = makeModel()
         defer { defaults.removePersistentDomain(forName: suite) }
-        model.gameStore?.start()
-        model.exitGame()
+        model.returnToMap()
         #expect(!progress.isCompleted("ep_06.find_car"))
     }
 }

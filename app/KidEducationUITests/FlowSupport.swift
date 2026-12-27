@@ -6,7 +6,7 @@ import XCTest
 enum Flow {
     static let timeout: TimeInterval = 30
 
-    /// 啟動 App。每次都 `-resetProgress`。`round` 對應 Debug 的 `-round`（0 起算），只用來準備前置狀態。
+    /// 啟動 App。每次都 `-resetProgress`；沒有其他參數就停在地圖。`round` 對應 Debug 的 `-round`（0 起算），只用來準備前置狀態。
     /// `stage` 對應 `-openStage`（例如 `merge_cars`），`round` 就是該階的題號。
     static func launch(stage: String? = nil, round: Int? = nil) -> XCUIApplication {
         let app = XCUIApplication()
@@ -16,6 +16,11 @@ enum Flow {
         app.launchArguments = arguments
         app.launch()
         return app
+    }
+
+    /// 在地圖上點第 1 站，進入找注音。
+    static func openFirstStation(_ app: XCUIApplication) {
+        Frames.tap(element(app, "station.ep_06"), until: "進入聽聲音找注音") { element(app, "findcar.home").exists }
     }
 
     /// 依 identifier 找元素，不假設元素型別。

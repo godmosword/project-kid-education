@@ -1,6 +1,6 @@
 # ㄅㄆㄇ冒險島
 
-給 3–8 歲孩子的 iOS 注音學習 App。打開 App 會直接進入 ep-6〈安安救護車〉的一階「聽聲音找注音」；第 1 題點卡片之前，或一階完成頁，可以按「玩合體」進入二階「兩台車車合體」。舊的 L1–L4 地圖與課堂畫面還留在程式裡，目前沒有入口。協作規則見 [AGENTS.md](AGENTS.md)，目前待辦見 [TODOS.md](TODOS.md)。
+給 3–8 歲孩子的 iOS 注音學習 App。打開 App 會看到冒險島地圖，點第 1 站（ep-6〈安安救護車〉）進入一階「聽聲音找注音」；第 1 題點卡片之前，或一階完成頁，可以按「玩合體」進入二階「兩台車車合體」。舊的 L1–L4 地圖與課堂畫面還留在程式裡，目前沒有入口。協作規則見 [AGENTS.md](AGENTS.md)，目前待辦見 [TODOS.md](TODOS.md)。
 
 App 顯示名稱是「ㄅㄆㄇ冒險島」。Xcode 專案、Target、Scheme 與 Swift Module 名稱是 `KidEducation`，Bundle ID 是 `com.godmosword.kideducation`。最低系統是 iOS 17，首版只做 iPhone。
 
