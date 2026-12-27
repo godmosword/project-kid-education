@@ -77,13 +77,13 @@ struct MergedAnimalsView: View {
             .scaledToFit()
             .frame(width: width, height: height)
             .overlay {
-                // 紙卡上的字只是點綴，大字的拼音在下面。
+                // 紙卡上的字只是點綴，大字的拼音在下面。小熊兩隻手中間只有 34pt，再寬「ㄨㄚ」會碰到手。
                 Text(glyph)
                     .font(PaperCutTheme.fixedFont(size: 34))
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.5)
-                    .frame(width: 42, height: 42)
+                    .frame(width: 36, height: 42)
                     .position(x: width * animal.tileCenter.x, y: height * animal.tileCenter.y)
             }
     }

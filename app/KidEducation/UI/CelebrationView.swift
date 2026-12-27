@@ -8,14 +8,18 @@ struct CelebrationView: View {
     /// 這一局的注音，放在動物下面。
     var learnedGlyphs: [String] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Environment(\.dynamicTypeSize) private var typeSize
     @State private var appeared = false
+
+    /// 輔助使用字級的文字比較高，動物縮小一點，375×667 才不用捲動。
+    private var animalHeight: CGFloat { typeSize.isAccessibilitySize ? 64 : 100 }
 
     var body: some View {
         VStack(spacing: 12) {
             VStack(spacing: 4) {
                 HStack(spacing: 8) {
                     ForEach(ArtResources.cheerAnimals, id: \.self) { animal in
-                        Image(animal).resizable().scaledToFit().frame(height: 100)
+                        Image(animal).resizable().scaledToFit().frame(height: animalHeight)
                     }
                 }
                 if !learnedGlyphs.isEmpty { glyphCards }
