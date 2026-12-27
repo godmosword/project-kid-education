@@ -161,6 +161,8 @@ struct HoldToExitButton: View {
     let action: () -> Void
     @State private var holding = false
     @State private var showHint = false
+    /// 這次按壓已經按滿、離開了。放手時就不用再教「按住不放」。
+    @State private var completed = false
     @State private var hintToken = 0
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -177,9 +179,9 @@ struct HoldToExitButton: View {
         }
         .frame(width: Theme.touch, height: Theme.touch)
         .contentShape(Circle())
-        .onLongPressGesture(minimumDuration: 1.5, maximumDistance: 80, perform: action) { pressing in
+        .onLongPressGesture(minimumDuration: 1.5, maximumDistance: 80, perform: complete) { pressing in
             holding = pressing
-            if !pressing { flashHint() }
+            if pressing { completed = false } else if !completed { flashHint() }
         }
         .overlay(alignment: .topLeading) {
             if showHint {
@@ -198,6 +200,14 @@ struct HoldToExitButton: View {
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("unit.exit")
         .accessibilityAction(named: "離開", action)
+    }
+
+    /// 按滿和放手的通知先後不一定，兩種順序都不留提示；離開後按鈕還在畫面上，提示會蓋到下一個畫面的題目。
+    private func complete() {
+        completed = true
+        hintToken += 1
+        showHint = false
+        action()
     }
 
     private func flashHint() {

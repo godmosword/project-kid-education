@@ -6,7 +6,8 @@ enum GamePhase: Equatable {
     case celebrate
 }
 
-/// 一局「聽聲音找車車」：聽題、點卡、答錯可重試，打完進完成頁。
+/// 一局「聽聲音找注音」：聽題、點卡、答錯可重試，打完進完成頁。
+/// `stageID` 維持 `find_car`，孩子原本的星星才會留著。
 @MainActor
 @Observable
 final class GameStore {
@@ -19,7 +20,10 @@ final class GameStore {
     private(set) var outcome: AnswerOutcome?
     private(set) var wrongAttempts = 0
     private(set) var feedback: String?
-    private(set) var hintCharacterID: String?
+    /// 答錯後提示的正解選項。
+    private(set) var hintOption: String?
+    /// 每張卡被提示的次數；數字變了就輕晃一次。只增不減，換題時才不會多晃。
+    private(set) var hintCounts: [String: Int] = [:]
     private(set) var isPlaying = false
     private(set) var inputLocked = false
     private(set) var starsEarned = 0
@@ -58,7 +62,28 @@ final class GameStore {
         case .initial:
             let glyph = catalog.symbol(id: episode.word(id: round.target)?.initial ?? "")?.symbol ?? ""
             return "聽一聽，\(round.spokenPrefix ?? "")\(glyph)"
+        case .symbol:
+            return needsVoice ? "找出\(glyph(of: round.target))" : "聽一聽，找注音"
         }
+    }
+
+    /// 這支手機唸不出題目的注音（沒有中文語音）。題目改用寫的，並請大人安裝語音。
+    var needsVoice: Bool {
+        round.prompt == .symbol && pronunciation?.canPlay(.symbol(round.target)) != true
+    }
+
+    /// 這一局學到的注音，照題目順序；不是找注音就是空的。
+    var learnedGlyphs: [String] {
+        rounds.filter { $0.prompt == .symbol }.map { glyph(of: $0.target) }
+    }
+
+    func glyph(of symbolID: String) -> String {
+        catalog.symbol(id: symbolID)?.symbol ?? ""
+    }
+
+    /// 給 VoiceOver 唸的字，不直接唸注音字形。
+    func spokenName(of symbolID: String) -> String {
+        catalog.symbol(id: symbolID)?.ttsText ?? ""
     }
 
     var spokenPrompt: String {
@@ -68,6 +93,8 @@ final class GameStore {
         case .initial:
             let spoken = catalog.symbol(id: episode.word(id: round.target)?.initial ?? "")?.ttsText ?? ""
             return "\(round.spokenPrefix ?? "")\(spoken)"
+        case .symbol:
+            return spokenName(of: round.target)
         }
     }
 
@@ -78,22 +105,24 @@ final class GameStore {
         enterRound(playAudio: true)
     }
 
+    /// 完成頁沒有題目，不重唸最後一題（和二階一樣）。
     func replay() {
-        playPrompt()
+        if phase == .play { playPrompt() }
     }
 
     func select(_ id: String) {
         guard phase == .play, outcome == nil, !inputLocked else { return }
         tapped = true
         selected = id
-        if id == episode.answerCharacterID(for: round) {
+        if id == episode.answerOption(for: round) {
             outcome = .success(selected: id)
-            hintCharacterID = nil
+            hintOption = nil
             feedback = "答對了！"
             playFeedback(success: true)
         } else {
             wrongAttempts += 1
-            hintCharacterID = episode.answerCharacterID(for: round)
+            hintOption = episode.answerOption(for: round)
+            if let hintOption { hintCounts[hintOption, default: 0] += 1 }
             feedback = "再試一次"
             playRetry()
         }
@@ -132,7 +161,7 @@ final class GameStore {
         selected = nil
         outcome = nil
         feedback = nil
-        hintCharacterID = nil
+        hintOption = nil
         phase = .play
         if playAudio { playPrompt() }
     }
@@ -153,19 +182,22 @@ final class GameStore {
         inputLocked = true
         Task {
             guard token == playToken else { return }
-            switch round.prompt {
-            case .word:
-                if let word = episode.word(id: round.target) {
-                    await pronunciation?.play(.word(word.audioKey))
-                } else {
-                    await speaker.speak([SpeechLine(text: spokenPrompt, role: .pronunciation)], userInitiated: true) { _ in }
-                }
-            case .initial:
-                await speaker.speak([SpeechLine(text: spokenPrompt, role: .pronunciation)], userInitiated: true) { _ in }
-            }
+            await speakPrompt()
             guard token == playToken else { return }
             isPlaying = false
             inputLocked = false
+        }
+    }
+
+    /// 首播與答錯重唸走同一個發音來源，之後換預錄音才不會變成兩種聲音。
+    private func speakPrompt() async {
+        switch round.prompt {
+        case .symbol:
+            await pronunciation?.play(.symbol(round.target))
+        case .word:
+            await pronunciation?.play(.word(episode.word(id: round.target)?.audioKey ?? ""))
+        case .initial:
+            await speaker.speak([SpeechLine(text: spokenPrompt, role: .pronunciation)], userInitiated: true) { _ in }
         }
     }
 
@@ -184,7 +216,7 @@ final class GameStore {
             guard token == playToken else { return }
             await speaker.speak([SpeechLine(text: "再試一次", role: .narrator)], userInitiated: false) { _ in }
             guard token == playToken else { return }
-            await speaker.speak([SpeechLine(text: spokenPrompt, role: .pronunciation)], userInitiated: true) { _ in }
+            await speakPrompt()
             guard token == playToken else { return }
             isPlaying = false
             inputLocked = false

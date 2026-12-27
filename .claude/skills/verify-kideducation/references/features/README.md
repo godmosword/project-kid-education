@@ -9,7 +9,7 @@
 - 專用模擬器 `KidEducation-Verify` 已開機，status bar 已覆寫（每日維護是 `KidEducation-Maintain`）。
 - 已用 `control-kideducation build && control-kideducation install` 裝上**目前原始碼**的 Debug build。
 - `control-kideducation doctor` 回傳 `"ok": true`。
-- 每次冷啟動都直接進入 ep-6 一階「聽聲音找車車」。
+- 每次冷啟動都直接進入 ep-6 一階「聽聲音找注音」。
 
 ## Driving conventions
 
@@ -19,19 +19,19 @@
 |---|---|---|
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
-| `findcar.home` | 找車車畫面容器 | 一階作答中 |
-| `findcar.prompt` | 題目文字 | 一階作答中 |
+| `findcar.home` | 找注音畫面容器 | 一階作答中 |
+| `findcar.prompt` | 題目文字「聽一聽，找注音」（沒有中文語音時是「找出ㄅ」） | 一階作答中、還沒有回饋時；有回饋時換成 `feedback` |
 | `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
-| `option.<id>` | 車車卡，例如 `option.car_ambulance_anan` | 一階作答中 |
-| `feedback` | 回饋文字（答對了！／再試一次／先點這台／碰！） | 作答之後。一階是獨立的旁白框；二階是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `merge.prompt` 變成 `feedback` |
+| `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中 |
+| `feedback` | 回饋文字（答對了！／再試一次／先點這台／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
 | `unit.replay` | 頂列再念一次 | 遊戲中與完成頁（兩階共用頂列） |
 | `unit.next` | 下一個／完成 | 該題答對（或合體）後 |
-| `game.toMerge` | 玩合體 | 一階第 1 題點車之前（喇叭旁），以及一階完成頁 |
+| `game.toMerge` | 玩合體 | 一階第 1 題點卡片之前（喇叭旁），以及一階完成頁 |
 | `merge.home` | 二階作答區容器 | 二階作答中（合體後仍在） |
-| `merge.prompt` | 二階題目文字「聽一聽，把車車合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
-| `merge.initial.<符號 id>`、`merge.final.<符號 id>` | 聲母車、韻母車（干擾車也用後者） | 二階合體之前 |
+| `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
+| `merge.initial.<符號 id>`、`merge.final.<符號 id>` | 左邊的注音、右邊的注音（干擾也用後者） | 二階合體之前 |
 | `merge.result` | 合體後的車＋注音（部分題目另加詞） | 二階該題合體後 |
-| `merge.playAgain`、`merge.toFindCar` | 再玩合體、玩找車車 | 二階完成頁 |
+| `merge.playAgain`、`merge.toFindCar` | 再玩合體、玩找注音 | 二階完成頁 |
 | `game.playAgain` | 完成頁再玩一次 | 一階完成頁 |
 | `lesson.celebrate` | 完成慶祝頁 | 一局完成後（兩階共用） |
 | `lesson.stars` | 完成頁星星列 | 一局完成後 |
@@ -44,7 +44,7 @@
 
 | 功能 | 進入點 | 怎麼證明 |
 |---|---|---|
-| [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 找車車 | 可證明：`record --flow find-car-launch` |
+| [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
 | [progress](./progress.md) | 完成頁長按離開仍保留進度 | 可證明：`record --flow find-car-complete-hold-exit` |
@@ -57,7 +57,7 @@
 
 ## Features
 
-- [聽聲音找車車](./find-car.md)：冷啟動、聽題、點卡、完成頁。
+- [聽聲音找注音](./find-car.md)：冷啟動、聽題、點卡、完成頁。
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩、輔助使用字級。

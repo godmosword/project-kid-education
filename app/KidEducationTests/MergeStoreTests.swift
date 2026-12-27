@@ -202,7 +202,7 @@ struct StageSwitchTests {
             #expect(model.mergeStore == nil)
             for _ in 0..<100 where game.inputLocked { try await Task.sleep(for: .milliseconds(20)) }
             again.pause()
-            #expect(voice.events.last == .play(.word("word_jiuhuche")))
+            #expect(voice.events.last == .play(.symbol("sym_b")))
             #expect(voice.plays.count == 1)
         }
     }

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 完成一局：本集車車、星星與正向鼓勵。點點不再出現。
+/// 完成一局：這局的注音或車車、星星與正向鼓勵。點點不再出現。
 struct CelebrationView: View {
     let stars: Int
     let title: String
@@ -9,6 +9,8 @@ struct CelebrationView: View {
     var plate: String = "救護車"
     /// 有值時改放合體的車（車頭、車廂的注音），不放 `carID`。
     var mergedPlates: (initial: String, final: String)?
+    /// 有值時改放這一局學到的注音。
+    var learnedGlyphs: [String] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
@@ -17,6 +19,16 @@ struct CelebrationView: View {
             Group {
                 if let mergedPlates {
                     MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final)
+                } else if !learnedGlyphs.isEmpty {
+                    HStack(spacing: 12) {
+                        ForEach(learnedGlyphs, id: \.self) { glyph in
+                            Text(glyph)
+                                .font(PaperCutTheme.fixedFont(size: 48))
+                                .foregroundStyle(Theme.ink)
+                                .frame(maxWidth: 68, minHeight: 88, maxHeight: 88)
+                                .modifier(CardChrome())
+                        }
+                    }
                 } else {
                     CarPlaceholderView(characterID: carID, plate: plate, highlighted: true)
                 }
