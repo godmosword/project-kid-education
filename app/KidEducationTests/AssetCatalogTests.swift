@@ -51,6 +51,8 @@ struct AssetCatalogTests {
         #expect(audit.missingKeys.isEmpty, "App bundle 解不出來：\(audit.missingKeys)")
         #expect(audit.decodableKeys.contains("char_diandian"))
         #expect(audit.decodableKeys.contains("char_diandian_cheer"))
+        #expect(ArtResources.cardAnimals == ["char_fox_sit", "char_bear_sit", "char_owl_sit"])
+        #expect(Set(ArtResources.cardAnimals).isSubset(of: audit.decodableKeys))
         #expect(audit.decodableKeys.count == ArtResources.Content.migrated.union(ArtResources.runtime).count)
     }
 

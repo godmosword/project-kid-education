@@ -21,8 +21,12 @@ enum ArtResources {
         static let all: Set<String> = migrated.union(pending)
     }
 
-    /// 不在內容 JSON 裡、執行期才會用到的圖（P2 吉祥物「點點」正面與完成慶祝歡呼姿態）。
-    static let runtime: Set<String> = ["char_diandian", "char_diandian_cheer"]
+    /// 不在內容 JSON 裡、執行期才會用到的圖（吉祥物「點點」與紙雕小動物）。
+    static let runtime: Set<String> = Set(["char_diandian", "char_diandian_cheer"] + cardAnimals)
+
+    /// 找注音的卡片動物，由第一張卡到第三張卡。
+    /// 「狐」是ㄏ開頭、「貓」是ㄇ開頭，內容固定把ㄏ放第一張、ㄇ放第三張，順序不要改。
+    static let cardAnimals = ["char_fox_sit", "char_bear_sit", "char_owl_sit"]
 
     /// 由共用角色渲染負責的內容 key。注音版沒有角色渲染。
     static let roleRenderedContentKeys: Set<String> = []

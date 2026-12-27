@@ -5,6 +5,7 @@ struct FindCarView: View {
     let store: GameStore
     /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
     var onMerge: (() -> Void)?
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         VStack(spacing: 12) {
@@ -89,16 +90,40 @@ struct FindCarView: View {
 
     @ViewBuilder private func face(of id: String) -> some View {
         if store.round.prompt == .symbol {
-            Text(store.glyph(of: id))
-                .font(PaperCutTheme.fixedFont(size: 72))
-                .foregroundStyle(Theme.ink)
-                .frame(maxWidth: .infinity, minHeight: Theme.optionCard)
+            VStack(spacing: 2) {
+                // 動物只看卡片的位置，和答案無關；VoiceOver 只唸注音。
+                Image(animal(of: id))
+                    .resizable()
+                    .scaledToFit()
+                    .frame(maxHeight: .infinity)
+                    .accessibilityHidden(true)
+                Text(store.glyph(of: id))
+                    .font(PaperCutTheme.fixedFont(size: 52))
+                    .foregroundStyle(Theme.ink)
+                    .frame(height: 58)
+            }
+            .padding(.top, 8)
+            .padding(.bottom, 4)
+            .frame(maxWidth: .infinity)
+            .containerRelativeFrame(.vertical) { height, _ in cardHeight(in: height) }
         } else {
             let compact = store.round.options.count == 3
             CarPlaceholderView(characterID: id, plate: name(of: id), highlighted: store.selected == id && store.outcome != nil,
                                compact: compact)
                 .frame(maxWidth: .infinity, minHeight: compact ? 112 : 168)
         }
+    }
+
+    private func animal(of id: String) -> String {
+        let index = store.round.options.firstIndex(of: id) ?? 0
+        return ArtResources.cardAnimals[index % ArtResources.cardAnimals.count]
+    }
+
+    /// 上下兩排卡片用掉剩下的高度：扣掉題目 44、喇叭 88、間距 36、上下留白 24。
+    /// 標題會變高（大字級、語音提示）時用最小高度，小螢幕才放得下。
+    private func cardHeight(in height: CGFloat) -> CGFloat {
+        if typeSize.isAccessibilitySize || store.needsVoice { return Theme.optionCard }
+        return min(max((height - 192) / 2, Theme.optionCard), 200)
     }
 
     /// 找注音唸發音字（玻），不唸字形；找車車是車牌上的詞。

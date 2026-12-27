@@ -48,20 +48,25 @@
 
 ### 3.1 App 執行期衍生檔（由已核准設定稿裁切縮放，非另一次生圖）
 
-以下檔案皆以預乘透明度（premultiplied alpha）Lanczos 縮放、四周保留 8 px 透明邊、縮至高 600 px 產出，登入 `ArtResources.runtime`：
+以下檔案由母檔處理而成，皆以預乘透明度（premultiplied alpha）Lanczos 縮放、四周保留 8 px 透明邊、縮至高 600 px 產出，登入 `ArtResources.runtime`：
 
 | App key | 檔案路徑 | 尺寸 | SHA-256 | 來源母檔 | 接入階段與說明 |
 |---|---|---|---|---|---|
 | `char_diandian` | `app/KidEducation/Assets.xcassets/char_diandian.imageset/char_diandian.png` | 478×600 | `d09f03348d99f5b882a34d1a0df6181235908b86d92dbb5b80795a2cfdb140d0` | `design/art/d1/dian-turnaround.png` 正面 | 第二階段接入 `SpeechBubble` 旁白夥伴頭像（沿用 `40d8acd^` 既有裁切檔） |
 | `char_diandian_cheer` | `app/KidEducation/Assets.xcassets/char_diandian_cheer.imageset/char_diandian_cheer.png` | 592×600 | `401798d291a6f397570c701d0a6db030f4a25fda0cbaa5656ded129f362c4237` | `design/art/d1/dian-expressions.png` 左上歡呼表情 | 第二階段接入 `CelebrationView` 過關慶祝主圖 |
+| `char_fox_sit` | `app/KidEducation/Assets.xcassets/char_fox_sit.imageset/char_fox_sit.png` | 482×600 | `b4e11a63f83082abe9119a8d5251ddd8c05a4b9b549915c98de2109f9d06caa2` | `design/art/papercut/fox-sit.jpg` | 找注音卡片的狐狸；去掉洋紅底與投影，縮至高 600 px |
+| `char_bear_sit` | `app/KidEducation/Assets.xcassets/char_bear_sit.imageset/char_bear_sit.png` | 435×600 | `4dc99c0b159c219ef3c720e48b340d073f938554e490d727d06697ebf7e1b4c1` | `design/art/papercut/bear-sit.jpg` | 找注音卡片的小熊；去掉洋紅底與投影，縮至高 600 px |
+| `char_owl_sit` | `app/KidEducation/Assets.xcassets/char_owl_sit.imageset/char_owl_sit.png` | 444×600 | `7aaa7cd2cc79d9b11c37867a48fc57dbaaf73564281930276fe31395fc282420` | `design/art/papercut/owl-sit.jpg` | 找注音卡片的貓頭鷹；去掉洋紅底與投影，縮至高 600 px |
 
 ### 3.2 注音版新生成圖片（待第三至第五階段填入）
 
-目前尚無注音版新生成圖片（`app/KidEducation/Art/ArtResources.swift` 的 `Content.migrated` 為空集合）。後續第三至第五階段每核准一張新生成圖，即於下表新增一列並在下方附完整 prompt：
+紙雕小動物的母檔如下，完整 prompt 在第 5 節。內容 JSON 的配圖仍未製作（`ArtResources.Content.migrated` 為空集合）。之後每核准一張新圖，就在下表新增一列並附完整 prompt：
 
 | App／設計稿 key | 檔案路徑 | 尺寸 | SHA-256 | 工具 | 生圖日期 | 參考圖 | Michael 核准 | 商用條款 |
 |---|---|---|---|---|---|---|---|---|
-| _（尚無新製圖片）_ | — | — | — | — | — | — | — | — |
+| `fox-sit` | `design/art/papercut/fox-sit.jpg` | 1024×1024 | `80747ff50af9de18fddab091628095f9b266af25dba3d74f3555cae1d4aee81b` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-sit` | `design/art/papercut/bear-sit.jpg` | 1024×1024 | `df6e64c0e6498b59ce238b910d2b9371b95934f7d4308c7d74b0f5f0312d3886` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `owl-sit` | `design/art/papercut/owl-sit.jpg` | 1024×1024 | `c12f71db9ea81dd9a4f87dd156e64e72475bdbf41c3de846426b96eb6ccfbf85` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
 
 ---
 
@@ -133,4 +138,37 @@ Character turnaround sheet of "DianDian", a small round friendly robot buddy in 
 Style: flat vector illustration for a children's learning app, soft rounded shapes, thick friendly outlines, bright but gentle colors, simple shading, clean shapes, playful and calm, no gradients noise.
 Constraints: for ages 5-8, friendly and not scary, no text or letters anywhere in the image, no real people, no children, no brand logos, no existing cartoon characters, no religious symbols, no flags, no weapons, no injuries. Color palette: cream #FFF8EC background, yellow #F5B82E, green #3BAA6E, orange #F08A3C, purple #A98BF0, coral #F2877A, blue #1E6FC2.
 Expression sheet of "DianDian" (same design as the reference image), four expressions: happy; curious (head slightly tilted, eyes wide); guiding (one arm reaching out and pointing to the side, as if showing the way); encouraging (both fists up, warm smile). Front view, transparent background.
+```
+
+---
+
+## 5. 紙雕小動物的完整 Prompt
+
+提供給 Grok 的提示詞如下。Grok 實際送出的內容若有改寫，取得後補登。
+
+### `papercut/fox-sit`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, two or three stacked paper layers and small soft shadows between the layers. Clean, simple shapes with a bold clear silhouette that is still recognizable at 64 px. Front lighting, bright and gentle storybook colors, calm and friendly mood for children ages 3 to 8.
+Character: a small friendly fox. Bright orange-red paper body (#E8552B), cream muzzle, chest and tail tip (#FFF3DC), dark brown inner ears and paws (#4A3328), a leaf-green neck scarf (#4F9A3A), round black eyes with one white highlight, closed-mouth gentle smile, fluffy tail visible on the left side. Pose: sitting upright, facing the viewer.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+Original character design. No text, letters, numbers, Zhuyin or Chinese characters, no logos, no real people, no children, no existing cartoon characters, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/bear-sit`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, two or three stacked paper layers and small soft shadows between the layers. Clean, simple shapes with a bold clear silhouette that is still recognizable at 64 px. Front lighting, bright and gentle storybook colors, calm and friendly mood for children ages 3 to 8.
+Character: a small round friendly bear. Warm brown paper body (#8A5A3B), lighter tan muzzle and paw pads (#D9A877), an open sunny-yellow vest (#F2B92E) with two small round buttons, round black eyes with one white highlight, closed-mouth gentle smile. Pose: sitting with legs forward, arms relaxed at the sides, facing the viewer.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+Original character design. No text, letters, numbers, Zhuyin or Chinese characters, no logos, no real people, no children, no existing cartoon characters, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/owl-sit`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, two or three stacked paper layers and small soft shadows between the layers. Clean, simple shapes with a bold clear silhouette that is still recognizable at 64 px. Front lighting, bright and gentle storybook colors, calm and friendly mood for children ages 3 to 8.
+Character: a small round friendly owl. Sky-blue paper body (#3F8FCB) with darker blue layered wing feathers (#2C6FA6), cream face discs and scalloped cream belly feathers (#FFF3DC), small orange beak and feet (#F08A3C), large round black eyes with one white highlight, two short soft ear tufts. Pose: standing upright with wings folded at the sides, facing the viewer.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+Original character design. No text, letters, numbers, Zhuyin or Chinese characters, no logos, no real people, no children, no existing cartoon characters, no sharp teeth, no claws, nothing scary. Square 1:1.
 ```
