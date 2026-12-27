@@ -24,6 +24,8 @@
 - **權利**：[條款](https://spacexsi.com/legal/terms-of-service)（2026-10-27 更新）寫明，在法律允許範圍內 Output 的權利歸使用者。[說明頁](https://spacexsi.com/legal/faq)寫可以商用。
 - **標示來源**：條款要求依[品牌準則](https://spacexsi.com/legal/brand-guidelines)標示。做法是在地圖最下面和 App Store 說明寫「動物插圖：Created with Grok」，不使用商標圖，也不做連結。
 - **未確認**：條款同一句也寫「取得許可」，但沒有列出申請方式。上架前要弄清楚。
+- **企業條款**：上面是個人用戶條款，它另外寫開發者和企業適用[企業條款](https://x.ai/legal/terms-of-service-enterprise)（2026-10-27 更新，用 API 屬於這一份）。企業條款寫明 Output 全部歸客戶，查核時沒看到標示來源或取得許可的要求，但客戶要自行負責侵權等風險。正式圖若改用 API 產生，就能避開上面那點。
+- 登錄圖片時，要寫明是用個人帳號還是 API 產生。
 - 不得對外宣稱是人類繪製。
 
 ---
