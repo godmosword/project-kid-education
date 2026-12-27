@@ -6,6 +6,8 @@
 
 ## 1. 生圖工具商用條款查核紀錄
 
+### 1.1 OpenAI
+
 **2026-10-04 商用條款查核（2026-12-20 Michael 確認通過）。**  
 工具：OpenAI 生圖（本 repo 原始紀錄為 `built-in image_gen`／`built-in image_gen via Codex (codex exec)`，未綁定單一子模型名稱）。同一天查核兩份皆自 2026-01-01 生效之合約：[Individual Terms of Use](https://openai.com/policies/row-terms-of-use/) 與 [API／Business Services Agreement](https://openai.com/policies/business-terms/) 第 4.1、4.4 節。無論圖像產自個人端或商業／API 端，兩份條款皆在法律允許範圍內將 Output 權利讓與使用者：
 
@@ -13,7 +15,16 @@
 - **(b) 非獨特性**：Output 可能與其他使用者生成之結果相似或不具獨特性（見個人條款及商業協議第 4.4 節）。
 - **(c) 揭露義務**：**不得將生成圖像對外宣稱為人類繪製或手繪**（不得把 Output 表示為 human-generated）。
 
-所有用於兒童教育產品之生成內容仍須持續遵守工具方 Usage Policies 與本專案 [art-spec.md](art-spec.md) 第 2 節生圖紅線。若後續階段改用其他生圖工具（例如 Grok 影像生成）或工具方更新服務條款，須在本節補登查核日期與條款連結後始得將圖片納入 App。
+所有用於兒童教育產品之生成內容仍須持續遵守工具方 Usage Policies 與本專案 [art-spec.md](art-spec.md) 第 2 節生圖紅線。若後續階段改用其他生圖工具或工具方更新服務條款，須在本節補登查核日期與條款連結後始得將圖片納入 App。
+
+### 1.2 Grok（紙雕小動物用）
+
+**2026-12-27 查核；圖片進 App 前還要 Michael 確認。** x.ai 的條款頁現在會轉到 spacexsi.com。
+
+- **權利**：[條款](https://spacexsi.com/legal/terms-of-service)（2026-10-27 更新）寫明，在法律允許範圍內 Output 的權利歸使用者。[說明頁](https://spacexsi.com/legal/faq)寫可以商用。
+- **標示來源**：條款要求依[品牌準則](https://spacexsi.com/legal/brand-guidelines)標示。做法是在地圖最下面和 App Store 說明寫「動物插圖：Created with Grok」，不使用商標圖，也不做連結。
+- **未確認**：條款同一句也寫「取得許可」，但沒有列出申請方式。上架前要弄清楚。
+- 不得對外宣稱是人類繪製。
 
 ---
 
