@@ -3,18 +3,17 @@ import SwiftUI
 /// 紙雕改版的色票與字型，對應 design/tokens/kideducation.tokens.json 的 `paper`（改值時兩邊一起改）。
 /// 文字與圖示一律用 `Theme.ink`：白字在亮橘、草綠上只有約 2.9:1。
 enum PaperCutTheme {
-    static let base = Theme.bg
+    /// 整頁的暖米色紙底，比卡片深一點，卡片才浮得起來。
+    static let base = Color(hex: 0xFCF1DC)
     /// 厚卡紙的正面。
-    static let card = Color(hex: 0xFBF3E2)
+    static let card = Color(hex: 0xFFFAF0)
     /// 對話框等寫字的紙牌。
     static let plate = Color(hex: 0xF7EEDA)
     /// 厚卡紙的側面。
     static let edge = Color(hex: 0xD9CBAE)
     static let shadow = Color(hex: 0xC9B28C)
-    /// 縫線只是裝飾，不能當狀態提示。
-    static let stitch = Color(hex: 0xB08968)
     static let orange = Color(hex: 0xF27336)
-    /// 按鈕側面與外框：對底色 3.8:1，亮橘本身只有 2.8:1。
+    /// 按鈕側面與外框：對底色 3.5:1，亮橘本身不到 3:1。
     static let orangeEdge = Color(hex: 0xD85A22)
     static let green = Color(hex: 0x76A43E)
     static let greenEdge = Color(hex: 0x5C8A2E)

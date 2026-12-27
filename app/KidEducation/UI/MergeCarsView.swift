@@ -159,7 +159,6 @@ private enum MergeCardMark {
 }
 
 /// 「輪到我」是虛線粗框加手指，「已選」是實線粗框加箭頭。兩者都不靠動畫，也不借用答對與播放中的樣式。
-/// 這裡的卡紙不加裝飾縫線：縫線也是虛線，會和「輪到我」混淆。
 private struct MergeCardChrome: ViewModifier {
     let mark: MergeCardMark
 

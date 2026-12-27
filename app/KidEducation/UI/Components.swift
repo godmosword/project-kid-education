@@ -41,7 +41,7 @@ struct CardChrome: ViewModifier {
         content
             .background {
                 PaperSheet(shape: RoundedRectangle(cornerRadius: Theme.cardRadius),
-                           face: isHighlighted ? Theme.speaking : PaperCutTheme.card, stitched: true)
+                           face: isHighlighted ? Theme.speaking : PaperCutTheme.card)
             }
             .overlay(RoundedRectangle(cornerRadius: Theme.cardRadius)
                 .stroke(state == .correct ? Theme.ink : Theme.cardStroke, lineWidth: state == .correct ? 4 : 2))
