@@ -25,7 +25,7 @@
 - **標示來源**：條款要求依[品牌準則](https://spacexsi.com/legal/brand-guidelines)標示。做法是在地圖最下面和 App Store 說明寫「動物插圖：Created with Grok」，不使用商標圖，也不做連結。
 - **未確認**：條款同一句也寫「取得許可」，但沒有列出申請方式。上架前要弄清楚。
 - **企業條款**：上面是個人用戶條款，它另外寫開發者和企業適用[企業條款](https://x.ai/legal/terms-of-service-enterprise)（2026-10-27 更新，用 API 屬於這一份）。企業條款寫明 Output 全部歸客戶，查核時沒看到標示來源或取得許可的要求，但客戶要自行負責侵權等風險。正式圖若改用 API 產生，就能避開上面那點。
-- 登錄圖片時，要寫明是用個人帳號還是 API 產生。
+- 八張紙雕小動物都由 Michael 用個人帳號的 Grok bot 產生（2026-12-27 確認），所以適用個人用戶條款，畫面和 App Store 說明要保留來源標示。Michael 決定不另外記錄模型名稱。
 - 不得對外宣稱是人類繪製。
 
 ---
@@ -69,14 +69,14 @@
 
 | App／設計稿 key | 檔案路徑 | 尺寸 | SHA-256 | 工具 | 生圖日期 | 參考圖 | Michael 核准 | 商用條款 |
 |---|---|---|---|---|---|---|---|---|
-| `fox-sit` | `design/art/papercut/fox-sit.jpg` | 1024×1024 | `80747ff50af9de18fddab091628095f9b266af25dba3d74f3555cae1d4aee81b` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `bear-sit` | `design/art/papercut/bear-sit.jpg` | 1024×1024 | `df6e64c0e6498b59ce238b910d2b9371b95934f7d4308c7d74b0f5f0312d3886` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `owl-sit` | `design/art/papercut/owl-sit.jpg` | 1024×1024 | `c12f71db9ea81dd9a4f87dd156e64e72475bdbf41c3de846426b96eb6ccfbf85` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `fox-run` | `design/art/papercut/fox-run.png` | 1024×1024 | `446834694d0d948bc00d0b8d328218d3e7aa6f07756364ccc3b7f7f009cf9a0d` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `bear-run` | `design/art/papercut/bear-run.png` | 1024×1024 | `59e0f7fc7a4d07d431ddcf3a0349a0a3043b410807b199300d4b311389e37446` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `fox-cheer` | `design/art/papercut/fox-cheer.png` | 1024×1024 | `9df3ce299286442a159c00e3f29a92e13347790a3641b705b81571f978c683db` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `bear-cheer` | `design/art/papercut/bear-cheer.png` | 1024×1024 | `502ea382c208ae418d82e89efc4a1d08db14e530f0be18ec7da5c7b799004795` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `owl-cheer` | `design/art/papercut/owl-cheer.png` | 1024×1024 | `109a428044573a7dff2e4a67f93d7ce9d2b6af587376138e858bb44cb686966f` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | `owl-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-sit` | `design/art/papercut/fox-sit.jpg` | 1024×1024 | `80747ff50af9de18fddab091628095f9b266af25dba3d74f3555cae1d4aee81b` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-sit` | `design/art/papercut/bear-sit.jpg` | 1024×1024 | `df6e64c0e6498b59ce238b910d2b9371b95934f7d4308c7d74b0f5f0312d3886` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `owl-sit` | `design/art/papercut/owl-sit.jpg` | 1024×1024 | `c12f71db9ea81dd9a4f87dd156e64e72475bdbf41c3de846426b96eb6ccfbf85` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-run` | `design/art/papercut/fox-run.png` | 1024×1024 | `446834694d0d948bc00d0b8d328218d3e7aa6f07756364ccc3b7f7f009cf9a0d` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-run` | `design/art/papercut/bear-run.png` | 1024×1024 | `59e0f7fc7a4d07d431ddcf3a0349a0a3043b410807b199300d4b311389e37446` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-cheer` | `design/art/papercut/fox-cheer.png` | 1024×1024 | `9df3ce299286442a159c00e3f29a92e13347790a3641b705b81571f978c683db` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-cheer` | `design/art/papercut/bear-cheer.png` | 1024×1024 | `502ea382c208ae418d82e89efc4a1d08db14e530f0be18ec7da5c7b799004795` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `owl-cheer` | `design/art/papercut/owl-cheer.png` | 1024×1024 | `109a428044573a7dff2e4a67f93d7ce9d2b6af587376138e858bb44cb686966f` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `owl-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
 
 ---
 
