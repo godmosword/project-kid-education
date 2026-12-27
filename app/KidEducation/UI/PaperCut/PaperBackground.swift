@@ -1,10 +1,13 @@
 import SwiftUI
 import UIKit
 
-/// 整頁的紙底：暖米白加很淡的紙紋。紙紋由程式畫一小塊再拼接，不需要圖檔。
+/// 整頁的紙底：暖米白、剪紙風景，最上面加很淡的紙紋。紙紋由程式畫一小塊再拼接，不需要圖檔。
 struct PaperBackground: View {
+    let scene: PaperScene
+
     var body: some View {
         PaperCutTheme.base
+            .overlay { PaperScenery(scene: scene) }
             .overlay {
                 Image(uiImage: PaperGrain.tile)
                     .resizable(resizingMode: .tile)

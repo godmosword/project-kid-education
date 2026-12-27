@@ -29,15 +29,26 @@ struct FontCoverageTests {
         #expect(missing(in: Self.zhuyin + Self.tones, font: try embeddedFont()).isEmpty)
     }
 
-    @Test("車車關卡卡片與題目用到的字都有字形")
+    @Test("每一站的卡片與題目用到的字都有字形")
     func episodeTextGlyphsExist() throws {
         let font = try embeddedFont()
-        let url = try #require(Bundle.main.url(forResource: "ep-06", withExtension: "json", subdirectory: "episodes"))
-        let json = try #require(try JSONSerialization.jsonObject(with: Data(contentsOf: url)) as? [String: Any])
-        let words = try #require(json["words"] as? [[String: Any]])
-        let text = words.compactMap { $0["text"] as? String }.joined() + (json["title"] as? String ?? "")
-        #expect(!text.isEmpty)
-        #expect(missing(in: text, font: font).isEmpty)
+        let urls = try #require(Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "episodes"))
+        #expect(urls.count >= 4)
+        for url in urls {
+            let text = strings(in: try JSONSerialization.jsonObject(with: Data(contentsOf: url)))
+                .filter { !$0.isASCII }
+            #expect(missing(in: text, font: font).isEmpty, "\(url.lastPathComponent)")
+        }
+    }
+
+    /// 把 JSON 裡所有字串接起來。
+    private func strings(in value: Any) -> String {
+        switch value {
+        case let text as String: text
+        case let list as [Any]: list.map(strings(in:)).joined()
+        case let object as [String: Any]: object.values.map(strings(in:)).joined()
+        default: ""
+        }
     }
 
     @Test("併入字型設定後，App 名稱與直向鎖定沒有被蓋掉")

@@ -29,7 +29,7 @@ struct MergeCarsView: View {
             }
             bottomBar
         }
-        .background { PaperBackground() }
+        .background { PaperBackground(scene: .game) }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.roundIndex)
         .onAppear {
             store.start()

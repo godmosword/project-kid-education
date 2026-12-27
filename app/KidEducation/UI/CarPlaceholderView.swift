@@ -193,25 +193,40 @@ struct MergeCarPlaceholder: View {
     }
 }
 
-/// 合體後的兩台車：從左右滑到中間接起來。減少動態效果時直接接好。
+/// 合體後的兩台車：從左右撞在一起，後面彈出「碰！」的放射紙片。減少動態效果時直接顯示結果。
 struct MergedCarsView: View {
     let initial: String
     let final: String
+    /// 完成頁只放車，不放放射紙片。
+    var burst = true
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var joined = false
+
+    private var settled: Bool { joined || reduceMotion }
 
     var body: some View {
         HStack(spacing: 0) {
             MergeCarPlaceholder(kind: .head, glyph: initial)
                 .frame(width: 124)
-                .offset(x: joined || reduceMotion ? 0 : -48)
+                .offset(x: settled ? 0 : -72)
             Capsule().fill(Theme.ink)
                 .frame(width: 14, height: 8)
             MergeCarPlaceholder(kind: .wagon, glyph: final)
                 .frame(width: 124)
-                .offset(x: joined || reduceMotion ? 0 : 48)
+                .offset(x: settled ? 0 : 72)
         }
-        .animation(reduceMotion ? nil : .spring(duration: 0.45, bounce: 0.3), value: joined)
+        .animation(reduceMotion ? nil : .spring(duration: 0.4, bounce: 0.35), value: joined)
+        .background {
+            if burst {
+                // 上下只比車子多一點，不蓋到大喇叭。
+                Burst().fill(PaperCutTheme.yellow)
+                    .frame(width: 320, height: 128)
+                    .scaleEffect(settled ? 1 : 0.4)
+                    .opacity(settled ? 1 : 0)
+                    // 等兩台車碰到才彈出來。
+                    .animation(reduceMotion ? nil : .spring(duration: 0.3, bounce: 0.4).delay(0.16), value: joined)
+            }
+        }
         .onAppear { joined = true }
         .accessibilityHidden(true)
     }

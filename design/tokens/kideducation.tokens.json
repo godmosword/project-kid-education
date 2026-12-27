@@ -25,7 +25,14 @@
       "green-edge": { "$value": "#5C8A2E", "$description": "草綠按鈕的側面與外框；paper.base 上 3.7:1" },
       "yellow": { "$value": "#F6C431", "$description": "地圖站牌的完成標記與彩旗；配 ink 8.7:1，另加 ✓，不只靠顏色" },
       "trail": { "$value": "#E8C48A", "$description": "地圖上的小路（裝飾）" },
-      "trail-stitch": { "$value": "#B08968", "$description": "小路的縫線（裝飾）" }
+      "trail-stitch": { "$value": "#B08968", "$description": "小路的縫線與彩旗的線（裝飾）" },
+      "hill-back": { "$value": "#CFE3A2", "$description": "地圖後層山丘（裝飾）" },
+      "hill-middle": { "$value": "#B7D584", "$description": "地圖中層山丘（裝飾）" },
+      "hill-front": { "$value": "#AED07A", "$description": "地圖前層山丘；action 對它 3.1:1，不要再加深" },
+      "sign-edge": { "$value": "#6B6455", "$description": "地圖站牌的外框與側面；對三層山丘 3.4:1 以上" },
+      "hill-pale": { "$value": "#E4EDC4", "$description": "遊戲與完成頁後層山丘；orange-edge 對它 3.2:1、ink 11.7:1" },
+      "hill-pale-front": { "$value": "#DBE8B4", "$description": "遊戲與完成頁前層山丘；orange-edge 對它 3.0:1、green-edge 3.2:1，不要再加深" },
+      "lighthouse": { "$value": "#D8432E", "$description": "燈塔的紅條紋（裝飾，不用來表示對錯）" }
     },
     "action": { "$value": "#1A7A4B", "$description": "狀態框（輪到我、已選、旁白播放中）與舊畫面的大喇叭；paper.card 上 5.1:1。主按鈕已改用 paper.orange" },
     "on-action": { "$value": "#FFFFFF" },

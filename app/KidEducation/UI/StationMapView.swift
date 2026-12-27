@@ -51,7 +51,7 @@ struct StationMapView: View {
             // 站數多或字很大時才捲得動；放得下就不會移動。
             .onAppear { if let current { proxy.scrollTo(current.id, anchor: .center) } }
         }
-        .background { PaperBackground() }
+        .background { PaperBackground(scene: .map) }
         .task { await speaker.speak([SpeechLine(text: title, role: .narrator)], userInitiated: false) { _ in } }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { speaker.stop() }
@@ -67,7 +67,8 @@ struct StationMapView: View {
                     StationSign(station: station, isCurrent: station == current)
                 }
                 .buttonStyle(PaperButtonStyle(shape: RoundedRectangle(cornerRadius: Theme.cardRadius),
-                                              face: PaperCutTheme.card, edge: Theme.cardStroke))
+                                              face: PaperCutTheme.card, edge: PaperCutTheme.signEdge,
+                                              touchOutset: CGSize(width: 16, height: 22)))
                 .anchorPreference(key: SignCenters.self, value: .center) { [$0] }
                 .frame(maxWidth: .infinity, alignment: station.number.isMultiple(of: 2) ? .trailing : .leading)
                 .accessibilityLabel(station.spokenLabel)
@@ -172,32 +173,6 @@ private struct Trail: View {
         ZStack {
             path.stroke(PaperCutTheme.trail, style: StrokeStyle(lineWidth: 26, lineCap: .round))
             path.stroke(PaperCutTheme.trailStitch, style: StrokeStyle(lineWidth: 2.5, dash: [9, 9]))
-        }
-    }
-}
-
-/// 全部玩完時掛在最上面的彩旗。
-private struct Bunting: View {
-    private let colors = [PaperCutTheme.orange, PaperCutTheme.yellow, PaperCutTheme.green]
-
-    var body: some View {
-        HStack(spacing: 8) {
-            ForEach(0..<7, id: \.self) { index in
-                Flag().fill(colors[index % colors.count]).frame(width: 30, height: 34)
-            }
-        }
-        .overlay(alignment: .top) { Rectangle().fill(PaperCutTheme.trailStitch).frame(height: 3) }
-        .accessibilityHidden(true)
-    }
-
-    private struct Flag: Shape {
-        func path(in rect: CGRect) -> Path {
-            Path { path in
-                path.move(to: rect.origin)
-                path.addLine(to: CGPoint(x: rect.maxX, y: rect.minY))
-                path.addLine(to: CGPoint(x: rect.midX, y: rect.maxY))
-                path.closeSubpath()
-            }
         }
     }
 }
