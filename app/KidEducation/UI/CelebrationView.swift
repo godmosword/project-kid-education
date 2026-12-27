@@ -1,42 +1,28 @@
 import SwiftUI
 
-/// 完成一局：這局的注音或車車、星星與正向鼓勵。點點不再出現。
+/// 完成一局：三隻動物歡呼、這局的注音、星星與正向鼓勵。點點不再出現。
 struct CelebrationView: View {
     let stars: Int
     let title: String
     var cheerText = "這一局完成了"
-    var carID: String = "car_ambulance_anan"
-    var plate: String = "救護車"
-    /// 有值時改放合體的車（車頭、車廂的注音），不放 `carID`。
-    var mergedPlates: (initial: String, final: String)?
-    /// 有值時改放這一局學到的注音。
+    /// 這一局的注音，放在動物下面。
     var learnedGlyphs: [String] = []
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var appeared = false
 
     var body: some View {
         VStack(spacing: 12) {
-            Group {
-                if let mergedPlates {
-                    MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final, burst: false)
-                } else if !learnedGlyphs.isEmpty {
-                    HStack(spacing: 12) {
-                        ForEach(learnedGlyphs, id: \.self) { glyph in
-                            Text(glyph)
-                                .font(PaperCutTheme.fixedFont(size: 48))
-                                .foregroundStyle(Theme.ink)
-                                .frame(maxWidth: 68, minHeight: 88, maxHeight: 88)
-                                .modifier(CardChrome())
-                        }
+            VStack(spacing: 4) {
+                HStack(spacing: 8) {
+                    ForEach(ArtResources.cheerAnimals, id: \.self) { animal in
+                        Image(animal).resizable().scaledToFit().frame(height: 100)
                     }
-                } else {
-                    CarPlaceholderView(characterID: carID, plate: plate, highlighted: true)
                 }
+                if !learnedGlyphs.isEmpty { glyphCards }
             }
-                .frame(height: 140)
-                .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
-                .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
-                .accessibilityHidden(true)
+            .scaleEffect(appeared || reduceMotion ? 1 : 0.85)
+            .animation(reduceMotion ? nil : .spring(duration: 0.45), value: appeared)
+            .accessibilityHidden(true)
             Text("太棒了")
                 .font(PaperCutTheme.font(.largeTitle))
                 .foregroundStyle(Theme.ink)
@@ -62,6 +48,20 @@ struct CelebrationView: View {
         .background(alignment: .top) { Bunting().offset(y: -8) }
         .accessibilityIdentifier("lesson.celebrate")
         .onAppear { appeared = true }
+    }
+
+    private var glyphCards: some View {
+        HStack(spacing: 12) {
+            ForEach(learnedGlyphs, id: \.self) { glyph in
+                Text(glyph)
+                    .font(PaperCutTheme.fixedFont(size: 40))
+                    .foregroundStyle(Theme.ink)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.6)
+                    .frame(maxWidth: 68, minHeight: 52, maxHeight: 52)
+                    .modifier(CardChrome())
+            }
+        }
     }
 
     /// 得到的星星是明黃紙片加橘邊；沒得到的只有外框。

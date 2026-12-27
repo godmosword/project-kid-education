@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// 一局「兩台車車合體」：聽音節，先點聲母車、再點韻母車。
+/// 一局「注音合體」：聽音節，先點聲母、再點韻母。
 @MainActor
 @Observable
 final class MergeStore {
@@ -18,7 +18,7 @@ final class MergeStore {
     private(set) var feedback: String?
     private(set) var isPlaying = false
     private(set) var starsEarned = 0
-    /// 每台車輕晃的次數；數字變了畫面就晃一次。
+    /// 每張卡輕晃的次數；數字變了畫面就晃一次。
     private(set) var wobbles: [String: Int] = [:]
 
     private let pronunciation: (any PronunciationProvider)?
@@ -84,9 +84,9 @@ final class MergeStore {
     func selectFinal(_ car: String) {
         guard phase == .play, !isMerged, !finalsLocked, finals.contains(car) else { return }
         guard initialSelected else {
-            feedback = "先點這台"
+            feedback = "先點這張"
             wobbles[round.initialCar, default: 0] += 1
-            say("先點這台")
+            say("先點這張")
             return
         }
         if car == round.finalCar {

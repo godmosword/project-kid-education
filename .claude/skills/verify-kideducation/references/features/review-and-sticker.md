@@ -21,4 +21,4 @@
 ## Gotchas
 
 - 舊的貼紙頁與家長卡已移除。
-- 現在的完成頁不再用點點歡呼圖，改成本集車車暫代圖（或二階合起來的車），見 [progress](./progress.md) 與 `references/design-map.md`。
+- 現在的完成頁不再用點點歡呼圖，改成三隻紙雕動物歡呼，見 [progress](./progress.md) 與 `references/design-map.md`。
