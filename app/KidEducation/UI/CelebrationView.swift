@@ -18,7 +18,7 @@ struct CelebrationView: View {
         VStack(spacing: 16) {
             Group {
                 if let mergedPlates {
-                    MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final)
+                    MergedCarsView(initial: mergedPlates.initial, final: mergedPlates.final, burst: false)
                 } else if !learnedGlyphs.isEmpty {
                     HStack(spacing: 12) {
                         ForEach(learnedGlyphs, id: \.self) { glyph in
@@ -43,9 +43,7 @@ struct CelebrationView: View {
                 .accessibilityAddTraits(.isHeader)
             HStack(spacing: 12) {
                 ForEach(0..<3, id: \.self) { index in
-                    Image(systemName: index < stars ? "star.fill" : "star")
-                        .font(.system(size: 44))
-                        .foregroundStyle(index < stars ? PaperCutTheme.orangeEdge : Theme.cardStroke)
+                    star(earned: index < stars)
                         .scaleEffect(appeared && !reduceMotion ? 1 : 0.6)
                         .animation(reduceMotion ? nil : .spring(duration: 0.45).delay(Double(index) * 0.08), value: appeared)
                 }
@@ -59,7 +57,23 @@ struct CelebrationView: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 16)
+        // 掛在上緣的空白處，不佔高度，小螢幕才不用捲動。
+        .background(alignment: .top) { Bunting().offset(y: -10) }
         .accessibilityIdentifier("lesson.celebrate")
         .onAppear { appeared = true }
+    }
+
+    /// 得到的星星是明黃紙片加橘邊；沒得到的只有外框。
+    private func star(earned: Bool) -> some View {
+        ZStack {
+            Image(systemName: earned ? "star.fill" : "star")
+                .font(.system(size: 44))
+                .foregroundStyle(earned ? PaperCutTheme.orangeEdge : Theme.cardStroke)
+            if earned {
+                Image(systemName: "star.fill")
+                    .font(.system(size: 30))
+                    .foregroundStyle(PaperCutTheme.yellow)
+            }
+        }
     }
 }
