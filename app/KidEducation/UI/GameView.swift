@@ -3,6 +3,8 @@ import SwiftUI
 /// 一局車車小遊戲：頂列長按離開、進度點、重聽，完成後再玩一次或去玩合體。
 struct GameView: View {
     @Bindable var store: GameStore
+    /// 完成頁寫的站名，例如「第 1 站」。
+    let stationTitle: String
     let onFinish: () -> Void
     let onExit: () -> Void
     /// 這一集沒有二階時是 nil，就不顯示「玩合體」。
@@ -50,11 +52,8 @@ struct GameView: View {
         case .celebrate:
             CelebrationView(
                 stars: store.starsEarned,
-                title: store.episode.title,
+                title: stationTitle,
                 cheerText: "這一局完成了",
-                carID: store.episode.coverImage,
-                plate: store.episode.word(id: store.episode.character(id: store.episode.coverImage)?.vehicleWord ?? "")?.text
-                    ?? store.episode.title,
                 learnedGlyphs: store.learnedGlyphs
             )
         }

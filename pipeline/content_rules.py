@@ -256,6 +256,30 @@ def check_episode_index(doc: dict, episode_ids: set[str]) -> list[Issue]:
     return issues
 
 
+def check_station_order(stations: list[dict], catalog: dict | None) -> dict[str, list[Issue]]:
+    """站照順序教注音：合體的車（含干擾車）只能用這站或前面的站找過的注音。
+
+    第 1 站只教聲母，合體一定會先遇到韻母，所以不檢查。
+    """
+    _, compounds = _catalog_parts(catalog)
+    issues: dict[str, list[Issue]] = {}
+    taught: set[str] = set()
+    for number, doc in enumerate(stations):
+        stages = doc.get("stages") or {}
+        for round_ in (stages.get("find_car") or {}).get("rounds") or []:
+            if round_.get("prompt") == "symbol":
+                taught.add(round_["target"])
+        if number == 0:
+            continue
+        for index, round_ in enumerate((stages.get("merge_cars") or {}).get("rounds") or []):
+            cars = [round_["initial_car"], round_["final_car"], *(round_.get("distractors") or [])]
+            unknown = [part for car in cars for part in compounds.get(car, [car]) if part not in taught]
+            if unknown:
+                issues.setdefault(doc["episode_id"], []).append(Issue(
+                    "R-EP-ORDER", f"$.stages.merge_cars.rounds[{index}]", f"還沒教過的注音：{'、'.join(unknown)}"))
+    return issues
+
+
 def check_episode(doc: dict, catalog: dict | None) -> list[Issue]:
     issues: list[Issue] = []
     characters = doc.get("characters") or []

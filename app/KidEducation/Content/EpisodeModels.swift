@@ -21,7 +21,8 @@ struct EpisodeWord: Hashable, Sendable {
     let initial: String
     let ttsText: String
     let audioKey: String
-    let image: String
+    /// 只有找車車題型需要圖。
+    let image: String?
 }
 
 struct FindCarRound: Hashable, Sendable {
@@ -64,9 +65,10 @@ struct Episode: Hashable, Sendable {
     let kind: String
     let schemaVersion: String
     let episodeID: String
-    let sourceSlug: String
+    /// 來源故事集與封面車：只有從故事集改編的站才有。
+    let sourceSlug: String?
     let title: String
-    let coverImage: String
+    let coverImage: String?
     let characters: [EpisodeCharacter]
     let words: [EpisodeWord]
     let syllables: [EpisodeSyllable]
@@ -84,7 +86,7 @@ struct Episode: Hashable, Sendable {
     }
 
     var imageKeys: Set<String> {
-        Set(characters.map(\.image) + words.map(\.image) + [coverImage])
+        Set(characters.map(\.image) + words.compactMap(\.image) + [coverImage].compactMap { $0 })
     }
 
     var wordSpeech: [String: String] {
@@ -144,7 +146,7 @@ extension EpisodeWord: Decodable {
         initial = try c.required("initial")
         ttsText = try c.required("tts_text")
         audioKey = try c.required("audio_key")
-        image = try c.required("image")
+        image = try c.optional("image")
     }
 }
 
@@ -223,11 +225,11 @@ extension Episode: Decodable {
         kind = try c.required("kind")
         schemaVersion = try c.required("schema_version")
         episodeID = try c.required("episode_id")
-        sourceSlug = try c.required("source_slug")
+        sourceSlug = try c.optional("source_slug")
         title = try c.required("title")
-        coverImage = try c.required("cover_image")
-        characters = try c.required("characters")
-        words = try c.required("words")
+        coverImage = try c.optional("cover_image")
+        characters = try c.optional("characters") ?? []
+        words = try c.optional("words") ?? []
         syllables = try c.optional("syllables") ?? []
         let stages: EpisodeStages = try c.required("stages")
         findCar = stages.findCar

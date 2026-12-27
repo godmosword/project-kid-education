@@ -26,7 +26,7 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
   ```
 - 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
   - 冷啟動會停在地圖；`-resetProgress` 只清進度，也停在地圖。
-  - UI 測試的 `Flow.launch(stage:round:)` 可送 `-openStage merge_cars` 直接開二階、送 `-round` 直接開一階某一題；證明冷啟動路徑時不要帶這些參數。
+  - UI 測試的 `Flow.launch(episode:stage:round:)` 可送 `-openEpisode st_02` 選站、送 `-openStage merge_cars` 直接開二階、送 `-round` 直接開一階某一題；證明冷啟動路徑時不要帶這些參數。
   - 舊的 `$C launch --unit`／`--beat`／`--unlock-all`／`--events` 不再改變入口。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。
@@ -64,7 +64,7 @@ $C build --for-testing && $C install && $C doctor      # doctor 的 ui-tests 要
 $C drive --flow find-car-wrong-then-right              # 只跑、不截圖：回報通過或失敗（連跑 3 次抓不穩定）
 ```
 
-可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`、`find-car-play-again`、`merge-cars-from-find-car`、`merge-cars-wrong-then-right`、`merge-cars-complete-hold-exit`、`merge-cars-next`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
+可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`、`find-car-play-again`、`merge-cars-from-find-car`、`merge-cars-wrong-then-right`、`merge-cars-complete-hold-exit`、`merge-cars-next`、`station-two`、`station-last`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
 **2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開，停在地圖）。舊的 `--unit`／`--unlock-all`／`--beat`／`--events` 不再改變入口。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 
@@ -91,7 +91,7 @@ $C snapshot --run $RUN --name findcar-tree            # 需要時：無障礙元
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
 
-`snapshot` 不帶參數時落在冷啟動的畫面，也就是**地圖**（元素樹裡應有 `stationmap.home`、`stationmap.title`、`station.ep_06`）。`--unit`／`--beat` 不再改變入口（見 Launch），`snapshot` 也沒有 `--stage`／`--round`，所以到不了一階和二階；需要那些畫面的元素樹要另外補流程（走 `/agent-plan`）。
+`snapshot` 不帶參數時落在冷啟動的畫面，也就是**地圖**（元素樹裡應有 `stationmap.home`、`stationmap.title`、`station.ep_06`、`station.st_02`、`station.st_03`）。`--unit`／`--beat` 不再改變入口（見 Launch），`snapshot` 也沒有 `--stage`／`--round`，所以到不了一階和二階；需要那些畫面的元素樹要另外補流程（走 `/agent-plan`）。
 
 **只打開 App 的證據（V1 的做法，例如 `map/app-launch`）：**
 

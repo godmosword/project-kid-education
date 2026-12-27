@@ -19,7 +19,7 @@
 |---|---|---|
 | `stationmap.home` | 地圖最外層容器 | 在地圖上 |
 | `stationmap.title` | 「選一站出發」；全部玩完是「全部完成了」 | 在地圖上 |
-| `station.<集數 id>` | 站牌，例如 `station.ep_06` | 在地圖上 |
+| `station.<集數 id>` | 站牌，例如 `station.ep_06`、`station.st_02` | 在地圖上 |
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
 | `findcar.home` | 找注音畫面容器 | 一階作答中 |
@@ -41,14 +41,16 @@
 | `unit.exit` | 頂列的 X（長按離開） | 遊戲中與完成頁 |
 
 - 頂列的進度點沒有 identifier，只有無障礙標籤（例如「第 1 關，共 4 關」）；完成頁也還在頂列，不要拿它當「完成頁沒有點點」的反證。
-- 冷啟動證明不要用 `-round` 或 `-openStage`。`Flow.launch(stage:round:)` 只能準備前置狀態。
+- 冷啟動證明不要用 `-round` 或 `-openStage`。`Flow.launch(episode:stage:round:)` 只能準備前置狀態。
 
 ## Full sweep
 
 | 功能 | 進入點 | 怎麼證明 |
 |---|---|---|
 | [station-map](./station-map.md) | `open-station`：打開 App → 地圖 → 點第 1 站 | 可證明：`record --flow find-car-launch` |
-| station-map | `leave-station`：二階完成頁主按鈕 → 地圖 | 可證明：`record --flow merge-cars-next` |
+| station-map | `next-station`：第 1 站二階完成頁 → 下一站 → 第 2 站 | 可證明：`record --flow merge-cars-next` |
+| station-map | `station-two`：地圖 → 第 2 站找注音 4 題 → 合體 | 可證明：`record --flow station-two` |
+| station-map | `leave-station`：最後一站合體 4 題 → 回地圖 | 可證明：`record --flow station-last` |
 | [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 地圖 → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |

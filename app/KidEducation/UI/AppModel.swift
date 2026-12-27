@@ -97,6 +97,11 @@ final class AppModel {
     /// 正在玩的那一站；在地圖上是 nil。
     private var currentEpisodeID: String? { gameStore?.episode.episodeID ?? mergeStore?.episode.episodeID }
 
+    /// 正在玩的站名；在地圖上是空字串。
+    var stationTitle: String {
+        stations.first { $0.id == currentEpisodeID }.map { "第 \($0.number) 站" } ?? ""
+    }
+
     /// 下一站；最後一站是 nil。
     var nextStationID: String? {
         let ids = stations.map(\.id)

@@ -2,6 +2,8 @@
   "kind": "episode_index",
   "schema_version": "1.0.0",
   "episodes": [
-    "ep_06"
+    "ep_06",
+    "st_02",
+    "st_03"
   ]
 }

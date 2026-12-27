@@ -1,0 +1,172 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_02",
+  "title": "ㄚㄜㄧㄨ",
+  "words": [
+    {
+      "id": "w_laba",
+      "text": "喇叭",
+      "zhuyin": "ㄌㄚˇㄅㄚ",
+      "initial": "sym_l",
+      "tts_text": "喇叭",
+      "audio_key": "word_laba"
+    },
+    {
+      "id": "w_heshui",
+      "text": "喝水",
+      "zhuyin": "ㄏㄜㄕㄨㄟˇ",
+      "initial": "sym_h",
+      "tts_text": "喝水",
+      "audio_key": "word_heshui"
+    },
+    {
+      "id": "w_shuidi",
+      "text": "水滴",
+      "zhuyin": "ㄕㄨㄟˇㄉㄧ",
+      "initial": "sym_sh",
+      "tts_text": "水滴",
+      "audio_key": "word_shuidi"
+    },
+    {
+      "id": "w_chufa",
+      "text": "出發",
+      "zhuyin": "ㄔㄨㄈㄚ",
+      "initial": "sym_ch",
+      "tts_text": "出發",
+      "audio_key": "word_chufa"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_ba",
+      "zhuyin": "ㄅㄚ",
+      "parts": [
+        "sym_b",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "巴",
+      "audio_key": "syllable_ba1"
+    },
+    {
+      "id": "syl_he",
+      "zhuyin": "ㄏㄜ",
+      "parts": [
+        "sym_h",
+        "sym_e"
+      ],
+      "tone": 1,
+      "tts_text": "喝",
+      "audio_key": "syllable_he1"
+    },
+    {
+      "id": "syl_di",
+      "zhuyin": "ㄉㄧ",
+      "parts": [
+        "sym_d",
+        "sym_i"
+      ],
+      "tone": 1,
+      "tts_text": "滴",
+      "audio_key": "syllable_di1"
+    },
+    {
+      "id": "syl_chu",
+      "zhuyin": "ㄔㄨ",
+      "parts": [
+        "sym_ch",
+        "sym_u"
+      ],
+      "tone": 1,
+      "tts_text": "出",
+      "audio_key": "syllable_chu1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_a",
+          "options": [
+            "sym_u",
+            "sym_a"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_e",
+          "options": [
+            "sym_e",
+            "sym_u",
+            "sym_a"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_i",
+          "options": [
+            "sym_a",
+            "sym_u",
+            "sym_i"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_u",
+          "options": [
+            "sym_e",
+            "sym_u",
+            "sym_i"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_ba",
+          "word": "w_laba",
+          "initial_car": "sym_b",
+          "final_car": "sym_a"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_he",
+          "word": "w_heshui",
+          "initial_car": "sym_h",
+          "final_car": "sym_e",
+          "distractors": [
+            "sym_o"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_di",
+          "word": "w_shuidi",
+          "initial_car": "sym_d",
+          "final_car": "sym_i",
+          "distractors": [
+            "sym_u"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_chu",
+          "word": "w_chufa",
+          "initial_car": "sym_ch",
+          "final_car": "sym_u",
+          "distractors": [
+            "sym_e"
+          ]
+        }
+      ]
+    }
+  }
+}
