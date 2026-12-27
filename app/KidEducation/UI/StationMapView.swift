@@ -42,6 +42,11 @@ struct StationMapView: View {
                         .accessibilityAddTraits(.isHeader)
                         .accessibilityIdentifier("stationmap.title")
                     signs
+                    // Grok 的品牌準則要求標示來源；不是按鈕，也沒有連結。
+                    Text("動物插圖：Created with Grok")
+                        .font(PaperCutTheme.fixedFont(size: 17))
+                        .foregroundStyle(Theme.ink)
+                        .accessibilityIdentifier("stationmap.credit")
                 }
                 .padding(.horizontal, 32)
                 .padding(.vertical, 16)

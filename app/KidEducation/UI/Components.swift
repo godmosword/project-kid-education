@@ -47,7 +47,9 @@ struct CardChrome: ViewModifier {
                 .stroke(state == .correct ? Theme.ink : Theme.cardStroke, lineWidth: state == .correct ? 4 : 2))
             .overlay(alignment: .topTrailing) {
                 if isHighlighted {
-                    Image(systemName: "speaker.wave.2.fill").font(.headline).foregroundStyle(Theme.ink).padding(8)
+                    // 圖示固定大小：跟著系統字級放大會蓋到卡片上的動物。
+                    Image(systemName: "speaker.wave.2.fill").font(.system(size: 17, weight: .semibold))
+                        .foregroundStyle(Theme.ink).padding(8)
                         .accessibilityHidden(true)
                 }
             }
