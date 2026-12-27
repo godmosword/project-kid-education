@@ -2,7 +2,7 @@
 
 打開 App 的第一個畫面。一條小路連著幾塊站牌，每站是 `content/episodes/index.json` 的一集。語音唸「選一站出發」。站牌寫站號和這站的四個注音，下面是兩個玩法的標記：耳朵是找注音、連結是合體，玩過就變黃底加 ✓。第一個沒玩完的站有綠色粗框和亮橘「玩這站」。全部站都能點，不上鎖。
 
-目前只有第 1 站（ㄅㄏㄔㄉ）。
+目前三站：第 1 站 `ep_06`（ㄅㄏㄔㄉ）、第 2 站 `st_02`（ㄚㄜㄧㄨ；合體 ㄅㄚ、ㄏㄜ、ㄉㄧ、ㄔㄨ）、第 3 站 `st_03`（ㄇㄊㄍㄕ；合體 ㄇㄚ、ㄊㄧ、ㄍㄜ、ㄕㄨ）。
 
 ## Sub-features
 
@@ -19,7 +19,9 @@
 ## Driving it with control-kideducation
 
 - `record --flow find-car-launch`：冷啟動、看到地圖、點第 1 站。
-- `record --flow merge-cars-next`：二階完成頁按主按鈕回地圖，看得到合體標記變黃。
+- `record --flow merge-cars-next`：第 1 站二階完成頁按「下一站」，進入第 2 站。
+- `record --flow station-two`：從地圖點第 2 站，打完找注音，再合起第一題。
+- `record --flow station-last`：第 3 站合體 4 題，按「回地圖」，看得到第 3 站的合體標記變黃。
 - `record --flow find-car-complete-hold-exit`：長按 X 回地圖，再點同一站接到合體。
 - `all-done`：needs-flow。
 

@@ -4,7 +4,7 @@
 
 - `schema/` — JSON Schema（`common`、`zhuyin_symbols`、`zhuyin_level`、`episode`、`episode_index`）
 - `zhuyin/` — 37 符號定義表與 L1–L4 課程
-- `episodes/` — 車車小遊戲單集內容（目前只有 ep-6：一階 `find_car`、二階 `merge_cars`）
+- `episodes/` — 地圖上每一站的內容（一階 `find_car`、二階 `merge_cars`），順序照 `index.json`
 
 ## 驗證
 
@@ -22,7 +22,9 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 - `symbols.json`：21 聲母、3 介音、13 韻母、四聲與輕聲、結合韻。`tts_text` 是系統語音原型要念的字；`audio_key` 是之後預錄音檔的檔名（不含副檔名）。
 - `level_1_symbols.json`～`level_4_mixed.json`：分級課程。L1 一開始開放；其後等級的 `unlock_requires` 指向前一級 `level_id`。
 
-- `ep-06.json` 的一階題型：`symbol` 是聽音找注音（`target`、`options` 填注音符號 id）；`word`、`initial` 是找車車（`target` 填詞、`options` 填角色）。目前四題都是 `symbol`，注音選二階四題的聲母。
+- `ep-06.json` 的一階題型：`symbol` 是聽音找注音（`target`、`options` 填注音符號 id）；`word`、`initial` 是找車車（`target` 填詞、`options` 填角色）。目前每一站都是 `symbol`。
+- 新增一站：加一個內容檔，並把 `episode_id` 加進 `index.json`，App 的地圖就會多一塊站牌。只用 `symbol` 題型時不必填 `source_slug`、`cover_image`、`characters` 和詞的 `image`。
+- 目前三站：`ep-06.json`（ㄅㄏㄔㄉ）、`st-02.json`（ㄚㄜㄧㄨ）、`st-03.json`（ㄇㄊㄍㄕ）。三張卡的題目裡，ㄏ放第一張、ㄇ放第三張：這兩個位置之後會放狐狸和貓頭鷹，名字的開頭音要和卡片一致，才不會誤導。
 
 ## 規則代號
 
@@ -52,4 +54,5 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 | R-EP-TTS | 詞或音節的 `tts_text` 缺少，或只是注音字形 |
 | R-EP-SPELL | 音節的 `parts` 和 `zhuyin` 不一致，或二階兩台車合起來不等於音節 |
 | R-EP-MERGE | 二階車的種類不對（左聲母、右韻母），或干擾車數量不對、和正解相同（第 1 題 0 台，之後每題 1 台） |
+| R-EP-ORDER | 第 2 站起，合體用到了還沒教過的注音 |
 | R-EP-IMAGE | 圖 key 不是 `car_*` 或 `prop_*` |

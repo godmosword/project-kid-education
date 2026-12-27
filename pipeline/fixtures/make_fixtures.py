@@ -46,6 +46,8 @@ def course_files() -> dict[str, dict]:
         "level_4_mixed.json": load("level_4_mixed.json"),
         "index.json": load("index.json", EPISODES),
         "ep-06.json": load("ep-06.json", EPISODES),
+        "st-02.json": load("st-02.json", EPISODES),
+        "st-03.json": load("st-03.json", EPISODES),
     }
 
 
@@ -70,6 +72,9 @@ def main() -> None:
     write_case("valid", "base", base, None)
 
     word_base = deepcopy(base)
+    # 只留 ep-6：後面的站靠它的找注音題先教過聲母。
+    word_base["index.json"]["episodes"] = ["ep_06"]
+    del word_base["st-02.json"], word_base["st-03.json"]
     word_base["ep-06.json"]["stages"]["find_car"]["rounds"] = deepcopy(WORD_ROUNDS)
     write_case("valid", "word_rounds", word_base, None)
 
@@ -155,6 +160,17 @@ def main() -> None:
     merge_case("missing_distractor", ["R-EP-MERGE"], lambda ep, rounds: rounds[1].pop("distractors"))
     merge_case("distractor_is_answer", ["R-EP-MERGE"], lambda ep, rounds: rounds[1].update(distractors=["sym_e"]))
     merge_case("unknown_distractor", ["R-EP-REF"], lambda ep, rounds: rounds[1].update(distractors=["sym_missing"]))
+
+    def station_case(name: str, codes: list[str], change) -> None:
+        files = deepcopy(base)
+        change(files)
+        write_case("invalid", f"station_{name}", files, codes)
+
+    station_case("distractor_not_taught", ["R-EP-ORDER"],
+                 lambda files: files["st-02.json"]["stages"]["merge_cars"]["rounds"][1].update(distractors=["sym_o"]))
+    station_case("wrong_order", ["R-EP-ORDER"], lambda files: files["index.json"].update(episodes=["ep_06", "st_03", "st_02"]))
+    station_case("word_round_without_words", ["R-EP-OPTIONS", "R-EP-ORDER", "R-EP-REF"],
+                 lambda files: files["st-03.json"]["stages"]["find_car"]["rounds"][0].update(prompt="word", target="w_missing"))
 
     print("wrote fixtures")
 

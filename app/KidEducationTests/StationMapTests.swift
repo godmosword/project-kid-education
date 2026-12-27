@@ -24,6 +24,7 @@ struct StationMapTests {
             #expect(first.number == 1)
             #expect(first.glyphs == ["ㄅ", "ㄏ", "ㄔ", "ㄉ"])
             #expect(!first.isDone)
+            #expect(model.stations.map { $0.glyphs.joined() } == ["ㄅㄏㄔㄉ", "ㄚㄜㄧㄨ", "ㄇㄊㄍㄕ"])
         }
     }
 
@@ -52,8 +53,10 @@ struct StationMapTests {
     func nextStationFollowsOrder() throws {
         try withModel { model, _ in
             let ids = model.stations.map(\.id)
+            #expect(ids.count == 3)
             for (index, id) in ids.enumerated() {
                 model.openStation(id)
+                #expect(model.stationTitle == "第 \(index + 1) 站")
                 #expect(model.nextStationID == (index + 1 < ids.count ? ids[index + 1] : nil))
                 model.goToNextStation()
                 #expect(model.gameStore?.episode.episodeID == (index + 1 < ids.count ? ids[index + 1] : nil))

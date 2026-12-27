@@ -1,10 +1,10 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://kideducation.invalid/schema/episode.schema.json",
-  "title": "車車小遊戲單集內容 v1.1",
-  "description": "一集故事後的車車小遊戲題庫。物件封閉。一階 find_car 必填，題型 word／initial 的 target 是詞、options 是角色，symbol 的 target 與 options 都是注音符號；二階 merge_cars 選填。",
+  "title": "車車小遊戲單集內容 v1.2",
+  "description": "一集故事後的車車小遊戲題庫。物件封閉。一階 find_car 必填，題型 word／initial 的 target 是詞、options 是角色，symbol 的 target 與 options 都是注音符號；二階 merge_cars 選填。角色、封面、來源集數和詞圖只有找車車題型才需要，找注音的站可以不填。",
   "type": "object",
-  "required": ["kind", "schema_version", "episode_id", "source_slug", "title", "cover_image", "characters", "words", "stages"],
+  "required": ["kind", "schema_version", "episode_id", "title", "stages"],
   "properties": {
     "kind": { "const": "episode" },
     "schema_version": { "$ref": "common.schema.json#/$defs/semver" },
@@ -43,7 +43,7 @@
     },
     "word": {
       "type": "object",
-      "required": ["id", "text", "zhuyin", "initial", "tts_text", "audio_key", "image"],
+      "required": ["id", "text", "zhuyin", "initial", "tts_text", "audio_key"],
       "properties": {
         "id": { "$ref": "common.schema.json#/$defs/id" },
         "text": { "type": "string", "minLength": 1, "maxLength": 6 },

@@ -88,18 +88,50 @@ final class FlowMergeCarsCompleteHoldExit: FlowTestCase {
     }
 }
 
-/// 打完二階最後一題，按完成頁的主按鈕離開這一站。
+/// 打完第 1 站二階最後一題，按「下一站」進入第 2 站的找注音。
 final class FlowMergeCarsNext: FlowTestCase {
     @MainActor
     func testFlow() {
-        // 從最後一題開始準備前置狀態；要證明的是「完成 → 主按鈕 → 離開這一站」。
+        // 從最後一題開始準備前置狀態；要證明的是「完成 → 下一站 → 第 2 站第 1 題」。
         let app = Flow.launch(stage: "merge_cars", round: 3)
         Flow.waitHittable(Flow.element(app, "merge.initial.sym_d"))
         Frames.begin()
         MergeFlow.merge(app, initial: "sym_d", final: "sym_eng")
         Frames.tap(Flow.element(app, "unit.next"))
-        // 目前只有一站，主按鈕是「回地圖」。
-        Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖") { Flow.element(app, "station.ep_06").exists }
+        Frames.tap(Flow.element(app, "merge.next"), until: "進入第 2 站") { Flow.element(app, "option.sym_a").exists }
+        Frames.end()
+    }
+}
+
+/// 在地圖點第 2 站，打完找注音 4 題，再進合體合起第一題。
+final class FlowStationTwo: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "station.st_02"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "station.st_02"), until: "進入第 2 站") { Flow.element(app, "option.sym_a").exists }
+        for answer in ["sym_a", "sym_e", "sym_i", "sym_u"] { playRound(app, answer: answer) }
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入第 2 站的合體") {
+            Flow.element(app, "merge.initial.sym_b").exists
+        }
+        MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        Frames.end()
+    }
+}
+
+/// 打完最後一站的合體 4 題，按「回地圖」。
+final class FlowStationLast: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(episode: "st_03", stage: "merge_cars")
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_m"))
+        Frames.begin()
+        for (initial, final) in [("sym_m", "sym_a"), ("sym_t", "sym_i"), ("sym_g", "sym_e"), ("sym_sh", "sym_u")] {
+            MergeFlow.merge(app, initial: initial, final: final)
+            Frames.tap(Flow.element(app, "unit.next"))
+        }
+        Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖") { Flow.element(app, "station.st_03").exists }
         Frames.end()
     }
 }

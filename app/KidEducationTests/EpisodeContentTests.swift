@@ -7,7 +7,7 @@ struct EpisodeContentTests {
     @Test("repo 裡的 ep-6 能嚴格載入，一階有 4 題")
     func loadsFindCarEpisode() throws {
         let catalog = try RepoContent.episodes()
-        #expect(catalog.index.episodes == ["ep_06"])
+        #expect(catalog.index.episodes == ["ep_06", "st_02", "st_03"])
         let episode = try #require(catalog.episode(id: "ep_06"))
         #expect(episode.title == "安安救護車")
         #expect(episode.sourceSlug == "ep-6")
@@ -37,6 +37,35 @@ struct EpisodeContentTests {
         // 第一張之後會放狐狸，「狐」是ㄏ開頭；ㄏ放在別張會把孩子引到錯的卡。
         for round in rounds where round.options.contains("sym_h") {
             #expect(round.options.first == "sym_h")
+        }
+    }
+
+    @Test("第 2 站起，合體只用這站或前面找過的注音")
+    func mergeUsesTaughtSymbols() throws {
+        let catalog = try RepoContent.course().catalog
+        let episodes = try RepoContent.episodes()
+        var taught: Set<String> = []
+        for (index, id) in episodes.index.episodes.enumerated() {
+            let episode = try #require(episodes.episode(id: id))
+            taught.formUnion(episode.findCar.rounds.map(\.target))
+            guard index > 0 else { continue }
+            for round in try #require(episode.mergeCars).rounds {
+                for car in [round.initialCar, round.finalCar] + round.distractors {
+                    let symbols = catalog.compound(id: car)?.parts ?? [car]
+                    #expect(taught.isSuperset(of: symbols), "\(id) \(round.id)")
+                }
+            }
+        }
+    }
+
+    @Test("不同站共用同一個 audio_key 時，要唸的字也相同")
+    func sharedAudioKeysAgree() throws {
+        var spoken: [String: String] = [:]
+        for episode in try RepoContent.episodes().episodes {
+            for (key, text) in episode.syllableSpeech.merging(episode.wordSpeech, uniquingKeysWith: { first, _ in first }) {
+                #expect(spoken[key] == nil || spoken[key] == text, "\(key)")
+                spoken[key] = text
+            }
         }
     }
 
@@ -121,8 +150,8 @@ struct EpisodeContentTests {
         let directory = FileManager.default.temporaryDirectory.appendingPathComponent("ep-\(UUID().uuidString)")
         try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
         defer { try? FileManager.default.removeItem(at: directory) }
-        try FileManager.default.copyItem(at: source.appendingPathComponent("index.json"),
-                                         to: directory.appendingPathComponent("index.json"))
+        let index = #"{"kind": "episode_index", "schema_version": "1.0.0", "episodes": ["ep_06"]}"#
+        try Data(index.utf8).write(to: directory.appendingPathComponent("index.json"))
         let json = try String(contentsOf: source.appendingPathComponent("ep-06.json"), encoding: .utf8)
         let changed = try change(json)
         try #require(changed != json)

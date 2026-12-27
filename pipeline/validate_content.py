@@ -19,7 +19,7 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from content_rules import (
-    Issue, check_course, check_episode, check_episode_index, check_level, check_strings, check_symbols,
+    Issue, check_course, check_episode, check_episode_index, check_level, check_station_order, check_strings, check_symbols,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -151,6 +151,12 @@ def validate_set(files: list[Path], validators: dict) -> dict[Path, list[Issue]]
         results[path] += check_episode(doc, catalog)
     for path, doc in index_docs:
         results[path] += check_episode_index(doc, episode_ids)
+        by_id = {episode.get("episode_id"): (episode_path, episode) for episode_path, episode in episodes}
+        listed = [by_id[item] for item in doc["episodes"] if item in by_id]
+        if len(listed) == len(doc["episodes"]):  # 有缺檔時已經報錯，順序就不重複檢查
+            order_issues = check_station_order([episode for _, episode in listed], catalog)
+            for episode_path, episode in listed:
+                results[episode_path] += order_issues.get(episode["episode_id"], [])
     return results
 
 

@@ -3,6 +3,7 @@ import SwiftUI
 /// 二階「兩台車車合體」：左邊聲母車、右邊韻母車，先左後右各點一下。
 struct MergeCarsView: View {
     let store: MergeStore
+    let stationTitle: String
     let onPlayAgain: () -> Void
     /// 長按 X：回地圖。
     let onExit: () -> Void
@@ -62,7 +63,7 @@ struct MergeCarsView: View {
         case .celebrate:
             CelebrationView(
                 stars: store.starsEarned,
-                title: store.episode.title,
+                title: stationTitle,
                 mergedPlates: (store.glyph(of: store.round.initialCar), store.glyph(of: store.round.finalCar))
             )
         }

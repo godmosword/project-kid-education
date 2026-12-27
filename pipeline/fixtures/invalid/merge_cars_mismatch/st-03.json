@@ -1,0 +1,172 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_03",
+  "title": "ㄇㄊㄍㄕ",
+  "words": [
+    {
+      "id": "w_mama",
+      "text": "媽媽",
+      "zhuyin": "ㄇㄚㄇㄚ˙",
+      "initial": "sym_m",
+      "tts_text": "媽媽",
+      "audio_key": "word_ma1ma5"
+    },
+    {
+      "id": "w_tiqiu",
+      "text": "踢球",
+      "zhuyin": "ㄊㄧㄑㄧㄡˊ",
+      "initial": "sym_t",
+      "tts_text": "踢球",
+      "audio_key": "word_tiqiu"
+    },
+    {
+      "id": "w_gege",
+      "text": "哥哥",
+      "zhuyin": "ㄍㄜㄍㄜ˙",
+      "initial": "sym_g",
+      "tts_text": "哥哥",
+      "audio_key": "word_ge1ge5"
+    },
+    {
+      "id": "w_shubao",
+      "text": "書包",
+      "zhuyin": "ㄕㄨㄅㄠ",
+      "initial": "sym_sh",
+      "tts_text": "書包",
+      "audio_key": "word_shubao"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_ma",
+      "zhuyin": "ㄇㄚ",
+      "parts": [
+        "sym_m",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "媽",
+      "audio_key": "syllable_ma1"
+    },
+    {
+      "id": "syl_ti",
+      "zhuyin": "ㄊㄧ",
+      "parts": [
+        "sym_t",
+        "sym_i"
+      ],
+      "tone": 1,
+      "tts_text": "踢",
+      "audio_key": "syllable_ti1"
+    },
+    {
+      "id": "syl_ge",
+      "zhuyin": "ㄍㄜ",
+      "parts": [
+        "sym_g",
+        "sym_e"
+      ],
+      "tone": 1,
+      "tts_text": "哥",
+      "audio_key": "syllable_ge1"
+    },
+    {
+      "id": "syl_shu",
+      "zhuyin": "ㄕㄨ",
+      "parts": [
+        "sym_sh",
+        "sym_u"
+      ],
+      "tone": 1,
+      "tts_text": "書",
+      "audio_key": "syllable_shu1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_m",
+          "options": [
+            "sym_g",
+            "sym_m"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_t",
+          "options": [
+            "sym_t",
+            "sym_g",
+            "sym_m"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_g",
+          "options": [
+            "sym_sh",
+            "sym_g",
+            "sym_m"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_sh",
+          "options": [
+            "sym_t",
+            "sym_g",
+            "sym_sh"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_ma",
+          "word": "w_mama",
+          "initial_car": "sym_m",
+          "final_car": "sym_a"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_ti",
+          "word": "w_tiqiu",
+          "initial_car": "sym_t",
+          "final_car": "sym_i",
+          "distractors": [
+            "sym_a"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_ge",
+          "word": "w_gege",
+          "initial_car": "sym_g",
+          "final_car": "sym_e",
+          "distractors": [
+            "sym_u"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_shu",
+          "word": "w_shubao",
+          "initial_car": "sym_sh",
+          "final_car": "sym_u",
+          "distractors": [
+            "sym_e"
+          ]
+        }
+      ]
+    }
+  }
+}
