@@ -52,8 +52,18 @@ struct AssetCatalogTests {
         #expect(audit.decodableKeys.contains("char_diandian"))
         #expect(audit.decodableKeys.contains("char_diandian_cheer"))
         #expect(ArtResources.cardAnimals == ["char_fox_sit", "char_bear_sit", "char_owl_sit"])
-        #expect(Set(ArtResources.cardAnimals).isSubset(of: audit.decodableKeys))
+        let animals = Set(ArtResources.cardAnimals + ArtResources.mergeRunners + ArtResources.cheerAnimals)
+        #expect(animals.count == 8)
+        #expect(animals.isSubset(of: audit.decodableKeys))
         #expect(audit.decodableKeys.count == ArtResources.Content.migrated.union(ArtResources.runtime).count)
+    }
+
+    @Test("奔跑圖的寬高比和程式裡量的一致，注音才會落在紙卡上")
+    func runnerAspectMatchesImage() throws {
+        for animal in [MergeAnimal.initial, .final] {
+            let size = try #require(ArtResources.image(named: animal.running)).size
+            #expect(abs(size.width / size.height - animal.aspect) < 0.01, "\(animal.running)")
+        }
     }
 
     @Test("標成待製作的 key 不得已經在 App 裡解得出來")

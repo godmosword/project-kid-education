@@ -39,7 +39,7 @@ final class FlowMergeCarsFromFindCar: FlowTestCase {
         Flow.waitHittable(Flow.element(app, "station.ep_06"))
         Frames.begin()
         Flow.openFirstStation(app)
-        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入兩台車車合體") {
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入合體") {
             Flow.element(app, "merge.initial.sym_b").exists
         }
         MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
@@ -54,8 +54,8 @@ final class FlowMergeCarsWrongThenRight: FlowTestCase {
         let app = Flow.launch(stage: "merge_cars", round: 1)
         Flow.waitHittable(Flow.element(app, "merge.initial.sym_ch"))
         Frames.begin()
-        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "看到先點這台") {
-            MergeFlow.feedback(app, is: "先點這台")
+        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "看到先點這張") {
+            MergeFlow.feedback(app, is: "先點這張")
         }
         Frames.tap(Flow.element(app, "merge.initial.sym_ch"), until: "聲母車已選") {
             Flow.element(app, "merge.initial.sym_ch").isSelected

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 二階「兩台車車合體」：左邊聲母車、右邊韻母車，先左後右各點一下。
+/// 二階「注音合體」：左邊狐狸拿聲母、右邊小熊拿韻母，先左後右各點一下。
 struct MergeCarsView: View {
     let store: MergeStore
     let stationTitle: String
@@ -65,12 +65,12 @@ struct MergeCarsView: View {
             CelebrationView(
                 stars: store.starsEarned,
                 title: stationTitle,
-                mergedPlates: (store.glyph(of: store.round.initialCar), store.glyph(of: store.round.finalCar))
+                learnedGlyphs: [store.glyph(of: store.round.initialCar), store.glyph(of: store.round.finalCar)]
             )
         }
     }
 
-    /// 回饋直接換掉題目文字，不另外佔位置，車子不會跳動，小螢幕也放得下。
+    /// 回饋直接換掉題目文字，不另外佔位置，卡片不會跳動，小螢幕也放得下。
     private var heading: some View {
         Text(store.feedback ?? store.promptText)
             .font(PaperCutTheme.font(.title))
@@ -90,7 +90,7 @@ struct MergeCarsView: View {
     private var cars: some View {
         HStack(spacing: 16) {
             Button(action: store.selectInitial) {
-                card(.head, store.round.initialCar, mark: store.initialSelected ? .selected : .yourTurn)
+                card(.initial, store.round.initialCar, mark: store.initialSelected ? .selected : .yourTurn)
             }
             .buttonStyle(.plain)
             .accessibilityLabel("左邊的注音，\(store.spokenName(of: store.round.initialCar))")
@@ -100,7 +100,7 @@ struct MergeCarsView: View {
             VStack(spacing: 16) {
                 ForEach(Array(store.finals.enumerated()), id: \.element) { index, car in
                     Button { store.selectFinal(car) } label: {
-                        card(.wagon, car, mark: store.initialSelected ? .yourTurn : .none)
+                        card(.final, car, mark: store.initialSelected ? .yourTurn : .none)
                     }
                     .buttonStyle(.plain)
                     .disabled(store.finalsLocked)
@@ -114,10 +114,10 @@ struct MergeCarsView: View {
         .accessibilityElement(children: .contain)
     }
 
-    private func card(_ kind: MergeCarPlaceholder.Kind, _ car: String, mark: MergeCardMark) -> some View {
+    private func card(_ animal: MergeAnimal, _ car: String, mark: MergeCardMark) -> some View {
         let small = typeSize.isAccessibilitySize
-        return MergeCarPlaceholder(kind: kind, glyph: store.glyph(of: car), bodyHeight: small ? 32 : 52)
-            .padding(small ? 4 : 12)
+        return MergeAnimalFace(animal: animal, glyph: store.glyph(of: car), animalHeight: small ? 32 : 64)
+            .padding(small ? 4 : 10)
             .frame(maxWidth: .infinity, minHeight: small ? 96 : Theme.optionCard)
             .modifier(MergeCardChrome(mark: mark))
             .modifier(Wobble(count: store.wobbles[car] ?? 0))
@@ -125,7 +125,7 @@ struct MergeCarsView: View {
 
     private var result: some View {
         VStack(spacing: 8) {
-            MergedCarsView(initial: store.glyph(of: store.round.initialCar), final: store.glyph(of: store.round.finalCar))
+            MergedAnimalsView(initial: store.glyph(of: store.round.initialCar), final: store.glyph(of: store.round.finalCar))
             Text(store.syllable?.zhuyin ?? "")
                 .font(PaperCutTheme.fixedFont(size: 72))
                 .foregroundStyle(Theme.ink)

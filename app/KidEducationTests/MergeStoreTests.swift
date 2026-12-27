@@ -75,7 +75,7 @@ struct MergeStoreTests {
         for car in store.finals {
             try await settle(store)
             store.selectFinal(car)
-            #expect(store.feedback == "先點這台")
+            #expect(store.feedback == "先點這張")
             #expect(!store.isMerged)
         }
         #expect(store.wobbles[store.round.initialCar] == 2)

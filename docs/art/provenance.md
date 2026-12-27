@@ -25,7 +25,7 @@
 - **標示來源**：條款要求依[品牌準則](https://spacexsi.com/legal/brand-guidelines)標示。做法是在地圖最下面和 App Store 說明寫「動物插圖：Created with Grok」，不使用商標圖，也不做連結。
 - **未確認**：條款同一句也寫「取得許可」，但沒有列出申請方式。上架前要弄清楚。
 - **企業條款**：上面是個人用戶條款，它另外寫開發者和企業適用[企業條款](https://x.ai/legal/terms-of-service-enterprise)（2026-10-27 更新，用 API 屬於這一份）。企業條款寫明 Output 全部歸客戶，查核時沒看到標示來源或取得許可的要求，但客戶要自行負責侵權等風險。正式圖若改用 API 產生，就能避開上面那點。
-- 登錄圖片時，要寫明是用個人帳號還是 API 產生。
+- 八張紙雕小動物都由 Michael 用個人帳號的 Grok bot 產生（2026-12-27 確認），所以適用個人用戶條款，畫面和 App Store 說明要保留來源標示。Michael 決定不另外記錄模型名稱。
 - 不得對外宣稱是人類繪製。
 
 ---
@@ -57,6 +57,11 @@
 | `char_fox_sit` | `app/KidEducation/Assets.xcassets/char_fox_sit.imageset/char_fox_sit.png` | 482×600 | `b4e11a63f83082abe9119a8d5251ddd8c05a4b9b549915c98de2109f9d06caa2` | `design/art/papercut/fox-sit.jpg` | 找注音卡片的狐狸；去掉洋紅底與投影，縮至高 600 px |
 | `char_bear_sit` | `app/KidEducation/Assets.xcassets/char_bear_sit.imageset/char_bear_sit.png` | 435×600 | `4dc99c0b159c219ef3c720e48b340d073f938554e490d727d06697ebf7e1b4c1` | `design/art/papercut/bear-sit.jpg` | 找注音卡片的小熊；去掉洋紅底與投影，縮至高 600 px |
 | `char_owl_sit` | `app/KidEducation/Assets.xcassets/char_owl_sit.imageset/char_owl_sit.png` | 444×600 | `7aaa7cd2cc79d9b11c37867a48fc57dbaaf73564281930276fe31395fc282420` | `design/art/papercut/owl-sit.jpg` | 找注音卡片的貓頭鷹；去掉洋紅底與投影，縮至高 600 px |
+| `char_fox_run` | `app/KidEducation/Assets.xcassets/char_fox_run.imageset/char_fox_run.png` | 690×600 | `aa9cb61621dfcf8e66b38f519db4175900d526833e51ea8d9c469896627251b8` | `design/art/papercut/fox-run.png` | 合體時左邊的狐狸；去掉洋紅底與投影，縮至高 600 px |
+| `char_bear_run` | `app/KidEducation/Assets.xcassets/char_bear_run.imageset/char_bear_run.png` | 534×600 | `5c0c6c09cbeb4a18cd45a488feeb96b2c2cc40b8b958fb791f977027d74155b0` | `design/art/papercut/bear-run.png` | 合體時右邊的小熊；去掉洋紅底與投影，縮至高 600 px |
+| `char_fox_cheer` | `app/KidEducation/Assets.xcassets/char_fox_cheer.imageset/char_fox_cheer.png` | 501×600 | `c93151013a56e733efc176de5811a25b9b422ddcbe22740a15773193c7121530` | `design/art/papercut/fox-cheer.png` | 完成頁左邊；去掉洋紅底與投影，縮至高 600 px |
+| `char_bear_cheer` | `app/KidEducation/Assets.xcassets/char_bear_cheer.imageset/char_bear_cheer.png` | 503×600 | `fa42a1b34640b1f9ab19f13e9c7f9945ea563cc39aa28f123bd04193362f48e6` | `design/art/papercut/bear-cheer.png` | 完成頁中間；去掉洋紅底與投影，縮至高 600 px |
+| `char_owl_cheer` | `app/KidEducation/Assets.xcassets/char_owl_cheer.imageset/char_owl_cheer.png` | 681×600 | `0a031fd095c2f0c4f711300e8827574f4cb48c620abbeea874a9e97f0e5388ad` | `design/art/papercut/owl-cheer.png` | 完成頁右邊；去掉洋紅底與投影，縮至高 600 px |
 
 ### 3.2 注音版新生成圖片（待第三至第五階段填入）
 
@@ -64,9 +69,14 @@
 
 | App／設計稿 key | 檔案路徑 | 尺寸 | SHA-256 | 工具 | 生圖日期 | 參考圖 | Michael 核准 | 商用條款 |
 |---|---|---|---|---|---|---|---|---|
-| `fox-sit` | `design/art/papercut/fox-sit.jpg` | 1024×1024 | `80747ff50af9de18fddab091628095f9b266af25dba3d74f3555cae1d4aee81b` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `bear-sit` | `design/art/papercut/bear-sit.jpg` | 1024×1024 | `df6e64c0e6498b59ce238b910d2b9371b95934f7d4308c7d74b0f5f0312d3886` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
-| `owl-sit` | `design/art/papercut/owl-sit.jpg` | 1024×1024 | `c12f71db9ea81dd9a4f87dd156e64e72475bdbf41c3de846426b96eb6ccfbf85` | Grok（模型名稱與帳號方案待補） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-sit` | `design/art/papercut/fox-sit.jpg` | 1024×1024 | `80747ff50af9de18fddab091628095f9b266af25dba3d74f3555cae1d4aee81b` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-sit` | `design/art/papercut/bear-sit.jpg` | 1024×1024 | `df6e64c0e6498b59ce238b910d2b9371b95934f7d4308c7d74b0f5f0312d3886` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `owl-sit` | `design/art/papercut/owl-sit.jpg` | 1024×1024 | `c12f71db9ea81dd9a4f87dd156e64e72475bdbf41c3de846426b96eb6ccfbf85` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | 無 | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-run` | `design/art/papercut/fox-run.png` | 1024×1024 | `446834694d0d948bc00d0b8d328218d3e7aa6f07756364ccc3b7f7f009cf9a0d` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-run` | `design/art/papercut/bear-run.png` | 1024×1024 | `59e0f7fc7a4d07d431ddcf3a0349a0a3043b410807b199300d4b311389e37446` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `fox-cheer` | `design/art/papercut/fox-cheer.png` | 1024×1024 | `9df3ce299286442a159c00e3f29a92e13347790a3641b705b81571f978c683db` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `fox-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `bear-cheer` | `design/art/papercut/bear-cheer.png` | 1024×1024 | `502ea382c208ae418d82e89efc4a1d08db14e530f0be18ec7da5c7b799004795` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `bear-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
+| `owl-cheer` | `design/art/papercut/owl-cheer.png` | 1024×1024 | `109a428044573a7dff2e4a67f93d7ce9d2b6af587376138e858bb44cb686966f` | Grok（個人帳號，模型名稱未記錄） | 2026-12-27 | `owl-sit.jpg` | 2026-12-27 Michael 傳來選定的圖 | 見 1.2 節，上架前要確認 |
 
 ---
 
@@ -171,4 +181,54 @@ Layered paper-cut craft illustration of a single animal character, made from thi
 Character: a small round friendly owl. Sky-blue paper body (#3F8FCB) with darker blue layered wing feathers (#2C6FA6), cream face discs and scalloped cream belly feathers (#FFF3DC), small orange beak and feet (#F08A3C), large round black eyes with one white highlight, two short soft ear tufts. Pose: standing upright with wings folded at the sides, facing the viewer.
 One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
 Original character design. No text, letters, numbers, Zhuyin or Chinese characters, no logos, no real people, no children, no existing cartoon characters, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/fox-run`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, stacked paper layers and small soft shadows between the layers.
+Use exactly the same character as in the attached reference image: same face, proportions, colors, clothing and paper texture. Only the pose changes.
+Pose: running toward the right in side three-quarter view, happy open smile without teeth, holding one blank cream paper tile (#F3E3C3) out in front with both paws. The tile is completely blank, flat and fully visible.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+No text, letters, numbers, Zhuyin or Chinese characters, no logos, no people, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/bear-run`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, stacked paper layers and small soft shadows between the layers.
+Use exactly the same character as in the attached reference image: same face, proportions, colors, clothing and paper texture. Only the pose changes.
+Pose: running toward the left in side three-quarter view, happy open smile without teeth, holding one blank cream paper tile (#F3E3C3) out in front with both paws. The tile is completely blank, flat and fully visible.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+No text, letters, numbers, Zhuyin or Chinese characters, no logos, no people, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/fox-cheer`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, stacked paper layers and small soft shadows between the layers.
+Use exactly the same character as in the attached reference image: same face, proportions, colors, clothing and paper texture. Only the pose changes.
+Pose: standing and facing the viewer, both arms raised up in celebration, happy open smile without teeth.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+No text, letters, numbers, Zhuyin or Chinese characters, no logos, no people, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/bear-cheer`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, stacked paper layers and small soft shadows between the layers.
+Use exactly the same character as in the attached reference image: same face, proportions, colors, clothing and paper texture. Only the pose changes.
+Pose: standing and facing the viewer, both arms raised up in celebration, happy open smile without teeth.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+No text, letters, numbers, Zhuyin or Chinese characters, no logos, no people, no sharp teeth, no claws, nothing scary. Square 1:1.
+```
+
+### `papercut/owl-cheer`
+
+```text
+Layered paper-cut craft illustration of a single animal character, made from thick matte textured cardstock with visible paper grain, softly rounded cut edges, stacked paper layers and small soft shadows between the layers.
+Use exactly the same character as in the attached reference image: same face, proportions, colors, clothing and paper texture. Only the pose changes.
+Pose: standing and facing the viewer, both wings spread open and raised in celebration, happy open beak.
+One character only, full body, centered, generous margin on all sides. Background: one completely flat, uniform, solid pure magenta (#FF00FF) filling the whole image, with no texture, no gradient, no ground, no scenery, no frame, and no shadow cast on it. No magenta anywhere on the character.
+No text, letters, numbers, Zhuyin or Chinese characters, no logos, no people, no sharp teeth, no claws, nothing scary. Square 1:1.
 ```
