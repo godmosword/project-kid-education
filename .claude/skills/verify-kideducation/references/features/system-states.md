@@ -1,6 +1,6 @@
 # 系統狀態
 
-進背景時會用中性圖示遮住畫面（`KidEducationApp` 的 `PrivacyCover`：米色底＋`character.book.closed.fill` 圖示，沒有任何文字或孩子的內容）。整個 App 的字級上限是 `accessibility2`（`KidEducationApp` 的 `.dynamicTypeSize(...DynamicTypeSize.accessibility2)`）。減少動態效果、VoiceOver 仍需後續驗證。
+進背景時會用中性圖示遮住畫面（`KidEducationApp` 的 `PrivacyCover`：米色底＋`character.book.closed.fill` 圖示，沒有任何文字或孩子的內容）。整個 App 的字級上限是 `accessibility2`（`KidEducationApp` 的 `.dynamicTypeSize(...DynamicTypeSize.accessibility2)`）。減少動態效果在二階整局已於 2026-12-27 在 375×667 實看：合體直接顯示結果，沒有跑進來的動畫。一階的減少動態效果與 VoiceOver 仍需後續驗證。
 
 ## Sub-features
 

@@ -20,6 +20,7 @@ struct CelebrationView: View {
                 HStack(spacing: 8) {
                     ForEach(ArtResources.cheerAnimals, id: \.self) { animal in
                         Image(animal).resizable().scaledToFit().frame(height: animalHeight)
+                            .accessibilityIgnoresInvertColors()
                     }
                 }
                 if !learnedGlyphs.isEmpty { glyphCards }

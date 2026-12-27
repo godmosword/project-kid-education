@@ -26,6 +26,7 @@ struct MergeAnimalFace: View {
                 .resizable()
                 .scaledToFit()
                 .frame(height: animalHeight)
+                .accessibilityIgnoresInvertColors()
             // 注音字級固定：跟著系統放大的話，「ㄨㄚ」會超出卡片。
             Text(glyph)
                 .font(PaperCutTheme.fixedFont(size: 48))
@@ -50,7 +51,8 @@ struct MergedAnimalsView: View {
     private var settled: Bool { joined || reduceMotion }
 
     var body: some View {
-        HStack(spacing: 0) {
+        // 圖的邊緣有一點透明，間距用負的，兩隻手才會碰在一起。
+        HStack(spacing: -7) {
             runner(.initial, glyph: initial)
                 .offset(x: settled ? 0 : -72)
             runner(.final, glyph: final)
@@ -86,5 +88,7 @@ struct MergedAnimalsView: View {
                     .frame(width: 36, height: 42)
                     .position(x: width * animal.tileCenter.x, y: height * animal.tileCenter.y)
             }
+            // 放在 overlay 後面，紙卡上的字才會一起保持原色。
+            .accessibilityIgnoresInvertColors()
     }
 }
