@@ -27,14 +27,14 @@
 | `findcar.prompt` | 題目文字「聽一聽，找注音」（沒有中文語音時是「找出ㄅ」） | 一階作答中、還沒有回饋時；有回饋時換成 `feedback` |
 | `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
 | `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中 |
-| `feedback` | 回饋文字（答對了！／再試一次／先點這台／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
+| `feedback` | 回饋文字（答對了！／再試一次／先點左邊這張／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
 | `unit.replay` | 頂列再念一次 | 遊戲中（兩階共用頂列）；**完成頁不出現**（兩階都是） |
 | `unit.next` | 下一個／完成 | 該題答對（或合體）後 |
 | `game.toMerge` | 玩合體 | 一階第 1 題點卡片之前（喇叭旁），以及一階完成頁 |
 | `merge.home` | 二階作答區容器 | 二階作答中（合體後仍在） |
 | `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
 | `merge.initial.<id>`、`merge.final.<id>` | 左邊的注音、右邊的注音（干擾也用後者）。`<id>` 是符號或**複韻母** id，例如 ep_06 第 3 題右邊是 `merge.final.cmp_ua`（ㄨㄚ） | 二階合體之前 |
-| `merge.result` | 合體後的車＋注音（部分題目另加詞） | 二階該題合體後 |
+| `merge.result` | 合體後的狐狸和小熊＋大字注音（部分題目另加詞） | 二階該題合體後 |
 | `merge.next`、`merge.playAgain` | 下一站（最後一站是「回地圖」）、再玩合體 | 二階完成頁 |
 | `game.playAgain` | 完成頁再玩一次 | 一階完成頁 |
 | `lesson.celebrate` | 完成慶祝頁 | 一局完成後（兩階共用） |
@@ -59,7 +59,7 @@
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
 | [progress](./progress.md) | 完成頁長按離開 → 地圖 → 同一站接到合體 | 可證明：`record --flow find-car-complete-hold-exit` |
 | [merge-cars](./merge-cars.md) | `from-find-car`：冷啟動 → 地圖 → 第 1 站 → 玩合體 → 合起第一題 | 可證明：`record --flow merge-cars-from-find-car` |
-| merge-cars | `wrong-then-right`：順序點反 → 點干擾車 → 點對 | 可證明：`record --flow merge-cars-wrong-then-right` |
+| merge-cars | `wrong-then-right`：順序點反 → 點干擾卡 → 點對 | 可證明：`record --flow merge-cars-wrong-then-right` |
 | merge-cars、progress | `complete-hold-exit`：打完二階、完成頁長按離開回地圖 | 可證明：`record --flow merge-cars-complete-hold-exit` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
 | system-states | `background-cover`：不在使用中時的遮罩 | needs-flow（CLI 沒有切背景的命令，`Flows.swift` 也還沒有這支流程） |
@@ -70,7 +70,7 @@
 
 - [冒險島地圖](./station-map.md)：選站、完成標記、下一站、離開一站。
 - [聽聲音找注音](./find-car.md)：聽題、點卡、完成頁。
-- [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
+- [兩台車車合體](./merge-cars.md)：聽音節、先點左邊的聲母再點右邊的韻母、合體、完成頁。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：不在使用中的遮罩、輔助使用字級、內容載入失敗頁。
 - 舊地圖與 L1–L4 功能檔暫留，待之後清理 PR 刪除。

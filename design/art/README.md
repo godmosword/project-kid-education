@@ -40,3 +40,8 @@
 | `papercut/fox-sit.jpg` | 1024×1024 | 狐狸坐姿，找注音第一張卡 |
 | `papercut/bear-sit.jpg` | 1024×1024 | 小熊坐姿，找注音第二張卡 |
 | `papercut/owl-sit.jpg` | 1024×1024 | 貓頭鷹站姿，找注音第三張卡 |
+| `papercut/fox-run.png` | 1024×1024 | 狐狸奔跑，合體時左邊的狐狸 |
+| `papercut/bear-run.png` | 1024×1024 | 小熊奔跑，合體時右邊的小熊 |
+| `papercut/fox-cheer.png` | 1024×1024 | 狐狸歡呼，完成頁左邊 |
+| `papercut/bear-cheer.png` | 1024×1024 | 小熊歡呼，完成頁中間 |
+| `papercut/owl-cheer.png` | 1024×1024 | 貓頭鷹歡呼，完成頁右邊 |

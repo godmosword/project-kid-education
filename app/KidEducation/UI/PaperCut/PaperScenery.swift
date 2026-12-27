@@ -147,7 +147,7 @@ struct Bunting: View {
     }
 }
 
-/// 「碰！」的放射紙片：兩台車接上時從後面彈出來。
+/// 「碰！」的放射紙片：兩張卡碰上時從後面彈出來。
 struct Burst: Shape {
     var points = 14
 

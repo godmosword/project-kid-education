@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// 一局「兩台車車合體」：聽音節，先點聲母車、再點韻母車。
+/// 一局「注音合體」：聽音節，先點聲母、再點韻母。
 @MainActor
 @Observable
 final class MergeStore {
@@ -18,7 +18,7 @@ final class MergeStore {
     private(set) var feedback: String?
     private(set) var isPlaying = false
     private(set) var starsEarned = 0
-    /// 每台車輕晃的次數；數字變了畫面就晃一次。
+    /// 每張卡輕晃的次數；數字變了畫面就晃一次。
     private(set) var wobbles: [String: Int] = [:]
 
     private let pronunciation: (any PronunciationProvider)?
@@ -46,6 +46,11 @@ final class MergeStore {
     var syllable: EpisodeSyllable? { episode.syllable(id: round.syllable) }
     var word: EpisodeWord? { round.word.flatMap { episode.word(id: $0) } }
     var promptText: String { "聽一聽，把注音合起來" }
+    /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞。
+    var resultLabel: String {
+        let merged = "合起來，\(syllable?.ttsText ?? "")"
+        return word.map { "\(merged)。\($0.text)" } ?? merged
+    }
 
     /// 右邊的車由上到下。正解的位置每題輪流換，不能每次都點同一個位置。
     var finals: [String] {
@@ -55,6 +60,8 @@ final class MergeStore {
     var canAdvance: Bool { phase == .play && isMerged }
     /// 語音還在唸時先不收韻母車，免得孩子沒聽完就猜。聲母車不是作答，隨時可以選。
     var finalsLocked: Bool { isPlaying }
+    /// 右邊的卡真的可以點時，才標「輪到我」。
+    var finalsAreNext: Bool { initialSelected && !finalsLocked }
 
     func glyph(of car: String) -> String {
         catalog.symbol(id: car)?.symbol ?? catalog.compound(id: car)?.text ?? ""
@@ -84,9 +91,9 @@ final class MergeStore {
     func selectFinal(_ car: String) {
         guard phase == .play, !isMerged, !finalsLocked, finals.contains(car) else { return }
         guard initialSelected else {
-            feedback = "先點這台"
+            feedback = "先點左邊這張"
             wobbles[round.initialCar, default: 0] += 1
-            say("先點這台")
+            say("先點左邊這張")
             return
         }
         if car == round.finalCar {
