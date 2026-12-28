@@ -39,7 +39,7 @@
 | 1.3、5.1.4：不得有第三方分析或廣告 | 沒有任何第三方套件（[AGENTS.md](../../AGENTS.md) 硬規則） |
 | 1.3：連到 App 外或購買前要有家長閘 | 沒有外部連結、沒有系統設定跳轉，也沒有購買，不需要家長閘 |
 | 5.1.4：不得傳出可識別個人的資料 | 不連網、不收集任何個人資料；本機僅存課程完成進度 |
-| 5.1.1：要有隱私權政策 | [中英雙語草稿](privacy-policy.md)，公開網址待定 |
+| 5.1.1：要有隱私權政策 | [中英雙語草稿](privacy-policy.md)，公開網址待定；App 內在地圖的「給大人」頁可讀中文全文 |
 | 2.3：描述與截圖要和 App 一致 | 圖示已完成，商店截圖待拍 |
 
 ## 給 App Review 的說明（英文，貼到 Review Notes；`<age band>` 送審前依定案填入）
@@ -51,6 +51,8 @@
 > If the device has no Chinese (Taiwan) voice installed, the find activity shows the target symbol in writing and asks an adult to install the voice.
 >
 > Learning progress (activity IDs, stars, completion, play counts, and last-played time only—no names, ages, or personal data) is saved locally on the device via `UserDefaults` (`CA92.1`) and removed if the app is deleted. The app is iPhone portrait only (running in iPhone compatibility mode on iPad), makes zero network requests, does not access the microphone or speech recognition, collects no data, and contains no ads, analytics, third-party SDKs, external links, or in-app purchases.
+>
+> The full privacy policy is available inside the app: on the map, scroll to the top and tap "給大人" (For grown-ups) in the upper-right corner. That page contains only text, with no links or purchases, so it has no parental gate.
 
 ## 正式版（Release build）的確認
 

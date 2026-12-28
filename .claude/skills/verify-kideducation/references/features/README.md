@@ -20,6 +20,8 @@
 | `stationmap.home` | 地圖最外層容器 | 在地圖上 |
 | `stationmap.title` | 「選一站出發」；全部玩完是「全部完成了」 | 在地圖上 |
 | `station.<集數 id>` | 站牌，例如 `station.ep_06`、`station.st_02` | 在地圖上 |
+| `parent.open` | 地圖右上角「給大人」 | 在地圖上（跟著內容捲動） |
+| `parent.home`、`parent.close`、`parent.privacy` | 說明頁容器、「回地圖」、隱私權政策區塊 | 在說明頁 |
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
 | `findcar.home` | 找注音畫面容器 | 一階作答中 |
@@ -54,6 +56,7 @@
 | station-map | `resume`：第 9 站長按 X → 地圖自動停在第 9 站 → 接回合體 | 可證明：`record --flow station-resume` |
 | station-map | `next-station`：第 9 站二階完成頁 → 下一站 → 第 10 站 | 可證明：`record --flow station-nine-next` |
 | station-map | `leave-station`、`all-done`：最後一站合體 4 題 → 回地圖，全部完成 | 可證明：`record --flow station-last` |
+| [parent-guide](./parent-guide.md) | `open-close`：地圖 → 給大人 → 捲到隱私權政策 → 回地圖 | 可證明：`record --flow parent-guide`（還沒在 Mac 上跑過） |
 | [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 地圖 → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
 | find-car | `play-again`：完成頁按再玩一次 → 第 1 題 | 可證明：`record --flow find-car-play-again` |
@@ -67,6 +70,7 @@
 ## Features
 
 - [冒險島地圖](./station-map.md)：選站、完成標記、離開一站。
+- [給大人](./parent-guide.md)：家長說明與隱私權政策。
 - [聽聲音找注音](./find-car.md)：聽題、點卡、完成頁。
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
 - [進度](./progress.md)：本機保存。
