@@ -1,0 +1,173 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_07",
+  "title": "ㄑㄒㄣㄤ",
+  "words": [
+    {
+      "id": "w_qige",
+      "text": "七個",
+      "zhuyin": "ㄑㄧㄍㄜ˙",
+      "initial": "sym_q",
+      "tts_text": "七個",
+      "audio_key": "word_qige"
+    },
+    {
+      "id": "w_xigua",
+      "text": "西瓜",
+      "zhuyin": "ㄒㄧㄍㄨㄚ",
+      "initial": "sym_x",
+      "tts_text": "西瓜",
+      "audio_key": "word_xigua"
+    },
+    {
+      "id": "w_hetang",
+      "text": "喝湯",
+      "zhuyin": "ㄏㄜㄊㄤ",
+      "initial": "sym_h",
+      "tts_text": "喝湯",
+      "audio_key": "word_hetang"
+    },
+    {
+      "id": "w_aixin",
+      "text": "愛心",
+      "zhuyin": "ㄞˋㄒㄧㄣ",
+      "initial": "sym_ai",
+      "tts_text": "愛心",
+      "audio_key": "word_aixin"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_qi",
+      "zhuyin": "ㄑㄧ",
+      "parts": [
+        "sym_q",
+        "sym_i"
+      ],
+      "tone": 1,
+      "tts_text": "七",
+      "audio_key": "syllable_qi1"
+    },
+    {
+      "id": "syl_xi",
+      "zhuyin": "ㄒㄧ",
+      "parts": [
+        "sym_x",
+        "sym_i"
+      ],
+      "tone": 1,
+      "tts_text": "西",
+      "audio_key": "syllable_xi1"
+    },
+    {
+      "id": "syl_tang",
+      "zhuyin": "ㄊㄤ",
+      "parts": [
+        "sym_t",
+        "sym_ang"
+      ],
+      "tone": 1,
+      "tts_text": "湯",
+      "audio_key": "syllable_tang1"
+    },
+    {
+      "id": "syl_xin",
+      "zhuyin": "ㄒㄧㄣ",
+      "parts": [
+        "sym_x",
+        "sym_i",
+        "sym_en"
+      ],
+      "tone": 1,
+      "tts_text": "心",
+      "audio_key": "syllable_xin1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_q",
+          "options": [
+            "sym_q",
+            "sym_x"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_ang",
+          "options": [
+            "sym_en",
+            "sym_ang",
+            "sym_ao"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_x",
+          "options": [
+            "sym_q",
+            "sym_x",
+            "sym_sh"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_en",
+          "options": [
+            "sym_ang",
+            "sym_ai",
+            "sym_en"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_qi",
+          "word": "w_qige",
+          "initial_car": "sym_q",
+          "final_car": "sym_i"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_xi",
+          "word": "w_xigua",
+          "initial_car": "sym_x",
+          "final_car": "sym_i",
+          "distractors": [
+            "sym_ang"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_tang",
+          "word": "w_hetang",
+          "initial_car": "sym_t",
+          "final_car": "sym_ang",
+          "distractors": [
+            "sym_en"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_xin",
+          "word": "w_aixin",
+          "initial_car": "sym_x",
+          "final_car": "cmp_in",
+          "distractors": [
+            "cmp_iao"
+          ]
+        }
+      ]
+    }
+  }
+}

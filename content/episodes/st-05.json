@@ -1,0 +1,172 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_05",
+  "title": "ㄈㄌㄟㄢ",
+  "words": [
+    {
+      "id": "w_feiji",
+      "text": "飛機",
+      "zhuyin": "ㄈㄟㄐㄧ",
+      "initial": "sym_f",
+      "tts_text": "飛機",
+      "audio_key": "word_feiji"
+    },
+    {
+      "id": "w_lashou",
+      "text": "拉手",
+      "zhuyin": "ㄌㄚㄕㄡˇ",
+      "initial": "sym_l",
+      "tts_text": "拉手",
+      "audio_key": "word_lashou"
+    },
+    {
+      "id": "w_beizi",
+      "text": "杯子",
+      "zhuyin": "ㄅㄟㄗ˙",
+      "initial": "sym_b",
+      "tts_text": "杯子",
+      "audio_key": "word_beizi"
+    },
+    {
+      "id": "w_gaoshan",
+      "text": "高山",
+      "zhuyin": "ㄍㄠㄕㄢ",
+      "initial": "sym_g",
+      "tts_text": "高山",
+      "audio_key": "word_gaoshan"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_fei",
+      "zhuyin": "ㄈㄟ",
+      "parts": [
+        "sym_f",
+        "sym_ei"
+      ],
+      "tone": 1,
+      "tts_text": "飛",
+      "audio_key": "syllable_fei1"
+    },
+    {
+      "id": "syl_la",
+      "zhuyin": "ㄌㄚ",
+      "parts": [
+        "sym_l",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "拉",
+      "audio_key": "syllable_la1"
+    },
+    {
+      "id": "syl_bei",
+      "zhuyin": "ㄅㄟ",
+      "parts": [
+        "sym_b",
+        "sym_ei"
+      ],
+      "tone": 1,
+      "tts_text": "杯",
+      "audio_key": "syllable_bei1"
+    },
+    {
+      "id": "syl_shan",
+      "zhuyin": "ㄕㄢ",
+      "parts": [
+        "sym_sh",
+        "sym_an"
+      ],
+      "tone": 1,
+      "tts_text": "山",
+      "audio_key": "syllable_shan1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_f",
+          "options": [
+            "sym_l",
+            "sym_f"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_ei",
+          "options": [
+            "sym_ei",
+            "sym_an",
+            "sym_ai"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_l",
+          "options": [
+            "sym_f",
+            "sym_d",
+            "sym_l"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_an",
+          "options": [
+            "sym_ei",
+            "sym_an",
+            "sym_ao"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_fei",
+          "word": "w_feiji",
+          "initial_car": "sym_f",
+          "final_car": "sym_ei"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_la",
+          "word": "w_lashou",
+          "initial_car": "sym_l",
+          "final_car": "sym_a",
+          "distractors": [
+            "sym_an"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_bei",
+          "word": "w_beizi",
+          "initial_car": "sym_b",
+          "final_car": "sym_ei",
+          "distractors": [
+            "sym_ao"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_shan",
+          "word": "w_gaoshan",
+          "initial_car": "sym_sh",
+          "final_car": "sym_an",
+          "distractors": [
+            "sym_ei"
+          ]
+        }
+      ]
+    }
+  }
+}

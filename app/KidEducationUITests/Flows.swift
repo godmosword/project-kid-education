@@ -125,22 +125,72 @@ final class FlowStationTwo: FlowTestCase {
     }
 }
 
-/// 打完最後一站的合體 4 題，按「回地圖」。
+/// 從地圖往下捲到第 4 站，打完找注音 4 題，再進合體合起第一題。
+final class FlowStationFour: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "station.ep_06"))
+        Frames.begin()
+        let sign = Flow.element(app, "station.st_04")
+        Flow.scroll(app, to: sign)
+        Frames.tap(sign, until: "進入第 4 站") { Flow.element(app, "option.sym_p").exists }
+        for answer in ["sym_p", "sym_ao", "sym_k", "sym_ai"] { playRound(app, answer: answer) }
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入第 4 站的合體") {
+            Flow.element(app, "merge.initial.sym_p").exists
+        }
+        MergeFlow.merge(app, initial: "sym_p", final: "sym_ai")
+        Frames.end()
+    }
+}
+
+/// 在第 9 站的合體長按 X：地圖自動停在「玩這站」的第 9 站，不用自己捲，再點就接回合體。
+final class FlowStationResume: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(episode: "st_09", stage: "merge_cars", completeOthers: true)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_r"))
+        Frames.begin()
+        Frames.press(Flow.element(app, "unit.exit"), forDuration: 1.6)
+        let sign = Flow.element(app, "station.st_09")
+        Frames.until("地圖自動停在第 9 站") { Flow.hittable(sign) && sign.value as? String == "玩這站" }
+        Frames.tap(sign, until: "接回第 9 站的合體") { Flow.element(app, "merge.initial.sym_r").exists }
+        Frames.end()
+    }
+}
+
+/// 打完第 9 站合體最後一題，按「下一站」進入第 10 站的找注音。
+final class FlowStationNineNext: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        // 從最後一題開始準備前置狀態；要證明的是「完成 → 下一站 → 第 10 站第 1 題」。
+        let app = Flow.launch(episode: "st_09", stage: "merge_cars", round: 3)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_x"))
+        Frames.begin()
+        MergeFlow.merge(app, initial: "sym_x", final: "cmp_iue")
+        Frames.tap(Flow.element(app, "unit.next"))
+        Frames.tap(Flow.element(app, "merge.next"), until: "進入第 10 站") { Flow.element(app, "option.sym_s").exists }
+        Frames.end()
+    }
+}
+
+/// 打完最後一站的合體 4 題，按「回地圖」，再捲到最後一站看完成標記。
 final class FlowStationLast: FlowTestCase {
     @MainActor
     func testFlow() {
-        let app = Flow.launch(episode: "st_03", stage: "merge_cars", completeOthers: true)
-        Flow.waitHittable(Flow.element(app, "merge.initial.sym_m"))
+        let app = Flow.launch(episode: "st_10", stage: "merge_cars", completeOthers: true)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_s"))
         Frames.begin()
-        for (initial, final) in [("sym_m", "sym_a"), ("sym_t", "sym_i"), ("sym_g", "sym_e"), ("sym_sh", "sym_u")] {
+        for (initial, final) in [("sym_s", "sym_an"), ("sym_s", "cmp_ueng"), ("sym_g", "cmp_ua"), ("sym_x", "cmp_ing")] {
             MergeFlow.merge(app, initial: initial, final: final)
             Frames.tap(Flow.element(app, "unit.next"))
         }
+        let sign = Flow.element(app, "station.st_10")
         Frames.tap(Flow.element(app, "merge.next"), until: "回到地圖，全部完成") {
-            let sign = Flow.element(app, "station.st_03")
             let title = Flow.element(app, "stationmap.title")
             return sign.exists && sign.label.contains("合體已完成") && title.exists && title.label == "全部完成了"
         }
+        Flow.scroll(app, to: sign)
         Frames.end()
     }
 }

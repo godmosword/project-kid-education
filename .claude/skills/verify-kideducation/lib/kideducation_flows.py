@@ -27,6 +27,9 @@ FLOWS = {
     "merge-cars-complete-hold-exit": "FlowMergeCarsCompleteHoldExit",
     "merge-cars-next": "FlowMergeCarsNext",
     "station-two": "FlowStationTwo",
+    "station-four": "FlowStationFour",
+    "station-resume": "FlowStationResume",
+    "station-nine-next": "FlowStationNineNext",
     "station-last": "FlowStationLast",
 }
 FLAG_POLLS = 900        # ×0.2 秒＝180 秒：等測試寫 done／failed（安裝 runner、啟動 App、旁白）

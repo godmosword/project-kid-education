@@ -38,13 +38,16 @@ def write_case(kind: str, name: str, files: dict[str, object], codes: list[str] 
 
 
 def course_files() -> dict[str, dict]:
+    # 正反例只用前三站：規則和站數無關，加新站時不必重產所有正反例。
+    index = load("index.json", EPISODES)
+    index["episodes"] = index["episodes"][:3]
     return {
         "symbols.json": load("symbols.json"),
         "level_1_symbols.json": load("level_1_symbols.json"),
         "level_2_tones.json": load("level_2_tones.json"),
         "level_3_spelling.json": load("level_3_spelling.json"),
         "level_4_mixed.json": load("level_4_mixed.json"),
-        "index.json": load("index.json", EPISODES),
+        "index.json": index,
         "ep-06.json": load("ep-06.json", EPISODES),
         "st-02.json": load("st-02.json", EPISODES),
         "st-03.json": load("st-03.json", EPISODES),

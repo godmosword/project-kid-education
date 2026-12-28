@@ -1,0 +1,173 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_09",
+  "title": "ㄖㄘㄩ",
+  "words": [
+    {
+      "id": "w_rengqiu",
+      "text": "扔球",
+      "zhuyin": "ㄖㄥㄑㄧㄡˊ",
+      "initial": "sym_r",
+      "tts_text": "扔球",
+      "audio_key": "word_rengqiu"
+    },
+    {
+      "id": "w_caimi",
+      "text": "猜謎",
+      "zhuyin": "ㄘㄞㄇㄧˊ",
+      "initial": "sym_c",
+      "tts_text": "猜謎",
+      "audio_key": "word_caimi"
+    },
+    {
+      "id": "w_ticao",
+      "text": "體操",
+      "zhuyin": "ㄊㄧˇㄘㄠ",
+      "initial": "sym_t",
+      "tts_text": "體操",
+      "audio_key": "word_ticao"
+    },
+    {
+      "id": "w_xuezi",
+      "text": "靴子",
+      "zhuyin": "ㄒㄩㄝㄗ˙",
+      "initial": "sym_x",
+      "tts_text": "靴子",
+      "audio_key": "word_xuezi"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_reng",
+      "zhuyin": "ㄖㄥ",
+      "parts": [
+        "sym_r",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "扔",
+      "audio_key": "syllable_reng1"
+    },
+    {
+      "id": "syl_cai",
+      "zhuyin": "ㄘㄞ",
+      "parts": [
+        "sym_c",
+        "sym_ai"
+      ],
+      "tone": 1,
+      "tts_text": "猜",
+      "audio_key": "syllable_cai1"
+    },
+    {
+      "id": "syl_cao",
+      "zhuyin": "ㄘㄠ",
+      "parts": [
+        "sym_c",
+        "sym_ao"
+      ],
+      "tone": 1,
+      "tts_text": "操",
+      "audio_key": "syllable_cao1"
+    },
+    {
+      "id": "syl_xue",
+      "zhuyin": "ㄒㄩㄝ",
+      "parts": [
+        "sym_x",
+        "sym_iu",
+        "sym_eh"
+      ],
+      "tone": 1,
+      "tts_text": "靴",
+      "audio_key": "syllable_xue1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_r",
+          "options": [
+            "sym_c",
+            "sym_r"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_iu",
+          "options": [
+            "sym_iu",
+            "sym_u",
+            "sym_ou"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_c",
+          "options": [
+            "sym_r",
+            "sym_b",
+            "sym_c"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_q",
+          "options": [
+            "sym_c",
+            "sym_q",
+            "sym_r"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_reng",
+          "word": "w_rengqiu",
+          "initial_car": "sym_r",
+          "final_car": "sym_eng"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_cai",
+          "word": "w_caimi",
+          "initial_car": "sym_c",
+          "final_car": "sym_ai",
+          "distractors": [
+            "sym_eng"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_cao",
+          "word": "w_ticao",
+          "initial_car": "sym_c",
+          "final_car": "sym_ao",
+          "distractors": [
+            "sym_iu"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_xue",
+          "word": "w_xuezi",
+          "initial_car": "sym_x",
+          "final_car": "cmp_iue",
+          "distractors": [
+            "cmp_iao"
+          ]
+        }
+      ]
+    }
+  }
+}

@@ -50,6 +50,9 @@
 | [station-map](./station-map.md) | `open-station`：打開 App → 地圖 → 點第 1 站 | 可證明：`record --flow find-car-launch` |
 | station-map | `next-station`：第 1 站二階完成頁 → 下一站 → 第 2 站 | 可證明：`record --flow merge-cars-next` |
 | station-map | `station-two`：地圖 → 第 2 站找注音 4 題 → 合體 | 可證明：`record --flow station-two` |
+| station-map | `station-four`：地圖往下捲 → 第 4 站找注音 4 題 → 合體 | 可證明：`record --flow station-four` |
+| station-map | `resume`：第 9 站長按 X → 地圖自動停在第 9 站 → 接回合體 | 可證明：`record --flow station-resume` |
+| station-map | `next-station`：第 9 站二階完成頁 → 下一站 → 第 10 站 | 可證明：`record --flow station-nine-next` |
 | station-map | `leave-station`、`all-done`：最後一站合體 4 題 → 回地圖，全部完成 | 可證明：`record --flow station-last` |
 | [find-car](./find-car.md) | `cold-launch`：從主畫面打開 App → 地圖 → 找注音 | 可證明：`record --flow find-car-launch` |
 | find-car | `wrong-then-right`：點錯再點對 | 可證明：`record --flow find-car-wrong-then-right` |
