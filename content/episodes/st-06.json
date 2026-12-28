@@ -1,0 +1,174 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_06",
+  "title": "ㄋㄐㄝㄡ",
+  "words": [
+    {
+      "id": "w_gongji",
+      "text": "公雞",
+      "zhuyin": "ㄍㄨㄥㄐㄧ",
+      "initial": "sym_g",
+      "tts_text": "公雞",
+      "audio_key": "word_gongji"
+    },
+    {
+      "id": "w_shouhao",
+      "text": "收好",
+      "zhuyin": "ㄕㄡㄏㄠˇ",
+      "initial": "sym_sh",
+      "tts_text": "收好",
+      "audio_key": "word_shouhao"
+    },
+    {
+      "id": "w_nieniantu",
+      "text": "捏黏土",
+      "zhuyin": "ㄋㄧㄝㄋㄧㄢˊㄊㄨˇ",
+      "initial": "sym_n",
+      "tts_text": "捏黏土",
+      "audio_key": "word_nieniantu"
+    },
+    {
+      "id": "w_jieqiu",
+      "text": "接球",
+      "zhuyin": "ㄐㄧㄝㄑㄧㄡˊ",
+      "initial": "sym_j",
+      "tts_text": "接球",
+      "audio_key": "word_jieqiu"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_ji",
+      "zhuyin": "ㄐㄧ",
+      "parts": [
+        "sym_j",
+        "sym_i"
+      ],
+      "tone": 1,
+      "tts_text": "雞",
+      "audio_key": "syllable_ji1"
+    },
+    {
+      "id": "syl_shou",
+      "zhuyin": "ㄕㄡ",
+      "parts": [
+        "sym_sh",
+        "sym_ou"
+      ],
+      "tone": 1,
+      "tts_text": "收",
+      "audio_key": "syllable_shou1"
+    },
+    {
+      "id": "syl_nie",
+      "zhuyin": "ㄋㄧㄝ",
+      "parts": [
+        "sym_n",
+        "sym_i",
+        "sym_eh"
+      ],
+      "tone": 1,
+      "tts_text": "捏",
+      "audio_key": "syllable_nie1"
+    },
+    {
+      "id": "syl_jie",
+      "zhuyin": "ㄐㄧㄝ",
+      "parts": [
+        "sym_j",
+        "sym_i",
+        "sym_eh"
+      ],
+      "tone": 1,
+      "tts_text": "接",
+      "audio_key": "syllable_jie1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_j",
+          "options": [
+            "sym_n",
+            "sym_j"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_ou",
+          "options": [
+            "sym_ou",
+            "sym_eh",
+            "sym_u"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_n",
+          "options": [
+            "sym_j",
+            "sym_n",
+            "sym_k"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_eh",
+          "options": [
+            "sym_ou",
+            "sym_an",
+            "sym_eh"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_ji",
+          "word": "w_gongji",
+          "initial_car": "sym_j",
+          "final_car": "sym_i"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_shou",
+          "word": "w_shouhao",
+          "initial_car": "sym_sh",
+          "final_car": "sym_ou",
+          "distractors": [
+            "sym_i"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_nie",
+          "word": "w_nieniantu",
+          "initial_car": "sym_n",
+          "final_car": "cmp_ie",
+          "distractors": [
+            "sym_ou"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_jie",
+          "word": "w_jieqiu",
+          "initial_car": "sym_j",
+          "final_car": "cmp_ie",
+          "distractors": [
+            "cmp_iao"
+          ]
+        }
+      ]
+    }
+  }
+}

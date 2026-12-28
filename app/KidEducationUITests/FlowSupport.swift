@@ -47,6 +47,16 @@ enum Flow {
                        file: file, line: line)
     }
 
+    /// 地圖站數多，下面的站要往上捲才點得到。慢慢捲並截圖，最多 12 次。
+    static func scroll(_ app: XCUIApplication, to element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        for _ in 0..<12 {
+            Frames.snap()
+            if hittable(element) { return }
+            app.swipeUp(velocity: .slow)
+        }
+        XCTAssertTrue(hittable(element), "捲到底還是點不到：\(element)", file: file, line: line)
+    }
+
     static func hittable(_ element: XCUIElement) -> Bool { element.exists && element.isHittable }
 }
 

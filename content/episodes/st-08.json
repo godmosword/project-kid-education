@@ -1,0 +1,172 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_08",
+  "title": "ㄓㄗㄛㄥ",
+  "words": [
+    {
+      "id": "w_xiaozhu",
+      "text": "小豬",
+      "zhuyin": "ㄒㄧㄠˇㄓㄨ",
+      "initial": "sym_x",
+      "tts_text": "小豬",
+      "audio_key": "word_xiaozhu"
+    },
+    {
+      "id": "w_shanpo",
+      "text": "山坡",
+      "zhuyin": "ㄕㄢㄆㄛ",
+      "initial": "sym_sh",
+      "tts_text": "山坡",
+      "audio_key": "word_shanpo"
+    },
+    {
+      "id": "w_zangshou",
+      "text": "髒手",
+      "zhuyin": "ㄗㄤㄕㄡˇ",
+      "initial": "sym_z",
+      "tts_text": "髒手",
+      "audio_key": "word_zangshou"
+    },
+    {
+      "id": "w_fengche",
+      "text": "風車",
+      "zhuyin": "ㄈㄥㄔㄜ",
+      "initial": "sym_f",
+      "tts_text": "風車",
+      "audio_key": "word_fengche"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_zhu",
+      "zhuyin": "ㄓㄨ",
+      "parts": [
+        "sym_zh",
+        "sym_u"
+      ],
+      "tone": 1,
+      "tts_text": "豬",
+      "audio_key": "syllable_zhu1"
+    },
+    {
+      "id": "syl_po",
+      "zhuyin": "ㄆㄛ",
+      "parts": [
+        "sym_p",
+        "sym_o"
+      ],
+      "tone": 1,
+      "tts_text": "坡",
+      "audio_key": "syllable_po1"
+    },
+    {
+      "id": "syl_zang",
+      "zhuyin": "ㄗㄤ",
+      "parts": [
+        "sym_z",
+        "sym_ang"
+      ],
+      "tone": 1,
+      "tts_text": "髒",
+      "audio_key": "syllable_zang1"
+    },
+    {
+      "id": "syl_feng",
+      "zhuyin": "ㄈㄥ",
+      "parts": [
+        "sym_f",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "風",
+      "audio_key": "syllable_feng1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_zh",
+          "options": [
+            "sym_l",
+            "sym_zh"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_o",
+          "options": [
+            "sym_o",
+            "sym_eng",
+            "sym_ao"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_z",
+          "options": [
+            "sym_z",
+            "sym_k",
+            "sym_q"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_eng",
+          "options": [
+            "sym_o",
+            "sym_a",
+            "sym_eng"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_zhu",
+          "word": "w_xiaozhu",
+          "initial_car": "sym_zh",
+          "final_car": "sym_u"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_po",
+          "word": "w_shanpo",
+          "initial_car": "sym_p",
+          "final_car": "sym_o",
+          "distractors": [
+            "sym_eng"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_zang",
+          "word": "w_zangshou",
+          "initial_car": "sym_z",
+          "final_car": "sym_ang",
+          "distractors": [
+            "sym_o"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_feng",
+          "word": "w_fengche",
+          "initial_car": "sym_f",
+          "final_car": "sym_eng",
+          "distractors": [
+            "sym_a"
+          ]
+        }
+      ]
+    }
+  }
+}

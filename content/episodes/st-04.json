@@ -1,0 +1,172 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_04",
+  "title": "ㄆㄎㄠㄞ",
+  "words": [
+    {
+      "id": "w_paishou",
+      "text": "拍手",
+      "zhuyin": "ㄆㄞㄕㄡˇ",
+      "initial": "sym_p",
+      "tts_text": "拍手",
+      "audio_key": "word_paishou"
+    },
+    {
+      "id": "w_kaimen",
+      "text": "開門",
+      "zhuyin": "ㄎㄞㄇㄣˊ",
+      "initial": "sym_k",
+      "tts_text": "開門",
+      "audio_key": "word_kaimen"
+    },
+    {
+      "id": "w_shubao",
+      "text": "書包",
+      "zhuyin": "ㄕㄨㄅㄠ",
+      "initial": "sym_sh",
+      "tts_text": "書包",
+      "audio_key": "word_shubao"
+    },
+    {
+      "id": "w_gaoshan",
+      "text": "高山",
+      "zhuyin": "ㄍㄠㄕㄢ",
+      "initial": "sym_g",
+      "tts_text": "高山",
+      "audio_key": "word_gaoshan"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_pai",
+      "zhuyin": "ㄆㄞ",
+      "parts": [
+        "sym_p",
+        "sym_ai"
+      ],
+      "tone": 1,
+      "tts_text": "拍",
+      "audio_key": "syllable_pai1"
+    },
+    {
+      "id": "syl_kai",
+      "zhuyin": "ㄎㄞ",
+      "parts": [
+        "sym_k",
+        "sym_ai"
+      ],
+      "tone": 1,
+      "tts_text": "開",
+      "audio_key": "syllable_kai1"
+    },
+    {
+      "id": "syl_bao",
+      "zhuyin": "ㄅㄠ",
+      "parts": [
+        "sym_b",
+        "sym_ao"
+      ],
+      "tone": 1,
+      "tts_text": "包",
+      "audio_key": "syllable_bao1"
+    },
+    {
+      "id": "syl_gao",
+      "zhuyin": "ㄍㄠ",
+      "parts": [
+        "sym_g",
+        "sym_ao"
+      ],
+      "tone": 1,
+      "tts_text": "高",
+      "audio_key": "syllable_gao1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_p",
+          "options": [
+            "sym_k",
+            "sym_p"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_ao",
+          "options": [
+            "sym_ao",
+            "sym_ai",
+            "sym_e"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_k",
+          "options": [
+            "sym_p",
+            "sym_g",
+            "sym_k"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_ai",
+          "options": [
+            "sym_ao",
+            "sym_ai",
+            "sym_a"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_pai",
+          "word": "w_paishou",
+          "initial_car": "sym_p",
+          "final_car": "sym_ai"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_kai",
+          "word": "w_kaimen",
+          "initial_car": "sym_k",
+          "final_car": "sym_ai",
+          "distractors": [
+            "sym_ao"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_bao",
+          "word": "w_shubao",
+          "initial_car": "sym_b",
+          "final_car": "sym_ao",
+          "distractors": [
+            "sym_ai"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_gao",
+          "word": "w_gaoshan",
+          "initial_car": "sym_g",
+          "final_car": "sym_ao",
+          "distractors": [
+            "sym_u"
+          ]
+        }
+      ]
+    }
+  }
+}

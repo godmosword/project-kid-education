@@ -24,7 +24,9 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 
 - `ep-06.json` 的一階題型：`symbol` 是聽音找注音（`target`、`options` 填注音符號 id）；`word`、`initial` 是找車車（`target` 填詞、`options` 填角色）。目前每一站都是 `symbol`。
 - 新增一站：加一個內容檔，並把 `episode_id` 加進 `index.json`，App 的地圖就會多一塊站牌。只用 `symbol` 題型時不必填 `source_slug`、`cover_image`、`characters` 和詞的 `image`。
-- 目前三站：`ep-06.json`（ㄅㄏㄔㄉ）、`st-02.json`（ㄚㄜㄧㄨ）、`st-03.json`（ㄇㄊㄍㄕ）。三張卡的題目裡，ㄏ放第一張、ㄇ放第三張：這兩個位置之後會放狐狸和貓頭鷹，名字的開頭音要和卡片一致，才不會誤導。
+- 目前十站，檔名是 `ep-06.json` 和 `st-02.json` 到 `st-10.json`，37 個注音都找得到。每站的注音和合體列在 [station-map.md](../.claude/skills/verify-kideducation/references/features/station-map.md)。
+- 選項位置：第一張是狐狸、第二張是小熊、第三張是貓頭鷹，名字的開頭音要和卡片一致，才不會誤導。所以 ㄏ 放第一張、ㄒ 放第二張，三張卡時 ㄇ 放第三張。
+- 第 4 站起，容易聽混的注音不放在同一題，例如 ㄓㄗ、ㄔㄘ、ㄕㄙ、ㄣㄥ、ㄢㄤ、ㄈㄏ、ㄋㄌ。
 
 ## 規則代號
 

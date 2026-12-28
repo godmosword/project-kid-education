@@ -1,0 +1,175 @@
+{
+  "kind": "episode",
+  "schema_version": "1.2.0",
+  "episode_id": "st_10",
+  "title": "ㄙㄦ",
+  "words": [
+    {
+      "id": "w_sange",
+      "text": "三個",
+      "zhuyin": "ㄙㄢㄍㄜ˙",
+      "initial": "sym_s",
+      "tts_text": "三個",
+      "audio_key": "word_sange"
+    },
+    {
+      "id": "w_songshu",
+      "text": "松鼠",
+      "zhuyin": "ㄙㄨㄥㄕㄨˇ",
+      "initial": "sym_s",
+      "tts_text": "松鼠",
+      "audio_key": "word_songshu"
+    },
+    {
+      "id": "w_xigua",
+      "text": "西瓜",
+      "zhuyin": "ㄒㄧㄍㄨㄚ",
+      "initial": "sym_x",
+      "tts_text": "西瓜",
+      "audio_key": "word_xigua"
+    },
+    {
+      "id": "w_xing1xing5",
+      "text": "星星",
+      "zhuyin": "ㄒㄧㄥㄒㄧㄥ˙",
+      "initial": "sym_x",
+      "tts_text": "星星",
+      "audio_key": "word_xing1xing5"
+    }
+  ],
+  "syllables": [
+    {
+      "id": "syl_san",
+      "zhuyin": "ㄙㄢ",
+      "parts": [
+        "sym_s",
+        "sym_an"
+      ],
+      "tone": 1,
+      "tts_text": "三",
+      "audio_key": "syllable_san1"
+    },
+    {
+      "id": "syl_song",
+      "zhuyin": "ㄙㄨㄥ",
+      "parts": [
+        "sym_s",
+        "sym_u",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "松",
+      "audio_key": "syllable_song1"
+    },
+    {
+      "id": "syl_gua",
+      "zhuyin": "ㄍㄨㄚ",
+      "parts": [
+        "sym_g",
+        "sym_u",
+        "sym_a"
+      ],
+      "tone": 1,
+      "tts_text": "瓜",
+      "audio_key": "syllable_gua1"
+    },
+    {
+      "id": "syl_xing",
+      "zhuyin": "ㄒㄧㄥ",
+      "parts": [
+        "sym_x",
+        "sym_i",
+        "sym_eng"
+      ],
+      "tone": 1,
+      "tts_text": "星",
+      "audio_key": "syllable_xing1"
+    }
+  ],
+  "stages": {
+    "find_car": {
+      "rounds": [
+        {
+          "id": "r1",
+          "prompt": "symbol",
+          "target": "sym_s",
+          "options": [
+            "sym_s",
+            "sym_b"
+          ]
+        },
+        {
+          "id": "r2",
+          "prompt": "symbol",
+          "target": "sym_er",
+          "options": [
+            "sym_er",
+            "sym_ang",
+            "sym_eh"
+          ]
+        },
+        {
+          "id": "r3",
+          "prompt": "symbol",
+          "target": "sym_zh",
+          "options": [
+            "sym_s",
+            "sym_zh",
+            "sym_l"
+          ]
+        },
+        {
+          "id": "r4",
+          "prompt": "symbol",
+          "target": "sym_an",
+          "options": [
+            "sym_er",
+            "sym_ou",
+            "sym_an"
+          ]
+        }
+      ]
+    },
+    "merge_cars": {
+      "rounds": [
+        {
+          "id": "m1",
+          "syllable": "syl_san",
+          "word": "w_sange",
+          "initial_car": "sym_s",
+          "final_car": "sym_an"
+        },
+        {
+          "id": "m2",
+          "syllable": "syl_song",
+          "word": "w_songshu",
+          "initial_car": "sym_s",
+          "final_car": "cmp_ueng",
+          "distractors": [
+            "cmp_ua"
+          ]
+        },
+        {
+          "id": "m3",
+          "syllable": "syl_gua",
+          "word": "w_xigua",
+          "initial_car": "sym_g",
+          "final_car": "cmp_ua",
+          "distractors": [
+            "sym_an"
+          ]
+        },
+        {
+          "id": "m4",
+          "syllable": "syl_xing",
+          "word": "w_xing1xing5",
+          "initial_car": "sym_x",
+          "final_car": "cmp_ing",
+          "distractors": [
+            "cmp_ie"
+          ]
+        }
+      ]
+    }
+  }
+}

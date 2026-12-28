@@ -21,7 +21,7 @@
 - `record --flow merge-cars-wrong-then-right`：從第 2 題開始，順序點反、點干擾車、再點對。
 - `record --flow merge-cars-complete-hold-exit`：打完 4 題、完成頁長按離開回地圖。
 - `record --flow merge-cars-next`：打完第 1 站最後一題，按「下一站」進入第 2 站。
-- `record --flow station-last`：第 3 站打完 4 題，按「回地圖」。
+- `record --flow station-last`：第 10 站打完 4 題，按「回地圖」。
 
 ## Gotchas
 

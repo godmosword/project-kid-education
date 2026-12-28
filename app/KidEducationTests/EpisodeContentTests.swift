@@ -7,7 +7,9 @@ struct EpisodeContentTests {
     @Test("repo 裡的 ep-6 能嚴格載入，一階有 4 題")
     func loadsFindCarEpisode() throws {
         let catalog = try RepoContent.episodes()
-        #expect(catalog.index.episodes == ["ep_06", "st_02", "st_03"])
+        #expect(catalog.index.episodes == [
+            "ep_06", "st_02", "st_03", "st_04", "st_05", "st_06", "st_07", "st_08", "st_09", "st_10",
+        ])
         let episode = try #require(catalog.episode(id: "ep_06"))
         #expect(episode.title == "安安救護車")
         #expect(episode.sourceSlug == "ep-6")
@@ -40,7 +42,7 @@ struct EpisodeContentTests {
         }
     }
 
-    @Test("動物和注音不打架：ㄏ在狐狸那張，三張卡時ㄇ在貓頭鷹那張")
+    @Test("動物和注音不打架：ㄏ在狐狸那張，ㄒ在小熊那張，三張卡時ㄇ在貓頭鷹那張")
     func animalPositions() throws {
         let episodes = try RepoContent.episodes()
         for id in episodes.index.episodes {
@@ -48,9 +50,18 @@ struct EpisodeContentTests {
             for round in episode.findCar.rounds {
                 let options = round.options
                 if options.contains("sym_h") { #expect(options.first == "sym_h", "\(id) \(round.id)") }
+                if options.contains("sym_x") { #expect(options[1] == "sym_x", "\(id) \(round.id)") }
                 if options.count == 3, options.contains("sym_m") { #expect(options.last == "sym_m", "\(id) \(round.id)") }
             }
         }
+    }
+
+    @Test("全部的站合起來，37 個注音都找過")
+    func everySymbolIsTaught() throws {
+        let catalog = try RepoContent.course().catalog
+        let taught = Set(try RepoContent.episodes().episodes.flatMap { $0.findCar.rounds.map(\.target) })
+        #expect(taught == Set(catalog.symbols.map(\.id)))
+        #expect(taught.count == 37)
     }
 
     @Test("第 2 站起，合體只用這站或前面找過的注音")
