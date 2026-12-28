@@ -63,6 +63,12 @@
 | `char_bear_cheer` | `app/KidEducation/Assets.xcassets/char_bear_cheer.imageset/char_bear_cheer.png` | 503×600 | `fa42a1b34640b1f9ab19f13e9c7f9945ea563cc39aa28f123bd04193362f48e6` | `design/art/papercut/bear-cheer.png` | 完成頁中間；去掉洋紅底與投影，縮至高 600 px |
 | `char_owl_cheer` | `app/KidEducation/Assets.xcassets/char_owl_cheer.imageset/char_owl_cheer.png` | 681×600 | `0a031fd095c2f0c4f711300e8827574f4cb48c620abbeea874a9e97f0e5388ad` | `design/art/papercut/owl-cheer.png` | 完成頁右邊；去掉洋紅底與投影，縮至高 600 px |
 
+### 3.1.1 App 圖示
+
+| App key | 檔案路徑 | 尺寸 | SHA-256 | 來源 | 核准與條款 |
+|---|---|---|---|---|---|
+| `AppIcon` | `app/KidEducation/Assets.xcassets/AppIcon.appiconset/AppIcon.png` | 1024×1024，不透明 | `0137e6859b9075f112c149ace28dc01aa3db92f98f512f57fca7a5bb688a25af` | 程式合成：`char_fox_sit` 加上程式畫的卡片、山丘，以及 jf open 粉圓 2.1（SIL OFL 1.1）的 ㄅ | 2026-12-28 Michael 從三款中選定。狐狸沿用 1.2 節的條款，正式上架前要解決；狐狸圖若更換，圖示要跟著重做 |
+
 ### 3.2 注音版新生成圖片（待第三至第五階段填入）
 
 紙雕小動物的母檔如下，完整 prompt 在第 5 節。內容 JSON 的配圖仍未製作（`ArtResources.Content.migrated` 為空集合）。之後每核准一張新圖，就在下表新增一列並附完整 prompt：
