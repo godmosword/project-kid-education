@@ -1,6 +1,6 @@
 # 待辦事項
 
-更新：2026-12-27。基準：`main` 的 `8840b00`（#58）。Git 一律分支＋草稿 PR，禁止直接推 `main`。未決事項在 Michael 定案前不自行裁定。
+更新：2026-12-28。基準：`main` 的 `626f625`（#65）。Git 一律分支＋草稿 PR，禁止直接推 `main`。未決事項在 Michael 定案前不自行裁定。
 
 詳細範圍見 [docs/continuation-plan.md](docs/continuation-plan.md)、[docs/release/app-store-submission.md](docs/release/app-store-submission.md)、[docs/release/verification-baseline.md](docs/release/verification-baseline.md)。
 
@@ -19,8 +19,9 @@
 | 打開 App 先看到冒險島地圖、完成後走到下一站，新增第二、三站（ㄚㄜㄧㄨ、ㄇㄊㄍㄕ） | 已合併（#51–#52） |
 | 剪紙風景、「碰！」動畫與完成頁彩旗、完成頁移除無聲喇叭、美術規格加入紙雕小動物與 Grok 條款查核 | 已合併（#53–#55） |
 | 找注音卡片／合體頁／完成頁放上紙雕小動物，並修正合體頁左右提示、變淡卡片對比、VoiceOver 朗讀與大字級跳動 | 已合併（#56–#58） |
-| 第 4 到第 10 站，補齊 37 個注音 | 草稿 PR |
-| 移除已經走不到的舊 L1–L4 畫面、題型引擎與功能檔 | 草稿 PR |
+| 第 4 到第 10 站，補齊 37 個注音 | 已合併（#64） |
+| 移除已經走不到的舊 L1–L4 畫面、題型引擎與功能檔 | 已合併（#65） |
+| 送審說明與隱私權政策對齊目前的地圖玩法 | 已合併（#63） |
 
 ## 仍待決定
 
