@@ -63,7 +63,6 @@
 | merge-cars、progress | `complete-hold-exit`：打完二階、完成頁長按離開 | 可證明：`record --flow merge-cars-complete-hold-exit` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
 | system-states | `background-cover`：進背景遮罩 | needs-flow |
-| [map](./map.md)、[zhuyin-map](./zhuyin-map.md)、[unit-flow](./unit-flow.md)、[listen-pick](./listen-pick.md)、[tone](./tone.md)、[spell-drag](./spell-drag.md)、[choice-question](./choice-question.md)、[drag](./drag.md)、[review-and-sticker](./review-and-sticker.md)、[observer-menu](./observer-menu.md) | 舊 L1–L4 入口 | verified-unreachable（入口已改成車車流程，畫面暫留） |
 
 ## Features
 
@@ -72,4 +71,3 @@
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩、輔助使用字級。
-- 舊地圖與 L1–L4 功能檔暫留，待之後清理 PR 刪除。

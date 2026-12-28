@@ -258,9 +258,8 @@ private func playRound(_ app: XCUIApplication, answer: String) {
 final class SnapshotTree: FlowTestCase {
     @MainActor
     func testSnapshot() {
-        let arguments = (ProcessInfo.processInfo.environment["KIDEDUCATION_LAUNCH"] ?? "").split(separator: " ").map(String.init)
         let app = XCUIApplication()
-        app.launchArguments = arguments.isEmpty ? ["-resetProgress"] : arguments
+        app.launchArguments = ["-resetProgress"]
         app.launch()
         // 地圖上等站牌，遊戲裡等頂列的 X。
         let ready = NSPredicate(format: "identifier == 'unit.exit' OR identifier BEGINSWITH 'station.'")

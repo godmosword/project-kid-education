@@ -1,7 +1,7 @@
 import Foundation
 import Observation
 
-/// 單一課程項目的本機進度。不含姓名、年齡或其他個資。
+/// 單一玩法的本機進度。不含姓名、年齡或其他個資。
 struct ItemProgress: Codable, Equatable, Sendable {
     var stars: Int = 0
     var completed: Bool = false
@@ -9,7 +9,8 @@ struct ItemProgress: Codable, Equatable, Sendable {
     var lastPlayedAt: Date? = nil
 }
 
-/// 裝置端進度快照。只存課程 id、星星、完成狀態與解鎖等級。
+/// 裝置端進度快照。只存每一站玩法的 id、星星與完成狀態。
+/// `unlockedLevel`、`lastPlayedLevelID` 是舊課程留下的欄位，現在不再更新；留著才讀得到已經存在裝置上的進度。
 struct ProgressData: Codable, Equatable, Sendable {
     var schemaVersion: Int = 1
     var items: [String: ItemProgress] = [:]
@@ -41,15 +42,6 @@ final class ProgressStore {
 
     func isCompleted(_ id: String) -> Bool { item(id).completed }
 
-    func recordAttempt(_ id: String, at date: Date = Date()) {
-        var next = item(id)
-        next.attempts += 1
-        next.lastPlayedAt = date
-        data.items[id] = next
-        persist()
-    }
-
-    /// 完成一課：星星只升不降，並依課程重算解鎖。
     /// 完成一局車車小遊戲：星星只升不降。id 例如 `ep_06.find_car`。
     func completeStage(_ id: String, stars: Int, at date: Date = Date()) {
         var next = item(id)
@@ -61,69 +53,10 @@ final class ProgressStore {
         persist()
     }
 
-    func completeLesson(_ lesson: ZhuyinLesson, stars: Int, course: ZhuyinCourse, at date: Date = Date()) {
-        var next = item(lesson.id)
-        next.completed = true
-        next.stars = max(next.stars, min(3, max(0, stars)))
-        next.attempts += 1
-        next.lastPlayedAt = date
-        data.items[lesson.id] = next
-        refreshLevels(course: course, at: date)
-        persist()
-    }
-
-    func markPlayed(levelID: String) {
-        data.lastPlayedLevelID = levelID
-        persist()
-    }
-
-    func isLevelUnlocked(_ level: ZhuyinLevel, unlockAll: Bool = false) -> Bool {
-        if unlockAll { return true }
-        if level.level <= 1 { return true }
-        return level.level <= data.unlockedLevel
-    }
-
-    func isLevelCompleted(_ level: ZhuyinLevel) -> Bool {
-        isCompleted(level.levelID) || level.lessons.filter(\.required).allSatisfy { isCompleted($0.id) }
-    }
-
-    /// 一級的星星：必修課平均後取 0...3。
-    func stars(for level: ZhuyinLevel) -> Int {
-        let required = level.lessons.filter(\.required)
-        guard !required.isEmpty else { return 0 }
-        let total = required.reduce(0) { $0 + stars(for: $1.id) }
-        return min(3, Int((Double(total) / Double(required.count)).rounded()))
-    }
-
-    func completedLessonCount(in level: ZhuyinLevel) -> Int {
-        level.lessons.filter { isCompleted($0.id) }.count
-    }
-
-    /// 測試與 Debug 用：清掉本機進度，回到 L1 剛開始的狀態。
+    /// 測試與 Debug 用：清掉本機進度，回到剛開始的狀態。
     func reset() {
         data = ProgressData()
         defaults.removeObject(forKey: key)
-    }
-
-    func refreshLevels(course: ZhuyinCourse, at date: Date = Date()) {
-        var unlocked = 1
-        for level in course.levels.sorted(by: { $0.level < $1.level }) {
-            let required = level.lessons.filter(\.required)
-            let done = !required.isEmpty && required.allSatisfy { isCompleted($0.id) }
-            if done {
-                var next = item(level.levelID)
-                next.completed = true
-                next.stars = max(next.stars, stars(for: level))
-                next.lastPlayedAt = date
-                data.items[level.levelID] = next
-                if level.level == unlocked {
-                    unlocked = min(4, level.level + 1)
-                }
-            } else {
-                break
-            }
-        }
-        data.unlockedLevel = max(1, unlocked)
     }
 
     private func persist() {

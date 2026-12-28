@@ -42,7 +42,7 @@ private func mergeRound(_ store: MergeStore) async throws {
 struct MergeStoreTests {
     private func makeStore(startRound: Int = 0, pronunciation: any PronunciationProvider = RecordingPronunciation()) throws -> MergeStore {
         let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
-        return try #require(MergeStore(episode: episode, catalog: try RepoContent.course().catalog,
+        return try #require(MergeStore(episode: episode, catalog: try RepoContent.catalog(),
                                        pronunciation: pronunciation, speaker: ImmediateSpeaker(), startRound: startRound))
     }
 

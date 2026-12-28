@@ -24,8 +24,8 @@ struct EpisodeContentTests {
 
     @Test("App 內打包的 episodes 和 repo 一致")
     func bundledMatchesRepo() throws {
-        let course = try ContentLoader.bundledCourse()
-        #expect(try ContentLoader.bundledEpisodes(catalog: course.catalog) == RepoContent.episodes())
+        let catalog = try ContentLoader.bundledCatalog()
+        #expect(try ContentLoader.bundledEpisodes(catalog: catalog) == RepoContent.episodes())
     }
 
     @Test("一階四題是二階會用到的聲母；有ㄏ的題目，ㄏ都在第一張")
@@ -58,7 +58,7 @@ struct EpisodeContentTests {
 
     @Test("全部的站合起來，37 個注音都找過")
     func everySymbolIsTaught() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let taught = Set(try RepoContent.episodes().episodes.flatMap { $0.findCar.rounds.map(\.target) })
         #expect(taught == Set(catalog.symbols.map(\.id)))
         #expect(taught.count == 37)
@@ -66,7 +66,7 @@ struct EpisodeContentTests {
 
     @Test("第 2 站起，合體只用這站或前面找過的注音")
     func mergeUsesTaughtSymbols() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let episodes = try RepoContent.episodes()
         var taught: Set<String> = []
         for (index, id) in episodes.index.episodes.enumerated() {
@@ -100,7 +100,7 @@ struct EpisodeContentTests {
         (#""options": ["sym_h", "sym_b"]"#, #""spoken_prefix": "巴士的", "options": ["sym_h", "sym_b"]"#),
     ])
     func rejectsBadSymbolRound(original: String, replacement: String) throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         #expect(throws: (any Error).self) {
             try Self.load(catalog: catalog) { $0.replacingOccurrences(of: original, with: replacement) }
         }
@@ -108,7 +108,7 @@ struct EpisodeContentTests {
 
     @Test("舊的找車車題型仍能載入；干擾車和正解同一個開頭音就失敗")
     func wordRoundsStillLoad() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         func load(lastOptions: [String]) throws -> EpisodeCatalog {
             try Self.load(catalog: catalog) { json in
                 var root = try #require(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
@@ -148,7 +148,7 @@ struct EpisodeContentTests {
         (#""distractors": ["sym_e"]"#, #""distractors": ["sym_p"]"#),
     ])
     func rejectsBadMerge(original: String, replacement: String) throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         #expect(throws: ContentError.self) {
             try Self.load(catalog: catalog) { $0.replacingOccurrences(of: original, with: replacement) }
         }
@@ -156,7 +156,7 @@ struct EpisodeContentTests {
 
     @Test("沒有二階的單集仍能載入")
     func loadsWithoutMerge() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let episodes = try Self.load(catalog: catalog) { json in
             var root = try #require(try JSONSerialization.jsonObject(with: Data(json.utf8)) as? [String: Any])
             var stages = try #require(root["stages"] as? [String: Any])

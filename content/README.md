@@ -3,7 +3,7 @@
 `content/` 底下的 JSON 是課程內容的唯一真實版本（single source of truth）。App 與 `pipeline/` 都以這裡為準，不在別處另存一份。
 
 - `schema/` — JSON Schema（`common`、`zhuyin_symbols`、`zhuyin_level`、`episode`、`episode_index`）
-- `zhuyin/` — 37 符號定義表與 L1–L4 課程
+- `zhuyin/` — 37 符號定義表（`symbols.json`），以及舊的 L1–L4 課程檔
 - `episodes/` — 地圖上每一站的內容（一階 `find_car`、二階 `merge_cars`），順序照 `index.json`
 
 ## 驗證
@@ -20,7 +20,7 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 ## 課程結構
 
 - `symbols.json`：21 聲母、3 介音、13 韻母、四聲與輕聲、結合韻。`tts_text` 是系統語音原型要念的字；`audio_key` 是之後預錄音檔的檔名（不含副檔名）。
-- `level_1_symbols.json`～`level_4_mixed.json`：分級課程。L1 一開始開放；其後等級的 `unlock_requires` 指向前一級 `level_id`。
+- `level_1_symbols.json`～`level_4_mixed.json`：舊的分級課程。App 已經不讀這四個檔，對應的畫面也移除了；檔案、schema 和驗證規則等另案處理。
 
 - `ep-06.json` 的一階題型：`symbol` 是聽音找注音（`target`、`options` 填注音符號 id）；`word`、`initial` 是找車車（`target` 填詞、`options` 填角色）。目前每一站都是 `symbol`。
 - 新增一站：加一個內容檔，並把 `episode_id` 加進 `index.json`，App 的地圖就會多一塊站牌。只用 `symbol` 題型時不必填 `source_slug`、`cover_image`、`characters` 和詞的 `image`。

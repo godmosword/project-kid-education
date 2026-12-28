@@ -16,11 +16,11 @@ final class ImmediateSpeaker: LineSpeaker {
 struct GameStoreTests {
     private func makeStore(startRound: Int = 0,
                            pronunciation: any PronunciationProvider = MockPronunciationProvider()) throws -> GameStore {
-        let course = try RepoContent.course()
+        let catalog = try RepoContent.catalog()
         let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
         return GameStore(
             episode: episode,
-            catalog: course.catalog,
+            catalog: catalog,
             pronunciation: pronunciation,
             speaker: ImmediateSpeaker(),
             startRound: startRound
@@ -200,9 +200,9 @@ struct GameRestartTests {
     @Test("完成頁按重聽不會再唸最後一題")
     func replayOnCelebrateStaysQuiet() async throws {
         let pronunciation = RecordingPronunciation()
-        let course = try RepoContent.course()
+        let catalog = try RepoContent.catalog()
         let episode = try #require(try RepoContent.episodes().episode(id: "ep_06"))
-        let store = GameStore(episode: episode, catalog: course.catalog, pronunciation: pronunciation,
+        let store = GameStore(episode: episode, catalog: catalog, pronunciation: pronunciation,
                               speaker: ImmediateSpeaker(), startRound: episode.findCar.rounds.count - 1)
         store.start()
         try await settle(store)

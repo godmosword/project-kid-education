@@ -17,7 +17,7 @@
   1. **第一階段（已完成）**：重建注音版美術規格、prompt 模板、來源紀錄與候選配圖清單，並從 git 歷史取回風格 A 樣張與「點點」設定稿參考圖（不生新圖、不改 App）。
   2. **第二階段（吉祥物點點注音版）**：確認點點在注音版的吉祥物定位，補齊「慶祝」表情（或沿用既有 4 種表情裁切），轉入 Asset Catalog 供地圖、課堂鼓勵與過關慶祝使用。
   3. **第三階段（例字與詞彙圖卡）**：先由 Michael 定案 [asset-inventory.md](asset-inventory.md) 中標註「建議換詞／抽象詞」的項目，再分批生圖（優先做 L4 聽音選詞與配對題用到的詞彙，其次做 L1 37 符號與 L2 結合韻具象例字），在課程 JSON 補上選填 `image` 欄位並接入 `ArtView`。
-  4. **第四階段（地圖四座島插畫）**：繪製 L1 符號認讀島、L2 聲調結合島、L3 拼讀練習島、L4 聽音闖關島的正式插畫，取代目前 `MapView` 的 SF Symbols 暫代圖示。
+  4. **第四階段（地圖四座島插畫）**：繪製 L1 符號認讀島、L2 聲調結合島、L3 拼讀練習島、L4 聽音闖關島的正式插畫，取代 `MapView` 的 SF Symbols 暫代圖示（`MapView` 已移除，這一步不再適用）。
   5. **第五階段（App Icon 與慶祝小圖）**：製作 1024×1024 App Icon（無透明度、無文字）與過關星星／貼紙等小型 UI 插圖。
 - **來源可追溯要求**：每一張進入 `design/art/` 定稿或 `Assets.xcassets` 的圖，都必須在 [provenance.md](provenance.md) 記錄工具、日期、完整 prompt、參考圖、SHA-256、造型核准日與商用條款查核狀態，供 App Store 上架審核與版權查驗使用。
 
@@ -54,7 +54,7 @@
 
 ### 3.2 點點（DianDian）
 
-點點不出現在車車小遊戲和地圖，設定與素材保留給舊 L1–L4 畫面；轉型前的 AI 教學角色「猜猜帽」已退役，不再使用。
+點點不出現在車車小遊戲和地圖，原本使用它的舊 L1–L4 畫面已移除，設定與素材先保留；轉型前的 AI 教學角色「猜猜帽」已退役，不再使用。
 
 | 項目 | 規格 |
 |---|---|
@@ -91,7 +91,7 @@
 | `color.parent` | `#3D4A5C` 石板灰 | 家長設定／離場相關介面（與兒童頁區隔） | 配白字 9.0:1 |
 
 > **Token 命名落差紀錄（本階段不改 JSON key，待另案決定）：**
-> `design/tokens/kideducation.tokens.json` 內的四島 key 仍沿用轉型前命名（`recognize`／`prompt`／`verify`／`create`）以及保留舊 `color.ai`（`#1E6FC2`）。在 SwiftUI `Theme.islands` 中已按陣列順序對應注音版四島：
+> `design/tokens/kideducation.tokens.json` 內的四島 key 仍沿用轉型前命名（`recognize`／`prompt`／`verify`／`create`）以及保留舊 `color.ai`（`#1E6FC2`）。舊 L1–L4 地圖已移除，SwiftUI 不再使用這四色。原本的對應：
 > - `island.recognize`（`#F5B82E`）→ **L1 符號認讀**（暫代圖示 `book.fill`）
 > - `island.prompt`（`#3BAA6E`）→ **L2 聲調結合**（暫代圖示 `waveform`）
 > - `island.verify`（`#F08A3C`）→ **L3 拼讀練習**（暫代圖示 `square.grid.3x3.fill`）
@@ -108,20 +108,20 @@
 
 ### 4.2 字型與字級
 
-- 注音符號與車車小遊戲的介面文字使用 App 內嵌的 **jf open 粉圓 2.1**（`jf-openhuninn-2.1`，見 `PaperCutTheme.font` 與 `Theme.zhuyinFont`），支援 Dynamic Type（上限至輔助使用字級 `ax2`）。舊 L1–L4 畫面的一般文字仍是系統字型。
+- 注音符號與車車小遊戲的介面文字使用 App 內嵌的 **jf open 粉圓 2.1**（`jf-openhuninn-2.1`，見 `PaperCutTheme.font` 與 `Theme.zhuyinFont`），支援 Dynamic Type（上限至輔助使用字級 `ax2`）。
 - 粉圓只有 Regular 一個字重，不加粗，用字級分層次。授權為 SIL OFL 1.1，全文隨字型放在 `app/KidEducation/Fonts/`。來源：<https://github.com/justfont/open-huninn-font/releases/tag/v2.1>，SHA-256 `9d5bf4932d31fe94c18cd8cfddc98bc1b14ce10f4e354c682179db290a99c825`。
-- 粉圓的輕聲符號 `˙` 字寬是 0，單獨顯示時會偏移。舊聲調畫面重新開放前要先處理。
+- 粉圓的輕聲符號 `˙` 字寬是 0，單獨顯示時會偏移。之後做聲調畫面時要先處理。
 - 兒童畫面：大號注音主角字 ≥ 40pt（符號卡內可達 64–88pt）、題目 `34pt` 以上、選項 `22pt` 以上、最小字 `17pt`；每行不超過 12 個中文字。
 
 ### 4.3 觸控尺寸與版面
 
-- 兒童可點擊目標最小 **60 × 60 pt**（高於 Apple 44pt 下限，配合 3–8 歲手指精細度）；選項卡最小 **140 × 140 pt**；拖曳注音卡基準 **96 pt**（`Theme.zhuyinCard`）。
+- 兒童可點擊目標最小 **60 × 60 pt**（高於 Apple 44pt 下限，配合 3–8 歲手指精細度）；選項卡最小 **140 × 140 pt**。
 - 間距採用 `8pt` 倍數格線；卡片圓角 `20pt`、主要膠囊鈕圓角 `28pt`。
 - 一屏專注一件事，主要行動鈕放在畫面下方拇指易達區；離場採長按 2 秒返回地圖（`HoldToExitButton`），防止誤觸。
 
 ### 4.4 動態效果
 
-- 只用 SwiftUI 原生動畫（不加第三方套件）；進出場 `≤ 400ms`；系統開啟「減少動態效果（Reduce Motion）」時不移動、不縮放：車車小遊戲直接顯示結果，舊畫面改為單純淡入淡出。
+- 只用 SwiftUI 原生動畫（不加第三方套件）；進出場 `≤ 400ms`；系統開啟「減少動態效果（Reduce Motion）」時不移動、不縮放：車車小遊戲直接顯示結果。
 - 過關慶祝動畫 `≤ 800ms`，嚴禁每秒超過 3 次的閃爍。
 
 ---

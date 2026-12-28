@@ -383,21 +383,12 @@ def cmd_install(ctx: Context, a) -> dict:
 
 def cmd_launch(ctx: Context, a) -> dict:
     d = require_device(ctx)
-    args = []
-    if a.unit is not None:
-        args += ["-openUnit", str(a.unit)]
-    if a.beat is not None:
-        args += ["-beat", str(a.beat)]
-    if a.events:
-        args += ["-events", a.events]
-    if a.unlock_all:
-        args += ["-unlockAll"]
     ctx.runner.run(["xcrun", "simctl", "terminate", d["udid"], BUNDLE_ID])
-    run_ok(ctx, ["xcrun", "simctl", "launch", d["udid"], BUNDLE_ID, *args], fix="control-kideducation install")
+    run_ok(ctx, ["xcrun", "simctl", "launch", d["udid"], BUNDLE_ID], fix="control-kideducation install")
     s = session(ctx)
     s["launched"] = True
     save_session(ctx, s)
-    return {"ok": True, "launched": BUNDLE_ID, "args": args}
+    return {"ok": True, "launched": BUNDLE_ID}
 
 
 def cmd_terminate(ctx: Context, a) -> dict:
@@ -459,7 +450,7 @@ def cmd_doctor(ctx: Context, a) -> dict:
     if not add("installed", app is not None, BUNDLE_ID, "control-kideducation build && control-kideducation install"):
         return done()
     # Debug build 才有 KidEducation.debug.dylib 與啟動參數；兩個條件都要成立
-    debug = (app / f"{EXECUTABLE}.debug.dylib").is_file() and any(b"-openUnit" in p.read_bytes() for p in binaries(app))
+    debug = (app / f"{EXECUTABLE}.debug.dylib").is_file() and any(b"-openEpisode" in p.read_bytes() for p in binaries(app))
     add("debug-build", debug, "Debug（有 debug.dylib 與啟動參數）", "control-kideducation build && control-kideducation install（只接受 Debug build）")
     stamp = read_json(verify_dir(ctx) / "build.json", {}) or {}
     fresh = bool(stamp) and stamp.get("source_fingerprint") == source_fingerprint(ctx) \

@@ -2,6 +2,8 @@
 
 建立日期：2026-12-25。對應程式與資料基準：`a03653a`（[content/zhuyin/symbols.json](../content/zhuyin/symbols.json)、[app/KidEducation/Speech/ZhuyinSpeechText.swift](../app/KidEducation/Speech/ZhuyinSpeechText.swift)、[app/KidEducation/Speech/SystemTTSProvider.swift](../app/KidEducation/Speech/SystemTTSProvider.swift)）。
 
+> **舊 L1–L4 課程已從 App 移除。** 表中的「課次」只是原本的出處，App 裡找不到；注音符號的念字仍取自 `symbols.json`，可在地圖的各站聽到。第四節的音節與詞彙念字已不在 App 裡。
+
 ## 測試目的與環境要求
 
 模擬器截圖與錄影無法驗證實際發音，且 macOS／iOS 模擬器不一定安裝完整台灣國語語音。本表供 Michael 在**實機（iPhone／iPad，已安裝 `zh-TW` 系統語音、關閉靜音模式）**逐項人耳聽測勾選。聽測完成後，再於 PR4b 調整念不準的 `tts_text`（或決定哪些項目必須改走 `BundledAudioProvider` 預錄音檔）。
@@ -19,10 +21,7 @@
    - `ㄘ`（`雌`：審訂音 `ㄘ`，部分語音引擎可能念二聲 `ㄘˊ`）。
 2. **生僻字風險：** `ㄥ` 目前設為 `鞥`（U+97A5），需確認 iOS `zh-TW` 語音能否正常發 `ㄥ`（一聲），或會跳過／念錯。
 3. **單字輕聲風險：** `tone_5`（輕聲 `˙`）目前單念 `嗎`，部分 TTS 單字會念成第一聲 `ㄇㄚ`，需確認是否聽得出輕聲，或需改用雙字詞尾輔助。
-4. **課堂回饋重疊觀察（程式碼靜態檢視發現，實機順便確認）：**
-   - [LessonStore.swift](../app/KidEducation/UI/LessonStore.swift) 的 `playFeedback(success: true)` 會同時啟動 `Narrator`（「答對了」）與 `PronunciationProvider`（重播剛選對的選項），兩者各自持有 `AVSpeechSynthesizer`，實機需確認是否搶音或重疊。
-   - 同處 `playOptionSound` 目前僅處理 `symbol`、`tone`、`word_`，尚未涵蓋 `compound`（L2 第 2 課「結合韻聽辨」答對後不會重播結合韻讀音）。
-5. **例詞適齡與具象化（2026-12-25 已更新）：** `symbols.json` 原 16 個抽象或不適齡例詞（如 `cmp_ian` 原「香煙」→「燕子」、`tone_4` 原「罵人」→「帽子」、`sym_ou`「海鷗」、`sym_an`「安全帽」、`sym_en`「花盆」等）已先行具象化；`tts_text` 發音字則維持不變，待本表實機聽測後統一調整。
+4. **例詞適齡與具象化（2026-12-25 已更新）：** `symbols.json` 原 16 個抽象或不適齡例詞（如 `cmp_ian` 原「香煙」→「燕子」、`tone_4` 原「罵人」→「帽子」、`sym_ou`「海鷗」、`sym_an`「安全帽」、`sym_en`「花盆」等）已先行具象化；`tts_text` 發音字則維持不變，待本表實機聽測後統一調整。
 
 ---
 

@@ -34,14 +34,6 @@ extension KeyedDecodingContainer where K == AnyKey {
         try decodeIfPresent(T.self, forKey: AnyKey(key))
     }
 
-    /// 某些 case 不允許出現的欄位。
-    func forbid(_ keys: [String]) throws {
-        let present = keys.filter { contains(AnyKey($0)) }
-        guard present.isEmpty else {
-            throw DecodingError.dataCorrupted(.init(codingPath: codingPath, debugDescription: "此情況不得出現：\(present.joined(separator: "、"))"))
-        }
-    }
-
     func fail(_ message: String) -> DecodingError {
         .dataCorrupted(.init(codingPath: codingPath, debugDescription: message))
     }
