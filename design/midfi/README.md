@@ -4,6 +4,7 @@
 
 - 色票、字級、圓角與最小觸控尺寸（60×60pt）皆對應 [kideducation.tokens.json](../tokens/kideducation.tokens.json) 與 [style-tile](../style-tile/index.html)。
 - 可直接用瀏覽器打開 [index.html](index.html) 一次檢視七屏，或單獨打開各畫面 HTML。
+- **01 到 06 對應的舊課程畫面已從 App 移除，這些稿只留作紀錄。** 目前畫面見 design-map.md。
 - 狀態：**初版草稿（待 Michael 核准）**。核准後若有視覺調整需求，再另開 UI PR 修改 SwiftUI 畫面。
 
 | 檔案 | 畫面 | 對應 SwiftUI 畫面 |

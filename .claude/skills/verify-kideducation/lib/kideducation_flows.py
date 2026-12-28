@@ -266,19 +266,13 @@ def cmd_snapshot(ctx: Context, a) -> dict:
         raise Fail(EXIT_USAGE, f"{name}.json 已經存在", "換一個 --name")
     d = require_device(ctx)
     require_fresh_runner(ctx)
-    launch = []
-    if a.unit is not None:
-        launch += ["-openUnit", str(a.unit)]
-    if a.beat is not None:
-        launch += ["-beat", str(a.beat)]
-    outcome = run_flow(ctx, d, "SnapshotTree", f"{a.run}-{name}", frames=False,
-                       extra_env={"TEST_RUNNER_KIDEDUCATION_LAUNCH": " ".join(launch)})
+    outcome = run_flow(ctx, d, "SnapshotTree", f"{a.run}-{name}", frames=False)
     folder = outcome["folder"]
     tree = folder / "tree.txt"
     if not outcome["passed"] or not tree.exists():
         raise Fail(EXIT_EVIDENCE, "沒有取得無障礙元素樹", f"open {outcome['xcresult']}")
     out = folder_run / f"{name}.json"
-    write_json(out, {"launch": launch, "tree": tree.read_text(errors="replace")})
+    write_json(out, {"tree": tree.read_text(errors="replace")})
     for flag in folder.iterdir():
         flag.unlink()
     if leaks_in(ctx, out.read_text()):

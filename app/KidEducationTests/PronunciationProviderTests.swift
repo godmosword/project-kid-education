@@ -21,7 +21,7 @@ final class MockPronunciationProvider: PronunciationProvider {
 struct PronunciationProviderTests {
     @Test("對照表每個符號都有 tts_text，而且不直接念注音符號本身")
     func everySymbolHasSpokenText() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let speech = ZhuyinSpeechText(catalog: catalog)
         for symbol in catalog.symbols {
             let text = try #require(speech.text(for: .symbol(symbol.id)))
@@ -30,8 +30,9 @@ struct PronunciationProviderTests {
             #expect(speech.audioKey(for: .symbol(symbol.symbol)) == symbol.audioKey)
         }
         #expect(speech.text(for: .tone(1)) == "媽")
-        #expect(speech.text(for: .word("word_ba4ba5")) == "爸爸")
-        #expect(speech.text(for: .syllable("syllable_ba1")) == "八")
+        // 沒有對照的 key 回傳 nil，不會把 key 念出來。
+        #expect(speech.text(for: .word("word_missing")) == nil)
+        #expect(speech.text(for: .syllable("syllable_missing1")) == nil)
         let episodeSpeech = ZhuyinSpeechText(catalog: catalog, words: try RepoContent.episodes().wordSpeech)
         #expect(episodeSpeech.text(for: .word("word_jiuhuche")) == "救護車")
         #expect(episodeSpeech.text(for: .word("word_bashi")) == "巴士")
@@ -66,7 +67,7 @@ struct PronunciationProviderTests {
 
     @Test("找不到預錄音檔時退回系統語音")
     func bundledFallsBackToSystemTTS() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let speech = ZhuyinSpeechText(catalog: catalog)
         let system = SystemTTSProvider(speech: speech)
         let bundled = BundledAudioProvider(speech: speech, fallback: system, bundle: Bundle(for: BundleToken.self))
@@ -76,7 +77,7 @@ struct PronunciationProviderTests {
 
     @Test("系統語音沒有對照文字時不能播")
     func systemTTSRequiresMappedText() throws {
-        let catalog = try RepoContent.course().catalog
+        let catalog = try RepoContent.catalog()
         let system = SystemTTSProvider(speech: ZhuyinSpeechText(catalog: catalog))
         #expect(!system.canPlay(.symbol("sym_missing")))
         if system.hasChineseVoice {

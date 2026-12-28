@@ -16,30 +16,20 @@ enum Theme {
     static let ai = Color(hex: 0x1E6FC2)
     static let parent = Color(hex: 0x3D4A5C)
 
-    static let islands: [Color] = [Color(hex: 0xF5B82E), Color(hex: 0x3BAA6E), Color(hex: 0xF08A3C), Color(hex: 0xA98BF0)]
-    static let islandIcons = ["book.fill", "waveform", "square.grid.3x3.fill", "flag.checkered"]
-
     /// 注音符號用 App 內嵌的粉圓，字形完整由 `FontCoverageTests` 把關。
     static func zhuyinFont(size: CGFloat) -> Font {
         .custom(PaperCutTheme.fontName, size: size)
     }
-    static let islandNames = ["符號認讀", "聲調結合", "拼讀練習", "聽音闖關"]
 
     /// 兒童可點物件最小 60pt、選項卡最小 140pt。注音符號用更大的字級。
     static let touch: CGFloat = 60
     static let optionCard: CGFloat = 140
     static let cardRadius: CGFloat = 20
     static let buttonRadius: CGFloat = 28
-    static let zhuyinCard: CGFloat = 96
 }
 
 extension Color {
     init(hex: UInt32) {
         self.init(red: Double((hex >> 16) & 0xFF) / 255, green: Double((hex >> 8) & 0xFF) / 255, blue: Double(hex & 0xFF) / 255)
     }
-}
-
-extension EnvironmentValues {
-    /// 內容區可用的寬度（畫面寬度扣掉左右留白，最多 700），由單元畫面提供。
-    @Entry var contentWidth: CGFloat = 335
 }

@@ -27,7 +27,6 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
 - 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
   - 冷啟動會停在地圖；`-resetProgress` 只清進度，也停在地圖。
   - UI 測試的 `Flow.launch(episode:stage:round:completeOthers:)` 可送 `-openEpisode st_02` 選站、送 `-openStage merge_cars` 直接開二階、送 `-round` 直接開一階某一題、送 `-completeOthers` 把其他玩法先標成完成；證明冷啟動路徑時不要帶這些參數。
-  - 舊的 `$C launch --unit`／`--beat`／`--unlock-all`／`--events` 不再改變入口。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。
 
@@ -66,7 +65,7 @@ $C drive --flow find-car-wrong-then-right              # 只跑、不截圖：�
 
 可用的流程：`find-car-launch`、`find-car-wrong-then-right`、`find-car-complete-hold-exit`、`find-car-play-again`、`merge-cars-from-find-car`、`merge-cars-wrong-then-right`、`merge-cars-complete-hold-exit`、`merge-cars-next`、`station-two`、`station-four`、`station-resume`、`station-nine-next`、`station-last`（各自證明什麼見 `references/features/README.md` 的 Full sweep）。每支流程只用啟動參數準備前置狀態，要證明的動作一定是真的點擊；等待一律等「元素可點」（30 秒上限），不用固定秒數。
 
-**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開，停在地圖）。舊的 `--unit`／`--unlock-all`／`--beat`／`--events` 不再改變入口。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
+**2. 只打開 App 或準備前置狀態。** `$C launch`（從主畫面打開，停在地圖）。**不得**用啟動參數冒充點擊的證明：它們跳過了孩子實際的操作。
 
 - 語音：模擬器可能沒有 zh-TW 語音，這時字會一次全部顯示（CRITICAL-9 的路徑）；影片沒有聲音。截圖與影片**證明不了語音**，只能證明畫面。
 - 旁白時間不固定：等畫面出現最終狀態，不要只睡固定秒數就宣稱完成。
@@ -91,7 +90,7 @@ $C snapshot --run $RUN --name findcar-tree            # 需要時：無障礙元
 
 `record --flow` 不錄影：測試約每 0.5 秒截一張圖，CLI 以 4 fps 接成 ≤20 秒的**縮時影片**（MP4＋GIF），點擊前兩格用橘色框標出被點的元素，最後一格另存成 `<flow>-end.png`。流程沒通過就不留任何證據（exit 6）。
 
-`snapshot` 不帶參數時落在冷啟動的畫面，也就是**地圖**（元素樹裡應有 `stationmap.home`、`stationmap.title`、`station.ep_06`、`station.st_02` 到 `station.st_10`）。`--unit`／`--beat` 不再改變入口（見 Launch），`snapshot` 也沒有 `--stage`／`--round`，所以到不了一階和二階；需要那些畫面的元素樹要另外補流程（走 `/agent-plan`）。
+`snapshot` 落在冷啟動的畫面，也就是**地圖**（元素樹裡應有 `stationmap.home`、`stationmap.title`、`station.ep_06`、`station.st_02` 到 `station.st_10`）。`snapshot` 沒有 `--stage`／`--round`，所以到不了一階和二階；需要那些畫面的元素樹要另外補流程（走 `/agent-plan`）。
 
 **只打開 App 的證據（V1 的做法，例如 `map/app-launch`）：**
 
@@ -145,7 +144,7 @@ $C cleanup             # 只停本次啟動的：錄影（核對 pid 身分）�
   - **changed**：wrapper 套用 agent 的提案並開一個 **draft** PR，只改 `SKILL.md` 與 `references/`；已有未合併的 maintain PR 時不開新的。
   - **blocked**：寫 log，並跳 macOS 通知；連續 3 天另外標出。
 - **agent 只提案，不改檔、不 commit**：Claude Code 在無頭模式下不准改 `.claude/` 底下的檔案（allow 規則與 `acceptEdits` 都放不過，2026-09-29 實測）。
-  - agent 把改好的完整檔案寫到 `.verify/maintain-proposed/<相對於本目錄的路徑>`（例如 `.verify/maintain-proposed/references/features/unit-flow.md`），run notes 寫到 `.verify/maintain-notes.md`。權限見 `maintain/maintain-settings.json`：只能寫 `.verify/`、git 只能 `status`、不能跑 python。
+  - agent 把改好的完整檔案寫到 `.verify/maintain-proposed/<相對於本目錄的路徑>`（例如 `.verify/maintain-proposed/references/features/find-car.md`），run notes 寫到 `.verify/maintain-notes.md`。權限見 `maintain/maintain-settings.json`：只能寫 `.verify/`、git 只能 `status`、不能跑 python。
   - 只能提案 `SKILL.md` 與 `references/**/*.md`；harness（`control-kideducation`、`lib/`、`maintain/`、`tests/`）的問題寫進 run notes，另走 `/agent-plan`。不然 agent 可以改掉防護。
   - `control-kideducation` 只能用列出的子命令。從專用 clone 執行時，不看環境變數，一律拒絕 `evidence publish`（含 dry-run）、`maintain`（wrapper 的 `run` 除外）和 `KidEducation-Maintain` 以外的模擬器；agent 的環境（`KIDEDUCATION_MAINTAIN_AGENT=1`）連 `maintain run` 也拒絕。也不能 push、不能用 `gh`。失敗訊息裡的 `fix` 有時會寫 `--sim KidEducation-Maintain`；維護模式下 `--sim` 被權限擋住，照做時去掉它（已預設專用模擬器）。
 - **wrapper 的硬性防護**（`lib/kideducation_maintain.py`，不依賴模型守規矩）：

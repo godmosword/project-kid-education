@@ -229,7 +229,7 @@ class DoctorTests(Base):
         app = self.home / "Installed.app"
         app.mkdir()
         (app / "KidEducation").write_bytes(b"stub")
-        (app / "KidEducation.debug.dylib").write_bytes(b"code -openUnit")
+        (app / "KidEducation.debug.dylib").write_bytes(b"code -openEpisode")
         self.runner.app_dir = app
         ck.write_json(self.repo / ".verify" / "build.json",
                       {"source_fingerprint": "old", "executable_sha256": "old", "configuration": "Debug"})
@@ -242,7 +242,7 @@ class DoctorTests(Base):
         app = self.home / "Installed.app"
         app.mkdir()
         (app / "KidEducation").write_bytes(b"stub")
-        (app / "KidEducation.debug.dylib").write_bytes(b"code -openUnit")
+        (app / "KidEducation.debug.dylib").write_bytes(b"code -openEpisode")
         self.runner.app_dir = app
         ck.write_json(self.repo / ".verify" / "build.json",
                       {"source_fingerprint": ck.source_fingerprint(self.ctx), "executable_sha256": ck.binary_fingerprint(app),
@@ -256,7 +256,7 @@ class DoctorTests(Base):
 
     def test_code_change_in_dylib_is_stale(self):
         app = self.installed_debug_app()
-        (app / "KidEducation.debug.dylib").write_bytes(b"new code -openUnit")
+        (app / "KidEducation.debug.dylib").write_bytes(b"new code -openEpisode")
         code, _ = self.call("doctor")
         self.assertEqual(code, ck.EXIT_STALE)
 
@@ -548,7 +548,7 @@ class DoctorDebugTests(Base):
     def test_string_without_debug_dylib_is_not_debug(self):
         app = self.home / "Installed.app"
         app.mkdir()
-        (app / "KidEducation").write_bytes(b"binary -openUnit")
+        (app / "KidEducation").write_bytes(b"binary -openEpisode")
         self.runner.app_dir = app
         code, out = self.call("doctor")
         self.assertEqual(code, ck.EXIT_ENV)

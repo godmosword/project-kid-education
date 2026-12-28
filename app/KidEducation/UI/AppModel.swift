@@ -6,17 +6,10 @@ import SwiftUI
 @MainActor
 @Observable
 final class AppModel {
-    private(set) var course: ZhuyinCourse?
+    private(set) var catalog: ZhuyinCatalog?
     private(set) var episodes: EpisodeCatalog?
     private(set) var loadError: String?
     let progress: ProgressStore
-    #if DEBUG
-    private var unlockAll = false
-    #endif
-    var activeLevel: ZhuyinLevel?
-    var activeLesson: ZhuyinLesson?
-    var startActivity = 0
-    var lessonStore: LessonStore?
     /// 一階與二階同時最多一個有值；都沒有就是在地圖上。
     var gameStore: GameStore?
     var mergeStore: MergeStore?
@@ -31,13 +24,12 @@ final class AppModel {
         self.progress = progress
         narrator = speaker ?? Narrator()
         do {
-            let loaded = try ContentLoader.bundledCourse()
-            course = loaded
-            let loadedEpisodes = try ContentLoader.bundledEpisodes(catalog: loaded.catalog)
+            let loaded = try ContentLoader.bundledCatalog()
+            catalog = loaded
+            let loadedEpisodes = try ContentLoader.bundledEpisodes(catalog: loaded)
             episodes = loadedEpisodes
-            pronunciation = injected ?? PronunciationFactory.make(catalog: loaded.catalog, words: loadedEpisodes.wordSpeech,
+            pronunciation = injected ?? PronunciationFactory.make(catalog: loaded, words: loadedEpisodes.wordSpeech,
                                                                      syllables: loadedEpisodes.syllableSpeech)
-            progress.refreshLevels(course: loaded)
             if loadedEpisodes.index.episodes.isEmpty { loadError = "找不到可以玩的站" }
         } catch {
             loadError = "\(error)"
@@ -52,11 +44,10 @@ final class AppModel {
     /// `-resetProgress` 只清進度，仍停在地圖；其他三個才會跳進某一站。
     /// `-openStage merge_cars` 直接開二階，`-round` 是該階的題號（0 起算）。
     /// `-completeOthers` 把要打開的那一階以外都標成完成，用來準備「差最後一步就全部玩完」。
-    /// 舊的 `-openUnit`／`-openLesson`／`-beat`／`-unlockAll` 仍留在 Debug binary，但入口已改成車車流程。
+    /// 驗證 skill 用 `-openEpisode` 這個字串辨識 Debug build，改名要兩邊一起改。
     private func openFromLaunchArguments() {
         let arguments = ProcessInfo.processInfo.arguments
         if arguments.contains("-resetProgress") { progress.reset() }
-        unlockAll = arguments.contains("-unlockAll")
         func value(_ name: String) -> String? {
             arguments.firstIndex(of: name).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil }
         }
@@ -74,11 +65,6 @@ final class AppModel {
         } else if arguments.contains("-openEpisode") || arguments.contains("-round") {
             startFindCar(episodeID: episodeID, startRound: round)
         }
-        // 保留舊參數名稱，讓驗證 skill 仍能辨識 Debug build。
-        _ = intValue("-openUnit")
-        _ = intValue("-openLesson")
-        _ = intValue("-beat")
-        _ = unlockAll
     }
 
     private func completeStages(except openID: String) {
@@ -91,17 +77,15 @@ final class AppModel {
     }
     #endif
 
-    var levels: [ZhuyinLevel] { course?.levels ?? [] }
-
     /// 地圖上的站，照 `content/episodes/index.json` 的順序。
     var stations: [Station] {
-        guard let course, let episodes else { return [] }
+        guard let catalog, let episodes else { return [] }
         return episodes.index.episodes.compactMap { episodes.episode(id: $0) }.enumerated().map { index, episode in
             Station(
                 id: episode.episodeID,
                 number: index + 1,
                 glyphs: episode.findCar.rounds.filter { $0.prompt == .symbol }
-                    .compactMap { course.catalog.symbol(id: $0.target)?.symbol },
+                    .compactMap { catalog.symbol(id: $0.target)?.symbol },
                 findCarDone: progress.isCompleted("\(episode.episodeID).find_car"),
                 mergeCarsDone: episode.mergeCars == nil ? nil : progress.isCompleted("\(episode.episodeID).merge_cars")
             )
@@ -136,15 +120,12 @@ final class AppModel {
     }
 
     private func startFindCar(episodeID id: String, startRound: Int = 0) {
-        guard let course, let episode = episodes?.episode(id: id) else { return }
-        lessonStore = nil
-        activeLesson = nil
-        activeLevel = nil
+        guard let catalog, let episode = episodes?.episode(id: id) else { return }
         didPersistCelebration = false
         closeGames()
         gameStore = GameStore(
             episode: episode,
-            catalog: course.catalog,
+            catalog: catalog,
             pronunciation: pronunciation,
             speaker: narrator,
             startRound: startRound
@@ -155,9 +136,9 @@ final class AppModel {
     var canPlayMergeCars: Bool { (gameStore?.episode ?? mergeStore?.episode)?.mergeCars != nil }
 
     private func startMergeCars(episodeID: String? = nil, startRound: Int = 0) {
-        guard let course, let id = episodeID ?? currentEpisodeID,
+        guard let catalog, let id = episodeID ?? currentEpisodeID,
               let episode = episodes?.episode(id: id),
-              let store = MergeStore(episode: episode, catalog: course.catalog, pronunciation: pronunciation,
+              let store = MergeStore(episode: episode, catalog: catalog, pronunciation: pronunciation,
                                      speaker: narrator, startRound: startRound) else { return }
         didPersistCelebration = false
         closeGames()
@@ -181,13 +162,7 @@ final class AppModel {
         if !didPersistCelebration, let store = gameStore, store.phase == .celebrate {
             progress.completeStage(store.progressID, stars: store.starsEarned)
             didPersistCelebration = true
-            return
         }
-        guard !didPersistCelebration,
-              let course, let lesson = activeLesson, let store = lessonStore,
-              store.phase == .celebrate else { return }
-        progress.completeLesson(lesson, stars: store.starsEarned, course: course)
-        didPersistCelebration = true
     }
 
     /// 長按 X，或最後一站完成後：回地圖。
@@ -217,56 +192,5 @@ final class AppModel {
         persistCelebrationIfNeeded()
         startMergeCars()
         mergeStore?.start()
-    }
-
-    func isPlayable(_ level: ZhuyinLevel) -> Bool {
-        #if DEBUG
-        if unlockAll { return true }
-        #endif
-        return progress.isLevelUnlocked(level)
-    }
-
-    func open(_ level: ZhuyinLevel) {
-        guard isPlayable(level) else { return }
-        activeLevel = level
-        activeLesson = nil
-        lessonStore = nil
-        startActivity = 0
-        progress.markPlayed(levelID: level.levelID)
-    }
-
-    func openLesson(_ lesson: ZhuyinLesson) {
-        guard let course, let level = activeLevel else { return }
-        activeLesson = lesson
-        didPersistCelebration = false
-        lessonStore = LessonStore(
-            course: course,
-            level: level,
-            lesson: lesson,
-            pronunciation: pronunciation,
-            speaker: narrator,
-            startActivity: startActivity
-        )
-    }
-
-    func closeLesson() {
-        persistCelebrationIfNeeded()
-        activeLesson = nil
-        lessonStore = nil
-        startActivity = 0
-        didPersistCelebration = false
-    }
-
-    func closeLevel() {
-        persistCelebrationIfNeeded()
-        activeLesson = nil
-        lessonStore = nil
-        activeLevel = nil
-        startActivity = 0
-        didPersistCelebration = false
-    }
-
-    func finishLesson() {
-        closeLesson()
     }
 }

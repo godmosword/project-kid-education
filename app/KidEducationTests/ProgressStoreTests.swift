@@ -14,43 +14,51 @@ struct ProgressStoreTests {
     }
 
     @Test("寫入後重開仍看得到完成與星星")
-    func persistsAcrossReload() throws {
+    func persistsAcrossReload() {
         let (store, defaults, suite) = makeStore()
         defer { defaults.removePersistentDomain(forName: suite) }
-        let course = try RepoContent.course()
-        let lesson = course.levels[0].lessons[0]
-        store.completeLesson(lesson, stars: 3, course: course)
+        store.completeStage("ep_06.find_car", stars: 3)
         let reloaded = ProgressStore(defaults: defaults, key: "progress.v1")
-        #expect(reloaded.isCompleted(lesson.id))
-        #expect(reloaded.stars(for: lesson.id) == 3)
-        #expect(reloaded.data.unlockedLevel == 1)
+        #expect(reloaded.isCompleted("ep_06.find_car"))
+        #expect(reloaded.stars(for: "ep_06.find_car") == 3)
+        #expect(!reloaded.isCompleted("ep_06.merge_cars"))
     }
 
-    @Test("L1 必修課全部完成後解鎖 L2")
-    func unlocksNextLevel() throws {
+    @Test("再玩一次星星只升不降，次數照算")
+    func starsOnlyGoUp() {
         let (store, defaults, suite) = makeStore()
         defer { defaults.removePersistentDomain(forName: suite) }
-        let course = try RepoContent.course()
-        #expect(store.isLevelUnlocked(course.levels[0]))
-        #expect(!store.isLevelUnlocked(course.levels[1]))
-        for lesson in course.levels[0].lessons where lesson.required {
-            store.completeLesson(lesson, stars: 2, course: course)
-        }
-        #expect(store.isLevelCompleted(course.levels[0]))
-        #expect(store.isLevelUnlocked(course.levels[1]))
-        #expect(!store.isLevelUnlocked(course.levels[2]))
-        #expect(store.data.unlockedLevel == 2)
+        store.completeStage("ep_06.find_car", stars: 2)
+        store.completeStage("ep_06.find_car", stars: 1)
+        #expect(store.stars(for: "ep_06.find_car") == 2)
+        store.completeStage("ep_06.find_car", stars: 3)
+        #expect(store.stars(for: "ep_06.find_car") == 3)
+        #expect(store.item("ep_06.find_car").attempts == 3)
     }
 
-    @Test("reset 清掉進度並回到只開 L1")
-    func resetClearsProgress() throws {
+    @Test("裝置上舊版存的進度仍讀得到，包括舊課程的紀錄")
+    func readsProgressFromOlderBuilds() throws {
+        let (_, defaults, suite) = makeStore()
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let json = #"""
+        {"schemaVersion":1,"unlockedLevel":2,"lastPlayedLevelID":"lvl1_symbols","items":{
+        "lvl1_symbols":{"stars":3,"completed":true,"attempts":0,"lastPlayedAt":790000000},
+        "ep_06.find_car":{"stars":2,"completed":true,"attempts":1,"lastPlayedAt":790000000}}}
+        """#
+        defaults.set(Data(json.utf8), forKey: "progress.v1")
+        let store = ProgressStore(defaults: defaults, key: "progress.v1")
+        #expect(store.isCompleted("ep_06.find_car"))
+        #expect(store.stars(for: "ep_06.find_car") == 2)
+        #expect(store.isCompleted("lvl1_symbols"))
+    }
+
+    @Test("reset 清掉進度")
+    func resetClearsProgress() {
         let (store, defaults, suite) = makeStore()
         defer { defaults.removePersistentDomain(forName: suite) }
-        let course = try RepoContent.course()
-        store.completeLesson(course.levels[0].lessons[0], stars: 3, course: course)
+        store.completeStage("ep_06.find_car", stars: 3)
         store.reset()
-        #expect(!store.isCompleted(course.levels[0].lessons[0].id))
-        #expect(store.data.unlockedLevel == 1)
+        #expect(!store.isCompleted("ep_06.find_car"))
         #expect(defaults.data(forKey: "progress.v1") == nil)
     }
 

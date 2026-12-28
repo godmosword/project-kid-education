@@ -34,58 +34,9 @@ enum ArtResources {
     /// 完成頁由左到右歡呼的動物。
     static let cheerAnimals = ["char_fox_cheer", "char_bear_cheer", "char_owl_cheer"]
 
-    /// 由共用角色渲染負責的內容 key。注音版沒有角色渲染。
-    static let roleRenderedContentKeys: Set<String> = []
-
-    static func isRoleRendered(_ key: String) -> Bool { roleRenderedContentKeys.contains(key) }
-
-    /// 這個內容 key 是否由 `ArtView` 直接讀正式圖：已遷移、而且不是角色渲染的 key。
-    static func usesGenericImage(_ key: String, migrated: Set<String> = Content.migrated) -> Bool {
-        migrated.contains(key) && !isRoleRendered(key)
-    }
-
     /// 從 Asset Catalog 取圖；查不到就是 `nil`，由呼叫端決定退路（不顯示空白、也不顯示 key）。
     static func image(named key: String, in bundle: Bundle = .main) -> UIImage? {
         UIImage(named: key, in: bundle, compatibleWith: nil)
-    }
-}
-
-/// 顯示一個素材：已遷移的 key 讀 Asset Catalog 的正式圖；找不到就畫中性色塊。
-/// 有 `label` 時是一個無障礙元素；沒有就交給外層（例如選項卡）的標籤。
-struct ArtView: View {
-    let key: String?
-    var size: CGFloat = 72
-    var label: String?
-
-    var body: some View {
-        if let label {
-            art.accessibilityElement().accessibilityLabel(label).accessibilityAddTraits(.isImage)
-        } else {
-            art.accessibilityHidden(true)
-        }
-    }
-
-    @ViewBuilder private var art: some View {
-        if let image = genericImage {
-            Image(uiImage: image)
-                .resizable()
-                .scaledToFit()
-                .clipShape(RoundedRectangle(cornerRadius: ArtView.isOpaque(image) ? 12 : 0))
-                .frame(width: size, height: size)
-        } else {
-            RoundedRectangle(cornerRadius: 12).fill(Theme.neutralRetry).frame(width: size, height: size)
-        }
-    }
-
-    private var genericImage: UIImage? {
-        guard let key, ArtResources.usesGenericImage(key) else { return nil }
-        return ArtResources.image(named: key)
-    }
-
-    /// 圖沒有透明度（整張都有底色）。
-    static func isOpaque(_ image: UIImage) -> Bool {
-        guard let alpha = image.cgImage?.alphaInfo else { return false }
-        return alpha == .none || alpha == .noneSkipFirst || alpha == .noneSkipLast
     }
 }
 
