@@ -44,8 +44,8 @@ struct ParentGuideTests {
     @Test("說明頁的字粉圓都有")
     func glyphsExist() throws {
         let font = try #require(UIFont(name: PaperCutTheme.fontName, size: 17))
-        let sections = ParentGuide.howTo + [ParentGuide.noSound] + ParentGuide.privacy
-        let text = sections.flatMap { [$0.title] + $0.paragraphs }.joined() + "給大人回地圖隱私權政策每站學什麼第站：圖片來源動物插圖"
+        let sections = ParentGuide.howTo + [ParentGuide.noSound, ParentGuide.credits] + ParentGuide.privacy
+        let text = sections.flatMap { [$0.title] + $0.paragraphs }.joined() + "給大人回地圖隱私權政策每站學什麼第站：0123456789"
         let missing = Set(text).filter { character in
             let units = Array(String(character).utf16)
             var glyphs = [CGGlyph](repeating: 0, count: units.count)

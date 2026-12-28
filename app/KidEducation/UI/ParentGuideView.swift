@@ -28,6 +28,8 @@ enum ParentGuide {
         "發音用裝置內建的台灣中文語音。先檢查音量和靜音模式，再到系統的「設定」確認有中文（台灣）語音。",
     ])
 
+    static let credits = Section(title: "圖片來源", paragraphs: ["動物插圖：Created with Grok"])
+
     /// 和 `docs/release/privacy-policy.md` 的中文版逐句相同，由 `ParentGuideTests` 比對；改一邊要改另一邊。
     /// 開發者名稱、生效日期和聯絡信箱還沒定，正式上架前要補上。
     static let privacy = [
@@ -86,7 +88,7 @@ struct ParentGuideView: View {
                     }
                     .accessibilityElement(children: .contain)
                     .accessibilityIdentifier("parent.privacy")
-                    section(.init(title: "圖片來源", paragraphs: ["動物插圖：Created with Grok"]))
+                    section(ParentGuide.credits)
                 }
                 .padding(.horizontal, 20)
                 .padding(.vertical, 12)
