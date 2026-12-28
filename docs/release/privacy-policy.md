@@ -13,7 +13,7 @@
 ## App 怎麼運作
 
 - **不連網。** 所有關卡、文字和發音都在裝置上完成，App 不會連到網路，也不會把任何東西傳出裝置。
-- **學習進度只存在這台裝置。** 完成了哪些課、得到幾顆星、解鎖到哪一級，只寫在這台裝置的本機儲存（UserDefaults）裡，用來讓孩子下次接著玩。這些紀錄只有課程編號、星星和完成狀態，沒有姓名或年齡。刪除 App 時，這些進度會一起從裝置移除。
+- **學習進度只存在這台裝置。** 完成了哪些關卡、得到幾顆星、玩過幾次、上次什麼時候玩，只寫在這台裝置的本機儲存（UserDefaults）裡，用來讓孩子下次接著玩。這些紀錄沒有姓名或年齡。刪除 App 時，這些進度會一起從裝置移除。
 - **發音是裝置內建的語音。** 注音與旁白由 Apple 裝置內建的語音合成在裝置上念出來（不是真人錄音），不需要網路。之後若改用 App 內預錄音檔，也同樣不連網。
 - **不會聽孩子說話。** App 不使用麥克風、相機、照片、定位或通訊錄，所以不會要求這些權限。
 
@@ -53,7 +53,7 @@ Applies to: ㄅㄆㄇ冒險島 0.1.0 and all later versions until this policy is
 ## How the app works
 
 - **No internet.** All lessons, text, and pronunciation stay on the device. The app never connects to the internet and never sends anything off the device.
-- **Learning progress stays on this device.** Completed lessons, stars, and unlocked levels are stored only on this device (UserDefaults) so a child can continue later. These records contain lesson IDs, stars, and completion state only—no names or ages. Deleting the app removes this progress from the device.
+- **Learning progress stays on this device.** Completed activities, stars, play counts, and last-played times are stored only on this device (UserDefaults) so a child can continue later. These records contain no names or ages. Deleting the app removes this progress from the device.
 - **Pronunciation uses the device's built-in voice.** Zhuyin and narration are spoken by the speech synthesis built into Apple devices, on the device itself (not a recorded human voice), without the internet. Bundled audio files, if added later, also stay on the device.
 - **The app does not listen to children.** The app does not use the microphone, camera, photos, location, or contacts, so it never asks for these permissions.
 
