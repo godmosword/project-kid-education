@@ -13,6 +13,8 @@ final class AppModel {
     /// 一階與二階同時最多一個有值；都沒有就是在地圖上。
     var gameStore: GameStore?
     var mergeStore: MergeStore?
+    /// 「給大人」說明頁，只能從地圖打開。
+    private(set) var showsParentGuide = false
     let narrator: any LineSpeaker
     private(set) var pronunciation: (any PronunciationProvider)?
     /// 這次完成頁是否已寫入進度，避免按鈕離開時再寫一次。
@@ -106,6 +108,14 @@ final class AppModel {
         guard let current = currentEpisodeID, let index = ids.firstIndex(of: current), index + 1 < ids.count else { return nil }
         return ids[index + 1]
     }
+
+    /// 說明頁沒有語音，先停掉地圖正在唸的句子。
+    func openParentGuide() {
+        narrator.stop()
+        showsParentGuide = true
+    }
+
+    func closeParentGuide() { showsParentGuide = false }
 
     /// 點站牌：接到這站第一個還沒完成的玩法；都完成就從找注音開始。
     func openStation(_ id: String) {

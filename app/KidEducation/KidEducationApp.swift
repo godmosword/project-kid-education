@@ -43,8 +43,11 @@ struct RootView: View {
             GameView(store: store, stationTitle: model.stationTitle, onFinish: model.replayFindCar, onExit: model.returnToMap,
                      onMerge: mergeAction,
                      onCelebrate: model.persistCelebrationIfNeeded)
+        } else if model.showsParentGuide {
+            ParentGuideView(stations: model.stations, onClose: model.closeParentGuide)
         } else {
-            StationMapView(stations: model.stations, speaker: model.narrator, onOpen: model.openStation)
+            StationMapView(stations: model.stations, speaker: model.narrator, onOpen: model.openStation,
+                           onParentGuide: model.openParentGuide)
         }
     }
 }

@@ -25,6 +25,7 @@ struct StationMapView: View {
     let stations: [Station]
     let speaker: any LineSpeaker
     let onOpen: (String) -> Void
+    let onParentGuide: () -> Void
     @Environment(\.scenePhase) private var scenePhase
 
     private var current: Station? { stations.first { !$0.isDone } }
@@ -34,6 +35,7 @@ struct StationMapView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 24) {
+                    parentButton
                     if current == nil { Bunting() }
                     Text(title)
                         .font(PaperCutTheme.font(.title))
@@ -63,6 +65,21 @@ struct StationMapView: View {
         }
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("stationmap.home")
+    }
+
+    /// 給家長的入口：小字、石板灰外框，不用遊戲按鈕的亮橘。跟著內容捲動，才不會蓋到站牌。
+    private var parentButton: some View {
+        Button(action: onParentGuide) {
+            Text("給大人")
+                .font(PaperCutTheme.fixedFont(size: 17))
+                .padding(.horizontal, 14)
+                .frame(minWidth: Theme.touch, minHeight: Theme.touch)
+        }
+        .buttonStyle(PaperButtonStyle(shape: Capsule(), face: PaperCutTheme.card, edge: Theme.parent, depth: 3))
+        .frame(maxWidth: .infinity, alignment: .trailing)
+        .padding(.bottom, -16)
+        .accessibilityHint("給家長的說明和隱私權政策")
+        .accessibilityIdentifier("parent.open")
     }
 
     private var signs: some View {

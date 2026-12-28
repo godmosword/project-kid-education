@@ -254,6 +254,20 @@ private func playRound(_ app: XCUIApplication, answer: String) {
     Frames.tap(Flow.element(app, "unit.next"))
 }
 
+/// 在地圖點「給大人」，捲到隱私權政策，再回到地圖。
+final class FlowParentGuide: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "parent.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "parent.open"), until: "看到說明頁") { Flow.element(app, "parent.home").exists }
+        Flow.scroll(app, to: app.staticTexts["隱私權政策"])
+        Frames.tap(Flow.element(app, "parent.close"), until: "回到地圖") { Flow.element(app, "station.ep_06").exists }
+        Frames.end()
+    }
+}
+
 /// `control-kideducation snapshot`：把目前畫面的無障礙元素樹寫到握手資料夾（tree.txt）。
 final class SnapshotTree: FlowTestCase {
     @MainActor

@@ -51,6 +51,8 @@
 > If the device has no Chinese (Taiwan) voice installed, the find activity shows the target symbol in writing and asks an adult to install the voice.
 >
 > Learning progress (activity IDs, stars, completion, play counts, and last-played time only—no names, ages, or personal data) is saved locally on the device via `UserDefaults` (`CA92.1`) and removed if the app is deleted. The app is iPhone portrait only (running in iPhone compatibility mode on iPad), makes zero network requests, does not access the microphone or speech recognition, collects no data, and contains no ads, analytics, third-party SDKs, external links, or in-app purchases.
+>
+> The full privacy policy is available inside the app: on the map, scroll to the top and tap "給大人" (For grown-ups) in the upper-right corner. That page contains only text, with no links or purchases, so it has no parental gate.
 
 ## 正式版（Release build）的確認
 
