@@ -1,8 +1,8 @@
 # 待辦事項
 
-更新：2026-12-28。基準：`main` 的 `626f625`（#65）。Git 一律分支＋草稿 PR，禁止直接推 `main`。未決事項在 Michael 定案前不自行裁定。
+更新：2026-12-29。基準：`main` 的 `172e93b`（#70）。Git 一律分支＋草稿 PR，禁止直接推 `main`。未決事項在 Michael 定案前不自行裁定。
 
-詳細範圍見 [docs/continuation-plan.md](docs/continuation-plan.md)、[docs/release/app-store-submission.md](docs/release/app-store-submission.md)、[docs/release/verification-baseline.md](docs/release/verification-baseline.md)。
+接下來的順序與待決事項見 [docs/first-release-plan.md](docs/first-release-plan.md)：先把十站版本送上架，聲調排到 1.1。其他見 [docs/release/app-store-submission.md](docs/release/app-store-submission.md)、[docs/release/verification-baseline.md](docs/release/verification-baseline.md)。
 
 ## 已完成
 
@@ -21,14 +21,20 @@
 | 找注音卡片／合體頁／完成頁放上紙雕小動物，並修正合體頁左右提示、變淡卡片對比、VoiceOver 朗讀與大字級跳動 | 已合併（#56–#58） |
 | 第 4 到第 10 站，補齊 37 個注音 | 已合併（#64） |
 | 移除已經走不到的舊 L1–L4 畫面、題型引擎與功能檔 | 已合併（#65） |
-| 送審說明與隱私權政策對齊目前的地圖玩法 | 已合併（#63） |
+| 送審說明與隱私權政策對齊目前的地圖玩法、改成十站 | 已合併（#63、#66） |
+| App 圖示（狐狸和ㄅ） | 已合併（#67） |
+| 地圖上的「給大人」說明頁，App 內可讀隱私權政策 | 已合併（#68） |
+| 用 GitHub 的 Mac 代跑試玩並錄影 | 已合併（#69） |
+| 有兩個注音的卡片放大字、不貼邊框 | 已合併（#70） |
 
 ## 仍待決定
 
 - Kids Category 年齡帶：產品文案寫 3–8 歲，送審草稿暫列 6–8。見 [送審清單](docs/release/app-store-submission.md)。
 - 系統語音聽測後，若部分符號念不清楚，是否提早補預錄音檔，以及音源與授權。
 - 開發者名稱、聯絡信箱、隱私權政策網址、支援網址。
-- 聲調斜坡（一二三四聲）排在首版之後，時間待定。
+- 聲調斜坡（一二三四聲）排在首版之後（1.1），開工前要先有規格和設計稿。
+- 動物插圖與 App 圖示的 Grok 許可，要請律師確認。
+- 每日維護的 #60 和 `main` 衝突，要關掉還是解衝突。它開著時不會再開新的維護 PR。
 
 ## 仍待做
 
@@ -37,7 +43,7 @@
 - 小螢幕：375×667 模擬器上，2026-12-27 已實看並修正：完成頁三隻動物在輔助使用字級下縮小（64pt）不用捲動；合體頁在輔助使用字級下大喇叭不顯示、卡片縮小（96pt）；一階找注音三張卡大字級下改成一律上二下一，不用捲動就完整可見（#57、#58）。一階在輔助使用字級下，每日維護量到第 1 題內容高於可視高度，要捲動才看得完，是否調版面還沒定。
 - 聲調斜坡關卡（一聲平路、二聲上坡、三聲山谷、四聲下坡）尚未實作。
 - 律師看隱私權政策與未成年人個資。
-- 定稿美術：例字與詞彙圖卡、地圖插畫、商店截圖。App 圖示已選定，狐狸的授權仍要在正式上架前解決。
+- 定稿美術：例字與詞彙圖卡、地圖插畫、商店截圖。
 - 孩子實機試玩、簽署 archive、TestFlight、App Store 送審。本檔不授權這些步驟。
 - 舊 L1–L4 的內容檔（`content/zhuyin/level_*.json`）、schema 與驗證規則的清理。App 已經不讀，但動到 schema 要先核准計畫。
 - 吉祥物「點點」的兩張圖與畫圖程式沒有畫面在用，要不要移除待 Michael 決定。
