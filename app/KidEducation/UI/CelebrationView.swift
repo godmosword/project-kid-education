@@ -63,6 +63,8 @@ struct CelebrationView: View {
                     .foregroundStyle(Theme.ink)
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
+                    // 「ㄧㄝ」這種兩個注音的卡，左右留白才不會貼到邊框。
+                    .padding(.horizontal, 8)
                     .frame(maxWidth: 68, minHeight: 52, maxHeight: 52)
                     .modifier(CardChrome())
             }

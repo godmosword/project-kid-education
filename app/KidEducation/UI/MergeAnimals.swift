@@ -11,7 +11,7 @@ enum MergeAnimal {
 
     /// 奔跑圖的寬高比，以及紙卡上兩隻手中間的位置（佔圖寬、圖高的比例）。換圖時要重新量。
     var aspect: CGFloat { self == .initial ? 1.15 : 0.89 }
-    var tileCenter: UnitPoint { self == .initial ? UnitPoint(x: 0.82, y: 0.57) : UnitPoint(x: 0.22, y: 0.53) }
+    var tileCenter: UnitPoint { self == .initial ? UnitPoint(x: 0.82, y: 0.57) : UnitPoint(x: 0.22, y: 0.59) }
 }
 
 /// 二階的選卡內容：上面動物、下面注音。正解和干擾的小熊完全一樣，圖不會透露答案。
@@ -79,14 +79,17 @@ struct MergedAnimalsView: View {
             .scaledToFit()
             .frame(width: width, height: height)
             .overlay {
-                // 紙卡上的字只是點綴，大字的拼音在下面。小熊兩隻手中間只有 34pt，再寬「ㄨㄚ」會碰到手。
-                Text(glyph)
-                    .font(PaperCutTheme.fixedFont(size: 34))
-                    .foregroundStyle(Theme.ink)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.5)
-                    .frame(width: 36, height: 42)
-                    .position(x: width * animal.tileCenter.x, y: height * animal.tileCenter.y)
+                // 小熊兩隻手中間只有 34pt，「ㄨㄚ」橫排會很小，所以兩個注音照課本的直排寫法上下排。
+                VStack(spacing: 0) {
+                    ForEach(Array(glyph.enumerated()), id: \.offset) { _, symbol in
+                        Text(String(symbol))
+                            .font(PaperCutTheme.fixedFont(size: glyph.count > 1 ? 27 : 34))
+                            .lineLimit(1)
+                            .frame(height: glyph.count > 1 ? 27 : 42)
+                    }
+                }
+                .foregroundStyle(Theme.ink)
+                .position(x: width * animal.tileCenter.x, y: height * animal.tileCenter.y)
             }
             // 放在 overlay 後面，紙卡上的字才會一起保持原色。
             .accessibilityIgnoresInvertColors()
