@@ -10,6 +10,9 @@ struct GameView: View {
     /// 這一集沒有二階時是 nil，就不顯示「玩合體」。
     var onMerge: (() -> Void)?
     var onCelebrate: () -> Void = {}
+    @AccessibilityFocusState private var focus: GameFocus?
+    /// VoiceOver 焦點已經處理過的題號。-1 是還沒有：第 1 題也要移到題目，否則焦點會停在最前面的 X，點兩下就離開了。
+    @State private var handledRound = -1
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
@@ -30,11 +33,18 @@ struct GameView: View {
         .background { PaperBackground(scene: .game) }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.roundIndex)
         .onAppear {
+            handledRound = -1
             store.start()
             if store.phase == .celebrate { onCelebrate() }
         }
         .onChange(of: store.phase) { _, phase in
             if phase == .celebrate { onCelebrate() }
+        }
+        .onChange(of: store.isPlaying) { _, playing in
+            guard !playing, let target = GameFocus.afterSpeech(phase: store.phase, round: store.roundIndex,
+                                                               handledRound: handledRound) else { return }
+            handledRound = store.roundIndex
+            focus = target
         }
         .onDisappear {
             store.pause()
@@ -49,13 +59,14 @@ struct GameView: View {
     @ViewBuilder private var content: some View {
         switch store.phase {
         case .play:
-            FindCarView(store: store, onMerge: store.isUntouched ? onMerge : nil)
+            FindCarView(store: store, onMerge: store.isUntouched ? onMerge : nil, focus: $focus)
         case .celebrate:
             CelebrationView(
                 stars: store.starsEarned,
                 title: stationTitle,
                 cheerText: "這一局完成了",
-                learnedGlyphs: store.learnedGlyphs
+                learnedGlyphs: store.learnedGlyphs,
+                focus: $focus
             )
         }
     }

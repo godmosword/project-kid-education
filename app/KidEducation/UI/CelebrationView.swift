@@ -7,6 +7,7 @@ struct CelebrationView: View {
     var cheerText = "這一局完成了"
     /// 這一局的注音，放在動物下面。
     var learnedGlyphs: [String] = []
+    let focus: AccessibilityFocusState<GameFocus?>.Binding
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
     @State private var appeared = false
@@ -32,6 +33,7 @@ struct CelebrationView: View {
                 .font(PaperCutTheme.font(.largeTitle))
                 .foregroundStyle(Theme.ink)
                 .accessibilityAddTraits(.isHeader)
+                .accessibilityFocused(focus, equals: .celebration)
             HStack(spacing: 12) {
                 ForEach(0..<3, id: \.self) { index in
                     star(earned: index < stars)

@@ -54,10 +54,12 @@ struct HoldToExitButton: View {
             }
         }
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("離開（長按）")
+        .accessibilityLabel("離開")
+        .accessibilityHint("馬上回地圖")
         .accessibilityAddTraits(.isButton)
         .accessibilityIdentifier("unit.exit")
-        .accessibilityAction(named: "離開", action)
+        // 長按是防止手指誤觸；VoiceOver、切換控制要先選到再啟動，直接離開就好。
+        .accessibilityAction(.default, action)
     }
 
     /// 按滿和放手的通知先後不一定，兩種順序都不留提示；離開後按鈕還在畫面上，提示會蓋到下一個畫面的題目。
