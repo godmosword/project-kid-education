@@ -35,6 +35,8 @@ enum OptionState: Equatable {
 struct CardChrome: ViewModifier {
     var state: OptionState = .normal
     var isHighlighted = false
+    /// 還不能點時變淡一層，和二階的卡片一樣。
+    var dimmed = false
 
     func body(content: Content) -> some View {
         content
@@ -53,7 +55,9 @@ struct CardChrome: ViewModifier {
                 }
             }
             .compositingGroup()
-            .opacity(state == .disabled ? 0.35 : 1)
+            .opacity(state == .disabled ? 0.35 : dimmed ? Theme.waitingOpacity : 1)
+            // 變淡時墊一張不透明的紙，背景的雲和山丘才不會透出來。
+            .background(dimmed ? PaperCutTheme.card : .clear, in: RoundedRectangle(cornerRadius: Theme.cardRadius))
     }
 }
 

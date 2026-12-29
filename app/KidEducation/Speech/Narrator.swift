@@ -26,6 +26,7 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     }
 
     private let synthesizer = AVSpeechSynthesizer()
+    private let announcer = VoiceOverAnnouncer()
     private var pending: [ObjectIdentifier: Pending] = [:]
     private var generation = 0
     private var progress: ((SpeechProgress) -> Void)?
@@ -44,13 +45,13 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     func speak(_ lines: [SpeechLine], userInitiated: Bool, progress: @escaping (SpeechProgress) -> Void) async {
         stop()
         let mine = generation
-        // VoiceOver 開著時只停自動旁白（避免和讀螢幕搶話）；孩子自己按的仍要念
+        // VoiceOver 開著時，自動旁白改請 VoiceOver 念（避免兩個聲音搶話）；孩子自己按的仍用系統語音念
         let voiceOver = UIAccessibility.isVoiceOverRunning
         guard hasChineseVoice, userInitiated || !voiceOver else {
             // CRITICAL-9：念不出來就整段字立刻都在畫面上，不用閱讀時間把「下一步」藏起來
             lines.indices.forEach { progress(.line($0)) }
             if voiceOver, !lines.isEmpty {
-                UIAccessibility.post(notification: .announcement, argument: lines.map(\.text).joined(separator: " "))
+                await announcer.announce(lines.map(\.text).joined(separator: "，"))
             }
             return
         }
@@ -67,6 +68,7 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     func stop() {
         generation += 1
         progress = nil
+        announcer.cancel()
         synthesizer.stopSpeaking(at: .immediate)
         for id in Array(pending.keys) { finish(id) }
     }

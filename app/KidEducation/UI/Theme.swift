@@ -26,6 +26,8 @@ enum Theme {
     static let optionCard: CGFloat = 140
     static let cardRadius: CGFloat = 20
     static let buttonRadius: CGFloat = 28
+    /// 語音還在唸、卡片還不能點時的透明度；注音仍看得清楚。
+    static let waitingOpacity = 0.55
 }
 
 extension Color {

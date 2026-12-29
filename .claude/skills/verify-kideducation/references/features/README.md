@@ -27,7 +27,7 @@
 | `findcar.home` | 找注音畫面容器 | 一階作答中 |
 | `findcar.prompt` | 題目文字「聽一聽，找注音」（沒有中文語音時是「找出ㄅ」） | 一階作答中、還沒有回饋時；有回饋時換成 `feedback` |
 | `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
-| `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中 |
+| `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中；語音還在唸時是 disabled，唸完才能點 |
 | `feedback` | 回饋文字（答對了！／再試一次／先點左邊這張／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
 | `unit.replay` | 頂列再念一次 | 遊戲中（兩階共用頂列）；完成頁不出現 |
 | `unit.next` | 下一個／完成 | 該題答對（或合體）後 |

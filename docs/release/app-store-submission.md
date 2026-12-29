@@ -44,7 +44,7 @@
 
 ## 給 App Review 的說明（英文，貼到 Review Notes；`<age band>` 送審前依定案填入）
 
-> ㄅㄆㄇ冒險島 is a Traditional Chinese Zhuyin (Bopomofo) phonetic learning app for children (Kids Category, `<age band>`). The app speaks Zhuyin symbols and Mandarin prompts using Apple's built-in on-device speech synthesis (`AVSpeechSynthesizer`, `zh-TW`); please turn Silent Mode off so you can hear the audio. No account, login, or internet connection is required.
+> ㄅㄆㄇ冒險島 is a Traditional Chinese Zhuyin (Bopomofo) phonetic learning app for children (Kids Category, `<age band>`). The app speaks Zhuyin symbols and Mandarin prompts using Apple's built-in on-device speech synthesis (`AVSpeechSynthesizer`, `zh-TW`); please turn the volume up so you can hear the audio (it also plays in Silent Mode). No account, login, or internet connection is required.
 >
 > On launch, a map shows ten stations, all available from the start; scroll down to see them all. Each sign shows the Zhuyin symbols taught there, and the first unfinished station is marked "玩這站" (Play this one). Tap a station to play its first unfinished activity. (1) "Listen and find": the app says a Zhuyin sound and the child taps the matching card; there are four questions. (2) "Merge" (玩合體): the child taps the initial card on the left, then the final card on the right, to blend them into a syllable; there are four questions. A wrong tap only invites another try. After each activity a celebration page offers the next step ("玩合體", "下一站", or "回地圖") or a replay. To leave an activity, press and hold the X button in the top-left corner for 1.5 seconds; a short tap shows a gentle reminder so young children do not exit by accident.
 >

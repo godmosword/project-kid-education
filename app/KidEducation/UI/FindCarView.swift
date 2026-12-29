@@ -74,14 +74,19 @@ struct FindCarView: View {
 
     private func optionButton(_ id: String) -> some View {
         let hinting = store.hintOption == id
+        // 語音還在唸時點了沒有作用，先變淡，孩子才不會以為壞掉；答對後由 `state` 決定濃淡。
+        let waiting = store.inputLocked && store.outcome == nil
+        // 喇叭只亮在答對的卡：答錯後唸的是正解，亮在點錯的卡上會讓孩子配錯音。
+        let speaking = store.selected == id && store.outcome != nil && store.isPlaying
         return Button { store.select(id) } label: {
             face(of: id)
-                .modifier(CardChrome(state: state(for: id), isHighlighted: store.selected == id && store.isPlaying))
+                .modifier(CardChrome(state: state(for: id), isHighlighted: speaking,
+                                     dimmed: waiting))
                 .overlay { if hinting { HintMark() } }
                 .modifier(Wobble(count: store.hintCounts[id] ?? 0))
         }
         .buttonStyle(OptionButtonStyle())
-        .disabled(store.outcome != nil)
+        .disabled(store.outcome != nil || waiting)
         .accessibilityLabel(name(of: id))
         .accessibilityValue(hinting ? "點這個" : "")
         .accessibilityIdentifier("option.\(id)")

@@ -17,6 +17,8 @@ struct ProgressDots: View {
 
 struct HoldToExitButton: View {
     let action: () -> Void
+    /// 沒按滿就放手：畫面顯示「按住不放」，同時請外面念出來。
+    let onShortPress: () -> Void
     @State private var holding = false
     @State private var showHint = false
     /// 這次按壓已經按滿、離開了。放手時就不用再教「按住不放」。
@@ -41,15 +43,16 @@ struct HoldToExitButton: View {
             holding = pressing
             if pressing { completed = false } else if !completed { flashHint() }
         }
-        .overlay(alignment: .topLeading) {
+        .overlay(alignment: .leading) {
             if showHint {
-                Text("按住不放")
+                Text(GuideLine.holdToExit.text)
                     .font(PaperCutTheme.font(.headline))
                     .foregroundStyle(.white)
                     .padding(.horizontal, 10).padding(.vertical, 6)
                     .background(Theme.ink, in: Capsule())
                     .fixedSize()
-                    .offset(y: Theme.touch + 6)
+                    // 放在 X 右邊，只蓋到進度點；放下面會和題目的字疊在一起。
+                    .offset(x: Theme.touch + 8)
                     .accessibilityHidden(true)
             }
         }
@@ -72,6 +75,7 @@ struct HoldToExitButton: View {
         hintToken += 1
         let token = hintToken
         showHint = true
+        onShortPress()
         Task {
             try? await Task.sleep(for: .seconds(2))
             if token == hintToken { showHint = false }

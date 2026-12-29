@@ -103,9 +103,11 @@ final class AppModel {
     }
 
     /// 下一站；最後一站是 nil。
-    var nextStationID: String? {
+    var nextStationID: String? { currentEpisodeID.flatMap(stationID(after:)) }
+
+    private func stationID(after id: String) -> String? {
         let ids = stations.map(\.id)
-        guard let current = currentEpisodeID, let index = ids.firstIndex(of: current), index + 1 < ids.count else { return nil }
+        guard let index = ids.firstIndex(of: id), index + 1 < ids.count else { return nil }
         return ids[index + 1]
     }
 
@@ -149,7 +151,8 @@ final class AppModel {
         guard let catalog, let id = episodeID ?? currentEpisodeID,
               let episode = episodes?.episode(id: id),
               let store = MergeStore(episode: episode, catalog: catalog, pronunciation: pronunciation,
-                                     speaker: narrator, startRound: startRound) else { return }
+                                     speaker: narrator, startRound: startRound,
+                                     hasNextStation: stationID(after: id) != nil) else { return }
         didPersistCelebration = false
         closeGames()
         mergeStore = store

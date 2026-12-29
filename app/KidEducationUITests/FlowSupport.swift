@@ -134,11 +134,12 @@ enum Frames {
         saveTaps()
     }
 
-    /// 點到有效果為止：畫面上看得到按鈕、但 App 還在念上一段（上鎖）時，點擊會被忽略（設計如此：外觀不變、只擋點擊）。
+    /// 點到有效果為止。App 還在念時卡片會變淡、不能點，先一邊截圖一邊等它可以點。
     /// 點完等最多 3 秒看效果；沒有就像孩子一樣再點一次，最多 8 次。
     static func tap(_ element: XCUIElement, at offset: CGVector? = nil, until what: String,
                     file: StaticString = #filePath, line: UInt = #line, _ effect: () -> Bool) {
         for _ in 0..<8 {
+            until("可以點：\(what)", file: file, line: line) { element.exists && element.isEnabled }
             tap(element, at: offset, file: file, line: line)
             let deadline = Date().addingTimeInterval(3)
             repeat {

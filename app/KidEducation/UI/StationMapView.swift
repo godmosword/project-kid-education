@@ -29,7 +29,7 @@ struct StationMapView: View {
     @Environment(\.scenePhase) private var scenePhase
 
     private var current: Station? { stations.first { !$0.isDone } }
-    private var title: String { current == nil ? "全部完成了" : "選一站出發" }
+    private var title: GuideLine { current == nil ? .mapAllDone : .mapPick }
 
     var body: some View {
         ScrollViewReader { proxy in
@@ -37,7 +37,7 @@ struct StationMapView: View {
                 VStack(spacing: 24) {
                     parentButton
                     if current == nil { Bunting() }
-                    Text(title)
+                    Text(title.text)
                         .font(PaperCutTheme.font(.title))
                         .foregroundStyle(Theme.ink)
                         .multilineTextAlignment(.center)
@@ -59,7 +59,7 @@ struct StationMapView: View {
             .onAppear { if let current { proxy.scrollTo(current.id, anchor: .center) } }
         }
         .background { PaperBackground(scene: .map) }
-        .task { await speaker.speak([SpeechLine(text: title, role: .narrator)], userInitiated: false) { _ in } }
+        .task { await speaker.say(title) }
         .onChange(of: scenePhase) { _, phase in
             if phase != .active { speaker.stop() }
         }
