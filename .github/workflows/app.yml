@@ -1,5 +1,6 @@
 # 每次 push／PR 建置 App 並跑單元測試，也跑驗證 skill（verify-kideducation）的工具測試。
 # UI 流程測試（KidEducationUITests）只編譯不跑：它們給 control-kideducation 和 playthrough.yml 錄影用。
+# 只改文件時不跑 ios（要排 GitHub 的 Mac）；哪些算文件寫在 .github/scripts/needs-ios.sh。
 name: app
 
 on:
@@ -24,7 +25,31 @@ jobs:
       - name: verify-kideducation 工具測試（純 Python＋git，不需要 Xcode）
         run: python3 -m unittest discover .claude/skills/verify-kideducation/tests
 
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ios: ${{ steps.filter.outputs.ios }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          fetch-depth: 0
+
+      - name: 這次改動要不要跑 App 測試
+        id: filter
+        env:
+          # PR 比對目標分支；push 比對推送前的 main。
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # 找不到比對起點時清單是空的，腳本會回 true。
+          files=$(git -c core.quotepath=off diff --name-only --no-renames "$BASE...HEAD" || true)
+          echo "$files"
+          echo "ios=$(.github/scripts/needs-ios.sh <<< "$files")" >> "$GITHUB_OUTPUT"
+
   ios:
+    needs: changes
+    # changes 自己失敗時照樣跑，不能因為判斷壞掉就沒測。
+    if: ${{ !cancelled() && needs.changes.outputs.ios != 'false' }}
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
