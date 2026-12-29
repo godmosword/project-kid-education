@@ -9,6 +9,8 @@ final class MergeStore {
     let catalog: ZhuyinCatalog
     let stageID = "merge_cars"
     let rounds: [MergeRound]
+    /// 完成頁的主按鈕是「下一站」還是「回地圖」。
+    let hasNextStation: Bool
     private(set) var roundIndex = 0
     private(set) var phase: GamePhase = .play
     private(set) var initialSelected = false
@@ -26,17 +28,20 @@ final class MergeStore {
     private var playToken = 0
     private var started = false
     private var closed = false
+    /// 第 1 題要先念玩法。念完才清掉：念到一半進背景，回來會從玩法重新開始。
+    private var introPending = false
 
     /// 這一集沒有二階內容時回傳 nil。
     init?(episode: Episode, catalog: ZhuyinCatalog,
           pronunciation: (any PronunciationProvider)?, speaker: any LineSpeaker,
-          startRound: Int = 0) {
+          startRound: Int = 0, hasNextStation: Bool = false) {
         guard let rounds = episode.mergeCars?.rounds, !rounds.isEmpty else { return nil }
         self.episode = episode
         self.catalog = catalog
         self.rounds = rounds
         self.pronunciation = pronunciation
         self.speaker = speaker
+        self.hasNextStation = hasNextStation
         roundIndex = min(max(0, startRound), rounds.count - 1)
     }
 
@@ -45,7 +50,7 @@ final class MergeStore {
     var progressID: String { "\(episode.episodeID).\(stageID)" }
     var syllable: EpisodeSyllable? { episode.syllable(id: round.syllable) }
     var word: EpisodeWord? { round.word.flatMap { episode.word(id: $0) } }
-    var promptText: String { "聽一聽，把注音合起來" }
+    var promptText: String { GuideLine.mergeIntro.text }
     /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞。
     var resultLabel: String {
         let merged = "合起來，\(syllable?.ttsText ?? "")"
@@ -75,11 +80,13 @@ final class MergeStore {
     func start() {
         guard !started, !closed else { return }
         started = true
+        introPending = roundIndex == 0
         enterRound()
     }
 
+    /// 玩法還在唸時不理：每按一次就從頭唸，右邊的卡會一直不能點。
     func replay() {
-        if phase == .play { playSyllable() }
+        if phase == .play, !(introPending && isPlaying) { playSyllable() }
     }
 
     func selectInitial() {
@@ -91,9 +98,9 @@ final class MergeStore {
     func selectFinal(_ car: String) {
         guard phase == .play, !isMerged, !finalsLocked, finals.contains(car) else { return }
         guard initialSelected else {
-            feedback = "先點左邊這張"
+            feedback = GuideLine.leftFirst.text
             wobbles[round.initialCar, default: 0] += 1
-            say("先點左邊這張")
+            perform { [weak self] _ in await self?.speaker.say(.leftFirst) }
             return
         }
         if car == round.finalCar {
@@ -102,9 +109,13 @@ final class MergeStore {
             playSyllable()
         } else {
             wrongAttempts += 1
-            feedback = "再試一次"
+            feedback = GuideLine.tryAgain.text
             wobbles[car, default: 0] += 1
-            say("再試一次", thenSyllable: true)
+            perform { [weak self] token in
+                await self?.speaker.say(.tryAgain)
+                guard token == self?.playToken else { return }
+                await self?.speakSyllable()
+            }
         }
     }
 
@@ -116,9 +127,22 @@ final class MergeStore {
         } else {
             phase = .celebrate
             starsEarned = ProgressStars.award(wrongAttempts: wrongAttempts)
-            say("這一局完成了，你真棒")
+            perform { [weak self, nextStep] _ in await self?.speaker.say(.gameDone, nextStep) }
         }
     }
+
+    /// 短按 X：念「按住不放」。打斷了題目或完成頁的下一步就接著重念，孩子才知道要做什麼。
+    func sayExitHint() {
+        let interrupted = isPlaying && (phase == .celebrate || !isMerged)
+        perform { [weak self] token in
+            await self?.speaker.say(.holdToExit, userInitiated: true)
+            guard interrupted, let self, token == playToken else { return }
+            if phase == .celebrate { await speaker.say(nextStep) } else { await speakPrompt(token) }
+        }
+    }
+
+    /// 完成頁的主按鈕。
+    private var nextStep: GuideLine { hasNextStation ? .nextStation : .nextMap }
 
     /// 換到別的局：停語音一次，之後這局不再碰共用的語音。舊畫面可能比新畫面晚消失。
     func close() {
@@ -147,15 +171,16 @@ final class MergeStore {
     }
 
     private func playSyllable() {
-        perform { [weak self] _ in await self?.speakSyllable() }
+        perform { [weak self] token in await self?.speakPrompt(token) }
     }
 
-    private func say(_ text: String, thenSyllable: Bool = false) {
-        perform { [weak self] token in
-            await self?.speaker.speak([SpeechLine(text: text, role: .narrator)], userInitiated: false) { _ in }
-            guard thenSyllable, token == self?.playToken else { return }
-            await self?.speakSyllable()
+    private func speakPrompt(_ token: Int) async {
+        if introPending {
+            await speaker.say(.mergeIntro)
+            guard token == playToken else { return }
+            introPending = false
         }
+        await speakSyllable()
     }
 
     private func speakSyllable() async {

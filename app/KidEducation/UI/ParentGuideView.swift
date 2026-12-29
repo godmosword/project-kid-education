@@ -14,7 +14,7 @@ enum ParentGuide {
             "再玩「合體」：先點左邊的聲母，再點右邊的韻母，拼成一個音。",
         ]),
         Section(title: "怎麼陪玩", paragraphs: [
-            "請關掉靜音模式，把音量調到聽得清楚。",
+            "請把音量調高，調到聽得清楚。",
             "孩子答錯沒關係，App 會再唸一次。",
             "想離開時，按住左上角的 X 約 1.5 秒。",
         ]),
@@ -25,7 +25,7 @@ enum ParentGuide {
     ]
 
     static let noSound = Section(title: "沒有聲音時", paragraphs: [
-        "發音用裝置內建的台灣中文語音。先檢查音量和靜音模式，再到系統的「設定」確認有中文（台灣）語音。",
+        "發音用裝置內建的台灣中文語音。先把音量調高，再到系統的「設定」確認有中文（台灣）語音。",
     ])
 
     static let credits = Section(title: "圖片來源", paragraphs: ["動物插圖：Created with Grok"])

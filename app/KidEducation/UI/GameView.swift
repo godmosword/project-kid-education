@@ -16,7 +16,7 @@ struct GameView: View {
     var body: some View {
         VStack(spacing: 0) {
             GameTopBar(current: store.phase == .celebrate ? store.roundCount : store.roundIndex,
-                       total: store.roundCount, onExit: onExit,
+                       total: store.roundCount, onExit: onExit, onExitHint: store.sayExitHint,
                        onReplay: store.phase == .celebrate ? nil : { store.replay() })
             ScrollView {
                 content
@@ -86,12 +86,16 @@ struct GameTopBar: View {
     let current: Int
     let total: Int
     let onExit: () -> Void
+    /// 短按 X 時念「按住不放」。
+    let onExitHint: () -> Void
     let onReplay: (() -> Void)?
 
     var body: some View {
         HStack {
-            HoldToExitButton(action: onExit)
+            HoldToExitButton(action: onExit, onShortPress: onExitHint)
                 .accessibilityIdentifier("unit.exit")
+                // 「按住不放」要蓋在進度點上面。
+                .zIndex(1)
             Spacer()
             ProgressDots(current: current, total: max(total, 1))
             Spacer()

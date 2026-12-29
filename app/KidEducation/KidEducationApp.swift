@@ -37,7 +37,7 @@ struct RootView: View {
             ContentUnavailableView("內容載入失敗（請大人處理）", systemImage: "exclamationmark.triangle", description: Text(error))
         } else if let store = model.mergeStore {
             MergeCarsView(store: store, stationTitle: model.stationTitle, onPlayAgain: model.playMergeCars, onExit: model.returnToMap,
-                          onNext: model.goToNextStation, hasNextStation: model.nextStationID != nil,
+                          onNext: model.goToNextStation,
                           onCelebrate: model.persistCelebrationIfNeeded)
         } else if let store = model.gameStore {
             GameView(store: store, stationTitle: model.stationTitle, onFinish: model.replayFindCar, onExit: model.returnToMap,

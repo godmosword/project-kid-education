@@ -34,6 +34,8 @@ final class GameStore {
     private var started = false
     private var closed = false
     private var tapped = false
+    /// 第 1 題要先念玩法。念完才清掉：念到一半進背景，回來會從玩法重新開始。
+    private var introPending = false
 
     init(episode: Episode, catalog: ZhuyinCatalog,
          pronunciation: (any PronunciationProvider)?, speaker: any LineSpeaker,
@@ -63,7 +65,7 @@ final class GameStore {
             let glyph = catalog.symbol(id: episode.word(id: round.target)?.initial ?? "")?.symbol ?? ""
             return "聽一聽，\(round.spokenPrefix ?? "")\(glyph)"
         case .symbol:
-            return needsVoice ? "找出\(glyph(of: round.target))" : "聽一聽，找注音"
+            return needsVoice ? "找出\(glyph(of: round.target))" : GuideLine.findIntro.text
         }
     }
 
@@ -102,12 +104,13 @@ final class GameStore {
     func start() {
         guard !started, !closed else { return }
         started = true
-        enterRound(playAudio: true)
+        introPending = roundIndex == 0 && round.prompt == .symbol
+        enterRound()
     }
 
-    /// 完成頁沒有題目，不重唸最後一題（和二階一樣）。
+    /// 完成頁沒有題目，不重唸最後一題（和二階一樣）。玩法還在唸時也不理：每按一次就從頭唸，卡片會一直不能點。
     func replay() {
-        if phase == .play { playPrompt() }
+        if phase == .play, !(introPending && isPlaying) { playPrompt() }
     }
 
     func select(_ id: String) {
@@ -118,13 +121,17 @@ final class GameStore {
             outcome = .success(selected: id)
             hintOption = nil
             feedback = "答對了！"
-            playFeedback(success: true)
+            perform { [weak self] _ in await self?.speaker.say(.correct) }
         } else {
             wrongAttempts += 1
             hintOption = episode.answerOption(for: round)
             if let hintOption { hintCounts[hintOption, default: 0] += 1 }
-            feedback = "再試一次"
-            playRetry()
+            feedback = GuideLine.tryAgain.text
+            perform { [weak self] token in
+                await self?.speaker.say(.tryAgain)
+                guard token == self?.playToken else { return }
+                await self?.speakTarget()
+            }
         }
     }
 
@@ -132,9 +139,19 @@ final class GameStore {
         guard canAdvance else { return }
         if roundIndex + 1 < rounds.count {
             roundIndex += 1
-            enterRound(playAudio: true)
+            enterRound()
         } else {
             finish()
+        }
+    }
+
+    /// 短按 X：念「按住不放」。打斷了題目或完成頁的下一步就接著重念，孩子才知道要做什麼。
+    func sayExitHint() {
+        let interrupted = isPlaying && (phase == .celebrate || outcome == nil)
+        perform { [weak self] token in
+            await self?.speaker.say(.holdToExit, userInitiated: true)
+            guard interrupted, let self, token == playToken else { return }
+            if phase == .celebrate { await speaker.say(nextStep) } else { await speakPrompt(token) }
         }
     }
 
@@ -157,40 +174,40 @@ final class GameStore {
         if !closed, phase != .celebrate { playPrompt() }
     }
 
-    private func enterRound(playAudio: Bool) {
+    private func enterRound() {
         selected = nil
         outcome = nil
         feedback = nil
         hintOption = nil
         phase = .play
-        if playAudio { playPrompt() }
+        playPrompt()
     }
 
     private func finish() {
         phase = .celebrate
         starsEarned = ProgressStars.award(wrongAttempts: wrongAttempts)
         feedback = "這一局完成了"
-        playSpoken("這一局完成了，你真棒")
+        perform { [weak self, nextStep] _ in await self?.speaker.say(.gameDone, nextStep) }
     }
 
+    /// 完成頁的主按鈕；這一集沒有合體時只有「再玩一次」。
+    private var nextStep: GuideLine { episode.mergeCars == nil ? .nextAgain : .nextMerge }
+
     private func playPrompt() {
-        playToken += 1
-        let token = playToken
-        speaker.stop()
-        pronunciation?.stop()
-        isPlaying = true
-        inputLocked = true
-        Task {
+        perform { [weak self] token in await self?.speakPrompt(token) }
+    }
+
+    private func speakPrompt(_ token: Int) async {
+        if introPending {
+            await speaker.say(.findIntro)
             guard token == playToken else { return }
-            await speakPrompt()
-            guard token == playToken else { return }
-            isPlaying = false
-            inputLocked = false
+            introPending = false
         }
+        await speakTarget()
     }
 
     /// 首播與答錯重唸走同一個發音來源，之後換預錄音才不會變成兩種聲音。
-    private func speakPrompt() async {
+    private func speakTarget() async {
         switch round.prompt {
         case .symbol:
             await pronunciation?.play(.symbol(round.target))
@@ -201,11 +218,9 @@ final class GameStore {
         }
     }
 
-    private func playFeedback(success: Bool) {
-        playSpoken(success ? "答對了" : "再試一次")
-    }
-
-    private func playRetry() {
+    /// 先停掉前一段再開始，念完才收作答；被後來的聲音或暫停取代時，不再改狀態。
+    private func perform(_ work: @escaping @MainActor (Int) async -> Void) {
+        guard !closed else { return }
         playToken += 1
         let token = playToken
         pronunciation?.stop()
@@ -214,25 +229,7 @@ final class GameStore {
         inputLocked = true
         Task {
             guard token == playToken else { return }
-            await speaker.speak([SpeechLine(text: "再試一次", role: .narrator)], userInitiated: false) { _ in }
-            guard token == playToken else { return }
-            await speakPrompt()
-            guard token == playToken else { return }
-            isPlaying = false
-            inputLocked = false
-        }
-    }
-
-    private func playSpoken(_ text: String) {
-        playToken += 1
-        let token = playToken
-        pronunciation?.stop()
-        speaker.stop()
-        isPlaying = true
-        inputLocked = true
-        Task {
-            guard token == playToken else { return }
-            await speaker.speak([SpeechLine(text: text, role: .narrator)], userInitiated: false) { _ in }
+            await work(token)
             guard token == playToken else { return }
             isPlaying = false
             inputLocked = false

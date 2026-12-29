@@ -9,7 +9,6 @@ struct MergeCarsView: View {
     let onExit: () -> Void
     /// 完成頁的主按鈕：下一站，最後一站是回地圖。
     let onNext: () -> Void
-    let hasNextStation: Bool
     var onCelebrate: () -> Void = {}
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
@@ -19,7 +18,7 @@ struct MergeCarsView: View {
     var body: some View {
         VStack(spacing: 0) {
             GameTopBar(current: store.phase == .celebrate ? store.roundCount : store.roundIndex,
-                       total: store.roundCount, onExit: onExit,
+                       total: store.roundCount, onExit: onExit, onExitHint: store.sayExitHint,
                        onReplay: store.phase == .celebrate ? nil : { store.replay() })
             ScrollView {
                 content
@@ -153,8 +152,8 @@ struct MergeCarsView: View {
         VStack(spacing: 8) {
             if store.phase == .celebrate {
                 CelebrationButtons(
-                    next: .init(title: hasNextStation ? "下一站" : "回地圖",
-                                systemImage: hasNextStation ? "arrow.right" : "map.fill",
+                    next: .init(title: store.hasNextStation ? "下一站" : "回地圖",
+                                systemImage: store.hasNextStation ? "arrow.right" : "map.fill",
                                 id: "merge.next", action: onNext),
                     again: .init(title: "再玩合體", systemImage: "arrow.clockwise", id: "merge.playAgain", action: onPlayAgain)
                 )
@@ -201,7 +200,7 @@ private struct MergeCardChrome: ViewModifier {
                 }
             }
             .compositingGroup()
-            .opacity(dimmed ? 0.55 : 1)
+            .opacity(dimmed ? Theme.waitingOpacity : 1)
             // 變淡時墊一張不透明的紙，背景的雲和山丘才不會透出來。
             .background(PaperCutTheme.card, in: shape)
             .contentShape(shape)
