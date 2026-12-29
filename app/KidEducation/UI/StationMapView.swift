@@ -58,6 +58,8 @@ struct StationMapView: View {
             // 站數多或字很大時才捲得動；放得下就不會移動。
             .onAppear { if let current { proxy.scrollTo(current.id, anchor: .center) } }
         }
+        // 站牌捲到最上面時不和時鐘、電量疊在一起。
+        .safeAreaInset(edge: .top, spacing: 0) { Color.clear.frame(height: 0).background(PaperCutTheme.base) }
         .background { PaperBackground(scene: .map) }
         .task { await speaker.say(title) }
         .onChange(of: scenePhase) { _, phase in
@@ -67,11 +69,11 @@ struct StationMapView: View {
         .accessibilityIdentifier("stationmap.home")
     }
 
-    /// 給家長的入口：小字、石板灰外框，不用遊戲按鈕的亮橘。跟著內容捲動，才不會蓋到站牌。
+    /// 給家長的入口：內文字級、石板灰外框，不用遊戲按鈕的亮橘。跟著內容捲動，才不會蓋到站牌。
     private var parentButton: some View {
         Button(action: onParentGuide) {
             Text("給大人")
-                .font(PaperCutTheme.fixedFont(size: 17))
+                .font(PaperCutTheme.font(.body))
                 .padding(.horizontal, 14)
                 .frame(minWidth: Theme.touch, minHeight: Theme.touch)
         }

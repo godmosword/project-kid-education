@@ -5,6 +5,7 @@ struct FindCarView: View {
     let store: GameStore
     /// 有值時在喇叭旁邊放「玩合體」；離底部的「下一個」遠一點，減少誤觸。
     var onMerge: (() -> Void)?
+    let focus: AccessibilityFocusState<GameFocus?>.Binding
 
     var body: some View {
         VStack(spacing: 12) {
@@ -29,6 +30,7 @@ struct FindCarView: View {
             .frame(maxWidth: .infinity, minHeight: 44)
             .accessibilityAddTraits(.isHeader)
             .accessibilityIdentifier(store.feedback == nil ? "findcar.prompt" : "feedback")
+            .accessibilityFocused(focus, equals: .prompt)
         if store.needsVoice {
             Text("聽不到聲音？請大人在「設定」安裝中文（台灣）語音")
                 .font(PaperCutTheme.font(.body))

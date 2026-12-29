@@ -13,7 +13,9 @@ struct MergeCarsView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.dynamicTypeSize) private var typeSize
-    @AccessibilityFocusState private var resultFocused: Bool
+    @AccessibilityFocusState private var focus: GameFocus?
+    /// VoiceOver 焦點已經處理過的題號。-1 是還沒有：第 1 題也要移到題目，否則焦點會停在最前面的 X，點兩下就離開了。
+    @State private var handledRound = -1
 
     var body: some View {
         VStack(spacing: 0) {
@@ -32,6 +34,7 @@ struct MergeCarsView: View {
         .background { PaperBackground(scene: .game) }
         .animation(reduceMotion ? nil : .easeInOut(duration: 0.25), value: store.roundIndex)
         .onAppear {
+            handledRound = -1
             store.start()
             if store.phase == .celebrate { onCelebrate() }
         }
@@ -39,8 +42,11 @@ struct MergeCarsView: View {
             if phase == .celebrate { onCelebrate() }
         }
         .onChange(of: store.isPlaying) { _, playing in
-            // 唸完音節才移焦點，VoiceOver 才不會和音節重疊。
-            if !playing, store.canAdvance { resultFocused = true }
+            guard !playing, let target = GameFocus.afterSpeech(phase: store.phase, round: store.roundIndex,
+                                                               handledRound: handledRound, isMerged: store.isMerged)
+            else { return }
+            handledRound = store.roundIndex
+            focus = target
         }
         .onDisappear { store.pause() }
         .onChange(of: scenePhase) { _, phase in
@@ -64,7 +70,8 @@ struct MergeCarsView: View {
             CelebrationView(
                 stars: store.starsEarned,
                 title: stationTitle,
-                learnedGlyphs: [store.glyph(of: store.round.initialCar), store.glyph(of: store.round.finalCar)]
+                learnedGlyphs: [store.glyph(of: store.round.initialCar), store.glyph(of: store.round.finalCar)],
+                focus: $focus
             )
         }
     }
@@ -79,6 +86,7 @@ struct MergeCarsView: View {
             headingText(store.feedback ?? store.promptText)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier(store.feedback == nil ? "merge.prompt" : "feedback")
+                .accessibilityFocused($focus, equals: .prompt)
                 .accessibilitySortPriority(5)
         }
     }
@@ -145,7 +153,7 @@ struct MergeCarsView: View {
         .accessibilityElement(children: .ignore)
         .accessibilityLabel(store.resultLabel)
         .accessibilityIdentifier("merge.result")
-        .accessibilityFocused($resultFocused)
+        .accessibilityFocused($focus, equals: .result)
     }
 
     @ViewBuilder private var bottomBar: some View {
