@@ -36,9 +36,9 @@ play() {
   fi
   kill -INT "$recorder" 2>/dev/null
   wait "$recorder"
-  [ -s "$out/videos/$name.mp4" ] || result="$result，沒有影片"
+  [ -s "$out/videos/$name.mp4" ] || result="${result}，沒有影片"
   [ "$result" = 通過 ] || { failed=1; grep -E "error:|Test [Cc]ase" "$out/logs/$name.log" | tail -20; }
-  echo "$name：$result（$((SECONDS - started)) 秒）"
+  echo "${name}：${result}（$((SECONDS - started)) 秒）"
   echo "| $name | $result | $((SECONDS - started)) |" >> "$summary"
 }
 
