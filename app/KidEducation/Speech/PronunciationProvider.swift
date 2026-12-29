@@ -15,7 +15,8 @@ enum PronunciationProviderKind: String, Sendable {
 }
 
 enum PronunciationSettings {
-    /// 預設走系統語音；之後補音檔時改這個值即可切換，呼叫端不用改。
+    /// 預設走系統語音；之後補音檔時改這個值，發音和旁白會一起換，呼叫端不用改。
+    /// 換之前隱私文字要先拿掉「不是真人錄音」，`BundledAudioTests` 會檢查。
     static let provider: PronunciationProviderKind = .systemTTS
 }
 
@@ -27,9 +28,10 @@ enum PronunciationAudioKey {
         tone == 5 ? "syllable_\(pinyin)_neutral" : "syllable_\(pinyin)\(tone)"
     }
     static func word(_ parts: String) -> String { "word_\(parts)" }
+    static func guide(_ line: GuideLine) -> String { "guide_\(line.rawValue)" }
 
     static func isValid(_ key: String) -> Bool {
-        key.range(of: #"^(zhuyin_[a-z0-9]+|tone_(?:[1-4]|neutral)|syllable_[a-z]+(?:[1-5]|_neutral)|word_[a-z0-9_]+)$"#, options: .regularExpression) != nil
+        key.range(of: #"^(zhuyin_[a-z0-9]+|tone_(?:[1-4]|neutral)|syllable_[a-z]+(?:[1-5]|_neutral)|word_[a-z0-9_]+|guide_[a-z_]+)$"#, options: .regularExpression) != nil
     }
 }
 

@@ -24,7 +24,8 @@ final class AppModel {
     init(progress: ProgressStore = ProgressStore(), speaker: (any LineSpeaker)? = nil,
          pronunciation injected: (any PronunciationProvider)? = nil) {
         self.progress = progress
-        narrator = speaker ?? Narrator()
+        // 旁白和發音用同一種來源，才不會一半真人、一半系統語音。
+        narrator = speaker ?? Narrator(files: PronunciationSettings.provider == .bundledAudio ? BundledAudioFiles() : nil)
         do {
             let loaded = try ContentLoader.bundledCatalog()
             catalog = loaded

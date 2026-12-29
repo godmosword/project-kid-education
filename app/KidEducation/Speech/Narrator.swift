@@ -16,7 +16,7 @@ protocol LineSpeaker: AnyObject {
     func stop()
 }
 
-/// 用系統語音念內容文字（旁白音檔還沒錄，vo_status 為 tts_placeholder）。
+/// 念旁白：給了 `files` 而且有音檔就播音檔，其他用系統語音念。
 /// 只播放、不錄音，不需要任何權限。
 @MainActor
 final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
@@ -32,8 +32,12 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     private var progress: ((SpeechProgress) -> Void)?
     /// 裝置沒有中文語音時只顯示文字，不叫系統下載語音。
     let hasChineseVoice: Bool
+    private let files: BundledAudioFiles?
+    private let player = AudioFilePlayer()
 
-    override init() {
+    /// `files` 是 nil 時一律用系統語音。
+    init(files: BundledAudioFiles? = nil) {
+        self.files = files
         hasChineseVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language == "zh-TW" }
         super.init()
         synthesizer.delegate = self
@@ -47,7 +51,7 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
         let mine = generation
         // VoiceOver 開著時，自動旁白改請 VoiceOver 念（避免兩個聲音搶話）；孩子自己按的仍用系統語音念
         let voiceOver = UIAccessibility.isVoiceOverRunning
-        guard hasChineseVoice, userInitiated || !voiceOver else {
+        guard lines.contains(where: canSpeak), userInitiated || !voiceOver else {
             // CRITICAL-9：念不出來就整段字立刻都在畫面上，不用閱讀時間把「下一步」藏起來
             lines.indices.forEach { progress(.line($0)) }
             if voiceOver, !lines.isEmpty {
@@ -59,7 +63,9 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
         for (index, line) in lines.enumerated() {
             guard mine == generation else { return }
             progress(.line(index))
-            await speakOne(line)
+            if let url = files?.url(for: line), await player.play(url) != .failed { continue }
+            guard mine == generation else { return }
+            if hasChineseVoice { await speakOne(line) }
         }
         if mine == generation { self.progress = nil }
     }
@@ -70,7 +76,12 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
         progress = nil
         announcer.cancel()
         synthesizer.stopSpeaking(at: .immediate)
+        player.stop()
         for id in Array(pending.keys) { finish(id) }
+    }
+
+    private func canSpeak(_ line: SpeechLine) -> Bool {
+        hasChineseVoice || files?.url(for: line) != nil
     }
 
     private func speakOne(_ line: SpeechLine) async {
