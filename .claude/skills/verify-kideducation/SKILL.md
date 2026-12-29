@@ -180,7 +180,7 @@ $C maintain uninstall            # 移除 LaunchAgent 與 bootstrap；專用 clo
 
 - `control-kideducation`（本目錄，可執行，Python 3 標準函式庫；程式在 `lib/kideducation_core.py`、`kideducation_evidence.py`、`kideducation_flows.py`）：`$C --help`。子命令：`doctor`、`sim ensure|boot|shutdown|erase|statusbar|text-size`、`build [--for-testing]`、`install`、`launch`、`terminate`、`run new`、`screenshot`、`record start|stop`、`record --flow`、`drive --flow`、`snapshot`、`cleanup`、`evidence frames|review|md|publish`、`maintain install|uninstall|status|run`（`lib/kideducation_maintain.py`）。破壞性命令有 `--dry-run`；`sim erase` 一定要 `--yes`。
 - 流程測試：`app/KidEducationUITests/`（`FlowSupport.swift` 的 `Flow`／`Frames`／`Handshake`、`Flows.swift` 的流程與 `SnapshotTree`）。新增流程：在 `Flows.swift` 加類別，再加進 `lib/kideducation_flows.py` 的 `FLOWS`。
-- 不開 Mac 也能看試玩：GitHub Actions 的 `playthrough`（手動執行）會在模擬器裡玩過十站、App 圖示和「給大人」頁，把每段錄影和截圖放在執行頁的 artifact。流程在 `app/KidEducationUITests/Tour.swift`，題目直接讀 `content/episodes/`。它不走 `run new`／`evidence publish`，不能取代 PR 的證據，也確認不了發音。
+- 不開 Mac 也能看試玩：GitHub Actions 的 `playthrough`（手動執行，或在 PR 加上 `playthrough` 標籤）會在模擬器裡玩過十站、App 圖示和「給大人」頁，把每段錄影和截圖放在執行頁的 artifact。流程在 `app/KidEducationUITests/Tour.swift`，題目直接讀 `content/episodes/`。它不走 `run new`／`evidence publish`，不能取代 PR 的證據，也確認不了發音。
 - 測試：`python3 -m unittest discover .claude/skills/verify-kideducation/tests`（不需要 Xcode、模擬器或網路；`test_maintain.py` 會用本機暫存的 git repo）。
 - 需要：Xcode、XcodeGen、ffmpeg／ffprobe（`brew install ffmpeg`，產生 GIF 與驗證錄影）、已登入的 `gh`（發布證據）。
 - 功能地圖：[`references/features/`](references/features/)（每個功能一個檔，四個 H2：`Sub-features`、`How to get to it (user POV)`、`Driving it with control-kideducation`、`Gotchas`）。這裡刻意用 `references/features/`，不是 generator 預設的 `features/`，和 pstack 範例 repo 一致。
