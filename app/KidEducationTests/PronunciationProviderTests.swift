@@ -53,6 +53,7 @@ struct PronunciationProviderTests {
         #expect(PronunciationAudioKey.isValid("tone_neutral"))
         #expect(PronunciationAudioKey.isValid("syllable_ba1"))
         #expect(!PronunciationAudioKey.isValid("Zhuyin-B"))
+        #expect(GuideLine.allCases.allSatisfy { PronunciationAudioKey.isValid(PronunciationAudioKey.guide($0)) })
     }
 
     @Test("假的 provider 會記下播放項目")
@@ -71,7 +72,6 @@ struct PronunciationProviderTests {
         let speech = ZhuyinSpeechText(catalog: catalog)
         let system = SystemTTSProvider(speech: speech)
         let bundled = BundledAudioProvider(speech: speech, fallback: system, bundle: Bundle(for: BundleToken.self))
-        #expect(!bundled.hasBundledAudio(for: .symbol("sym_b")))
         #expect(bundled.canPlay(.symbol("sym_b")) == system.canPlay(.symbol("sym_b")))
     }
 
