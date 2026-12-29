@@ -9,7 +9,7 @@
 | 項目 | 結果 | 說明 |
 |---|---|---|
 | App 單元測試 | 73／73 通過 | 用 `xcodebuild test -skip-testing:KidEducationUITests` 跑 |
-| UI 流程 | 14／14 通過 | Feature Map 的全部流程，用 `control-kideducation record --flow` 逐條錄。影片只在本機，還沒發布到證據 repo。流程清單見[驗證地圖](../../.claude/skills/verify-kideducation/references/features/README.md) |
+| UI 流程 | 14／14 通過 | Feature Map 的全部流程，用 `control-kideducation record --flow` 逐條錄。影片放在 [#71](https://github.com/godmosword/project-kid-education/pull/71)。流程清單見[驗證地圖](../../.claude/skills/verify-kideducation/references/features/README.md) |
 | 最大字級 | 3／3 通過 | `sim text-size --size ax2` 之後跑 `find-car-complete-hold-exit`、`merge-cars-complete-hold-exit`、`merge-cars-wrong-then-right`，跑完已改回 `default` |
 | verify-kideducation 工具測試 | 111 項通過 | |
 | 內容驗證 | 通過 | 16 個內容檔全部通過；validator 的 `--fixtures` 33 項全過 |
