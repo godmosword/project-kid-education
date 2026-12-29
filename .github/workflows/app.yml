@@ -1,5 +1,5 @@
 # 每次 push／PR 建置 App 並跑單元測試，也跑驗證 skill（verify-kideducation）的工具測試。
-# UI 流程測試（KidEducationUITests）只編譯不跑：它們給 control-kideducation 錄證據用，要在 Mac 上跑。
+# UI 流程測試（KidEducationUITests）只編譯不跑：它們給 control-kideducation 和 playthrough.yml 錄影用。
 name: app
 
 on:

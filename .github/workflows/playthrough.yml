@@ -1,0 +1,66 @@
+# 代跑試玩：在 GitHub 的 Mac 上開模擬器，真的點過十站、App 圖示和「給大人」頁，留下錄影和截圖。
+# 不是每個 PR 都跑（約半小時）：在 Actions 頁手動執行，或改到試玩流程本身時自動跑。
+# 影片沒有聲音，不能用來確認發音。
+name: playthrough
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - .github/workflows/playthrough.yml
+      - .github/scripts/playthrough.sh
+      - app/KidEducationUITests/Tour.swift
+      - app/KidEducationUITests/FlowSupport.swift
+
+permissions:
+  contents: read
+
+concurrency:
+  group: playthrough-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  play:
+    runs-on: macos-latest
+    timeout-minutes: 75
+    env:
+      CONTROL: .claude/skills/verify-kideducation/control-kideducation
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: 選最新的正式版 Xcode（不選 beta／RC）
+        run: |
+          xcode=$(ls -d /Applications/Xcode_*.app | grep -E '/Xcode_[0-9.]+\.app$' | sort -V | tail -1 || true)
+          if [ -n "$xcode" ]; then sudo xcode-select -s "$xcode"; fi
+          xcodebuild -version
+
+      - name: 安裝 XcodeGen
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/xcodegen.zip" \
+            https://github.com/yonaskolb/XcodeGen/releases/download/2.49.1/xcodegen.zip
+          echo "85a9fc411a8d0c1679093b9cd56f6cc4d6b360758eb8a0819cc730e10730f63b  $RUNNER_TEMP/xcodegen.zip" | shasum -a 256 --check
+          unzip -q "$RUNNER_TEMP/xcodegen.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/xcodegen/bin" >> "$GITHUB_PATH"
+
+      - name: 開專用模擬器，建置 App 和試玩流程
+        run: |
+          $CONTROL sim ensure
+          $CONTROL sim boot
+          $CONTROL sim statusbar
+          $CONTROL build --for-testing
+          $CONTROL install
+
+      - name: 玩過每一站並錄影
+        run: .github/scripts/playthrough.sh "$RUNNER_TEMP/playthrough"
+
+      - name: 把結果寫在執行頁上
+        if: always()
+        run: cat "$RUNNER_TEMP/playthrough/summary.md" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: 留下錄影和截圖
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: playthrough
+          path: ${{ runner.temp }}/playthrough
+          retention-days: 14
