@@ -421,6 +421,61 @@ final class FlowStickerBookRelaunch: FlowTestCase {
     }
 }
 
+/// 貼紙多到一列放不下：從貼紙上橫滑看到最後一張，往上拖進營地；點收納列的貼紙不會動到營地上的。
+final class FlowStickerBookTray: FlowTestCase {
+    private static let stickers = [
+        "sticker_shuidi", "sticker_heshui", "sticker_bashi", "sticker_shubao", "sticker_mama", "sticker_chedeng",
+        "sticker_huayuan", "sticker_laba", "sticker_gege", "sticker_chufa", "sticker_tiqiu",
+    ]
+
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(collectStickers: Self.stickers)
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "sticker.tray.sticker_shuidi").exists
+        }
+        let last = Flow.element(app, "sticker.tray.sticker_tiqiu")
+        XCTAssertFalse(Flow.hittable(last), "一開始最後一張要在畫面外，這支流程才有意義")
+        for _ in 0..<6 where !Flow.hittable(last) {
+            Frames.swipeLeft(Flow.element(app, "stickerbook.tray"))
+        }
+        XCTAssertTrue(Flow.hittable(last), "橫滑收納列要看得到最後一張貼紙")
+        XCTAssertFalse(Flow.first(app, prefix: "sticker.placed.").exists, "橫滑不能把貼紙放到營地")
+
+        let camp = Flow.element(app, "stickerbook.camp")
+        Frames.drag(last, to: camp, destOffset: CGVector(dx: 0.6, dy: 0.3))
+        let placed = Flow.element(app, "sticker.placed.sticker_tiqiu")
+        Frames.until("最後一張放到營地") { placed.exists }
+        XCTAssertEqual(placed.frame.midX, camp.frame.minX + camp.frame.width * 0.6, accuracy: 24, "要放在手指放開的地方")
+        XCTAssertEqual(placed.frame.midY, camp.frame.minY + camp.frame.height * 0.3, accuracy: 24, "要放在手指放開的地方")
+
+        Frames.tap(placed)
+        Frames.tap(Flow.element(app, "sticker.tray.sticker_chufa"))
+        Frames.tap(camp, at: CGVector(dx: 0.25, dy: 0.3), until: "點選的貼紙放到營地") {
+            Flow.element(app, "sticker.placed.sticker_chufa").exists
+        }
+        XCTAssertTrue(placed.exists, "點收納列的貼紙，不能把營地上的貼紙收回")
+        Frames.end()
+    }
+}
+
+/// 收納列不用捲動時，偏橫的方向也能把貼紙拖出來（孩子不一定往正上方拖）。
+final class StickerBookSideDrag: XCTestCase {
+    @MainActor
+    func testSidewaysDragStillPicksUpSticker() {
+        let app = Flow.launch(collectStickers: ["sticker_bashi"])
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "sticker.tray.sticker_bashi").exists
+        }
+        Frames.drag(Flow.element(app, "sticker.tray.sticker_bashi"),
+                    to: Flow.element(app, "stickerbook.camp"),
+                    destOffset: CGVector(dx: 0.85, dy: 0.88))
+        Frames.until("巴士放到營地") { Flow.element(app, "sticker.placed.sticker_bashi").exists }
+    }
+}
+
 /// `control-kideducation snapshot`：把目前畫面的無障礙元素樹寫到握手資料夾（tree.txt）。
 final class SnapshotTree: FlowTestCase {
     @MainActor

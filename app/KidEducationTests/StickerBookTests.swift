@@ -72,6 +72,20 @@ struct StickerBookTests {
         #expect(StickerBookLayout.isInsideCamp(x: point.x, y: point.y, campSize: camp))
     }
 
+    @Test("收納列要捲動時，橫滑留給捲動，往上才拿起貼紙")
+    func trayPanLeavesSidewaysSwipesToScrolling() {
+        #expect(StickerTrayPan.picksUp(velocity: CGPoint(x: 20, y: -300), trayScrolls: true))
+        #expect(!StickerTrayPan.picksUp(velocity: CGPoint(x: -300, y: -20), trayScrolls: true))
+        #expect(!StickerTrayPan.picksUp(velocity: CGPoint(x: 300, y: 0), trayScrolls: true))
+        #expect(!StickerTrayPan.picksUp(velocity: CGPoint(x: 0, y: 300), trayScrolls: true), "往下不是要放到營地")
+    }
+
+    @Test("收納列放得下時，偏橫的方向也能拿起貼紙")
+    func trayPanPicksUpAnyDirectionWhenTrayFits() {
+        #expect(StickerTrayPan.picksUp(velocity: CGPoint(x: 300, y: -20), trayScrolls: false))
+        #expect(StickerTrayPan.picksUp(velocity: CGPoint(x: 0, y: -300), trayScrolls: false))
+    }
+
     @Test("VoiceOver 唸貼紙名字，並提供放置與收回")
     func voiceOverCopyUsesStickerNames() {
         #expect(StickerBookCopy.stickerName("sticker_bashi") == "巴士")

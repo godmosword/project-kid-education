@@ -76,6 +76,7 @@
 | sticker-book | `place`：貼紙簿 → 點選放置 → 拖曳 → 返回 → 再開仍在 | 可證明：`record --flow sticker-book-place` |
 | sticker-book | `move`：拖曳放到營地，再拖回收納列 | 可證明：`record --flow sticker-book-move` |
 | sticker-book | `relaunch`：擺好後關掉 App 再開，貼紙仍在 | 可證明：`record --flow sticker-book-relaunch` |
+| sticker-book | `tray`：11 張貼紙，橫滑收納列到最後一張 → 往上拖進營地 → 再點選放一張 | 可證明：`record --flow sticker-book-tray` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
 | system-states | `background-cover`：進背景遮罩 | needs-flow |
 

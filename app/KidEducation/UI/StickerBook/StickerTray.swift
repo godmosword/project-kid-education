@@ -11,6 +11,7 @@ struct StickerTray: View {
     let onTrayTap: () -> Void
     let onDragChanged: (String, CGPoint) -> Void
     let onDragEnded: (String, CGPoint) -> Void
+    let onDragCancelled: () -> Void
 
     var body: some View {
         VStack(spacing: 8) {
@@ -33,6 +34,8 @@ struct StickerTray: View {
                 .padding(.vertical, 10)
                 .frame(minHeight: Theme.touch + 16)
             }
+            .scrollBounceBehavior(.basedOnSize, axes: .horizontal)
+            .clipShape(RoundedRectangle(cornerRadius: 22))
         }
         .frame(maxWidth: .infinity)
         .background {
@@ -63,8 +66,8 @@ struct StickerTray: View {
             .scaleEffect(selected && !reduceMotion ? 1.06 : 1)
             .frame(minWidth: Theme.touch, minHeight: Theme.touch)
             .contentShape(RoundedRectangle(cornerRadius: 16))
+            .overlay { dragLayer(stickerID) }
             .onTapGesture { onSelect(stickerID) }
-            .gesture(drag(stickerID))
             .accessibilityElement(children: .ignore)
             .accessibilityLabel(StickerBookCopy.stickerName(stickerID))
             .accessibilityHint(StickerBookCopy.trayHint(for: stickerID))
@@ -74,9 +77,15 @@ struct StickerTray: View {
             .accessibilityAction(named: StickerBookCopy.placeAction) { onPlace(stickerID) }
     }
 
-    private func drag(_ stickerID: String) -> some Gesture {
-        DragGesture(minimumDistance: StickerBookLayout.dragSlop, coordinateSpace: .named("stickerBook"))
-            .onChanged { value in onDragChanged(stickerID, value.location) }
-            .onEnded { value in onDragEnded(stickerID, value.location) }
+    /// 蓋在貼紙上接手勢的透明層；把貼紙裡的位置換成整個貼紙簿的位置。
+    private func dragLayer(_ stickerID: String) -> some View {
+        GeometryReader { geometry in
+            let origin = geometry.frame(in: .named("stickerBook")).origin
+            StickerTrayPan(
+                onChanged: { onDragChanged(stickerID, CGPoint(x: origin.x + $0.x, y: origin.y + $0.y)) },
+                onEnded: { onDragEnded(stickerID, CGPoint(x: origin.x + $0.x, y: origin.y + $0.y)) },
+                onCancelled: onDragCancelled
+            )
+        }
     }
 }

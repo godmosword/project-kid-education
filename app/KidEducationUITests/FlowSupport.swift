@@ -140,6 +140,13 @@ enum Frames {
         start.press(forDuration: 0.2, thenDragTo: end)
     }
 
+    /// 真實橫滑：手指從元素上往左滑，用來捲動橫向的列。
+    static func swipeLeft(_ element: XCUIElement, file: StaticString = #filePath, line: UInt = #line) {
+        mark(element, file: file, line: line)
+        element.swipeLeft()
+        snap()
+    }
+
     /// 等元素可點，截兩格並記下它的位置（像素），CLI 在這兩格畫框。
     private static func mark(_ element: XCUIElement, file: StaticString, line: UInt) {
         Flow.waitHittable(element, file: file, line: line)

@@ -38,7 +38,8 @@ struct StickerBookView: View {
                     },
                     onDragEnded: { stickerID, location in
                         finishDrag(stickerID, at: location, fromTray: true)
-                    }
+                    },
+                    onDragCancelled: cancelDrag
                 )
                 .frame(minHeight: trayHeight)
                 .background(frameReader { trayFrame = $0 })
@@ -221,11 +222,13 @@ struct StickerBookView: View {
         drag = DragSession(stickerID: stickerID, location: location, fromTray: fromTray)
     }
 
+    private func cancelDrag() {
+        drag = nil
+        selectedID = nil
+    }
+
     private func finishDrag(_ stickerID: String, at location: CGPoint, fromTray: Bool) {
-        defer {
-            drag = nil
-            selectedID = nil
-        }
+        defer { cancelDrag() }
         if trayFrame.contains(location) {
             if store.placement(for: stickerID) != nil {
                 _ = store.returnToTray(stickerID)
