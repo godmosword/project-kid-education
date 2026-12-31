@@ -151,16 +151,26 @@ struct MergeStoreSummonTests {
                                        startRound: startRound))
     }
 
-    @Test("合體狀態看得到對照，但還沒有可用貼紙；結果句不變")
+    @Test("合體狀態看得到對照與已入庫貼紙；有圖時結果句加上變出")
     func mergeStoreExposesLookupWithoutChangingPlay() throws {
         let first = try makeStore(startRound: 0)
         #expect(first.summonEntry?.stickerID == "sticker_bashi")
-        #expect(first.summonStickerID == SummonCatalog.availableSticker(for: first.round, in: first.episode))
-        #expect(first.resultLabel == "合起來，巴。巴士")
+        #expect(first.summonStickerID == "sticker_bashi")
+        #expect(first.resultLabel == "合起來，巴。巴士。變出巴士")
 
         let second = try makeStore(startRound: 1)
         #expect(second.summonEntry == nil)
-        #expect(second.summonStickerID == SummonCatalog.availableSticker(for: second.round, in: second.episode))
+        #expect(second.summonStickerID == nil)
         #expect(second.resultLabel == "合起來，車")
+    }
+
+    @Test("第 4 站還沒有圖，結果句不加變出")
+    func laterStationsStayWithoutSummonLabel() throws {
+        let episode = try #require(try RepoContent.episodes().episode(id: "st_04"))
+        let store = try #require(MergeStore(episode: episode, catalog: try RepoContent.catalog(),
+                                            pronunciation: RecordingPronunciation(), speaker: ImmediateSpeaker()))
+        #expect(store.summonEntry?.stickerID == "sticker_paishou")
+        #expect(store.summonStickerID == nil)
+        #expect(store.resultLabel == "合起來，拍。拍手")
     }
 }

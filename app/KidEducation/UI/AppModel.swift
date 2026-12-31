@@ -162,7 +162,8 @@ final class AppModel {
               let episode = episodes?.episode(id: id),
               let store = MergeStore(episode: episode, catalog: catalog, pronunciation: pronunciation,
                                      speaker: narrator, startRound: startRound,
-                                     hasNextStation: stationID(after: id) != nil) else { return }
+                                     hasNextStation: stationID(after: id) != nil,
+                                     stickers: stickers) else { return }
         didPersistCelebration = false
         closeGames()
         mergeStore = store

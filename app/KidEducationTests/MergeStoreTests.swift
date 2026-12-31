@@ -84,7 +84,7 @@ struct MergeStoreTests {
 
     @Test("合體結果唸音節，有詞就接著唸詞")
     func resultLabelIncludesWord() throws {
-        #expect(try makeStore(startRound: 0).resultLabel == "合起來，巴。巴士")
+        #expect(try makeStore(startRound: 0).resultLabel == "合起來，巴。巴士。變出巴士")
         #expect(try makeStore(startRound: 1).resultLabel == "合起來，車", "ㄔㄜ這題沒有詞")
     }
 

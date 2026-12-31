@@ -250,8 +250,8 @@ struct StickerStoreTests {
         #expect(Set(try #require(placements.first).keys) == ["stickerID", "x", "y"])
     }
 
-    @Test("本 PR 玩完合體仍不收集貼紙")
-    func playingMergeDoesNotCollectYet() async throws {
+    @Test("合體成功就收集對應貼紙")
+    func playingMergeCollectsSticker() async throws {
         let suite = "stickers.tests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suite))
         defer { defaults.removePersistentDomain(forName: suite) }
@@ -269,6 +269,72 @@ struct StickerStoreTests {
         store.selectFinal(store.round.finalCar)
         #expect(store.isMerged)
         try await settle(store)
+        #expect(stickers.data.collected == ["sticker_bashi"])
+    }
+
+    @Test("第 1 站ㄔㄜ合體成功也不收集")
+    func playingCheRoundDoesNotCollect() async throws {
+        let suite = "stickers.tests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let stickers = StickerStore(defaults: defaults, key: "stickers.v1")
+        let model = AppModel(progress: ProgressStore(defaults: defaults, key: "progress.v1"),
+                             speaker: ImmediateSpeaker(), pronunciation: RecordingPronunciation(),
+                             stickers: stickers)
+        model.openStation("ep_06")
+        model.playMergeCars()
+        let store = try #require(model.mergeStore)
+        store.start()
+        try await settle(store)
+        try await mergeCurrent(store)
+        store.advance()
+        try await settle(store)
+        #expect(store.round.word == nil)
+        try await mergeCurrent(store)
+        #expect(stickers.data.collected == ["sticker_bashi"])
+    }
+
+    @Test("同一題再玩一次不重複收集")
+    func replayingMergedRoundDoesNotCollectAgain() async throws {
+        let suite = "stickers.tests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let stickers = StickerStore(defaults: defaults, key: "stickers.v1")
+        let model = AppModel(progress: ProgressStore(defaults: defaults, key: "progress.v1"),
+                             speaker: ImmediateSpeaker(), pronunciation: RecordingPronunciation(),
+                             stickers: stickers)
+        model.openStation("ep_06")
+        model.playMergeCars()
+        var store = try #require(model.mergeStore)
+        store.start()
+        try await settle(store)
+        try await mergeCurrent(store)
+        #expect(stickers.data.collected == ["sticker_bashi"])
+
+        model.playMergeCars()
+        store = try #require(model.mergeStore)
+        store.start()
+        try await settle(store)
+        try await mergeCurrent(store)
+        #expect(stickers.data.collected == ["sticker_bashi"])
+    }
+
+    @Test("第 4 站還沒有圖，合體成功也不收集")
+    func laterStationWithoutArtDoesNotCollect() async throws {
+        let suite = "stickers.tests.\(UUID().uuidString)"
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        defer { defaults.removePersistentDomain(forName: suite) }
+        let stickers = StickerStore(defaults: defaults, key: "stickers.v1")
+        let model = AppModel(progress: ProgressStore(defaults: defaults, key: "progress.v1"),
+                             speaker: ImmediateSpeaker(), pronunciation: RecordingPronunciation(),
+                             stickers: stickers)
+        model.openStation("st_04")
+        model.playMergeCars()
+        let store = try #require(model.mergeStore)
+        store.start()
+        try await settle(store)
+        try await mergeCurrent(store)
+        #expect(store.word?.text == "拍手")
         #expect(stickers.data.collected.isEmpty)
         #expect(defaults.object(forKey: "stickers.v1") == nil)
     }
@@ -298,4 +364,13 @@ private func settle(_ store: MergeStore) async throws {
         try await Task.sleep(for: .milliseconds(20))
     }
     #expect(!store.isPlaying)
+}
+
+@MainActor
+private func mergeCurrent(_ store: MergeStore) async throws {
+    store.selectInitial()
+    try await settle(store)
+    store.selectFinal(store.round.finalCar)
+    #expect(store.isMerged)
+    try await settle(store)
 }

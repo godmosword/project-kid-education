@@ -44,6 +44,59 @@ final class FlowMergeCarsFromFindCar: FlowTestCase {
         }
         MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
         XCTAssertTrue(Flow.element(app, "merge.result").label.contains("巴士"), "VoiceOver 要唸出合體後的詞")
+        XCTAssertTrue(Flow.element(app, "merge.result").label.contains("變出巴士"), "VoiceOver 要唸出召喚到的詞")
+        XCTAssertTrue(Flow.element(app, "merge.summon").exists, "合體成功後要出現貼紙")
+        Frames.end()
+    }
+}
+
+/// 第 1 站合體成功後召喚巴士，下一步立刻可按，再進入下一題。
+final class FlowMergeSummon: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "station.ep_06"))
+        Frames.begin()
+        Flow.openFirstStation(app)
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "進入合體") {
+            Flow.element(app, "merge.initial.sym_b").exists
+        }
+        MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        Frames.until("看到召喚貼紙") { Flow.element(app, "merge.summon").exists }
+        XCTAssertTrue(Flow.element(app, "merge.result").label.contains("變出巴士"))
+        let next = Flow.element(app, "unit.next")
+        XCTAssertTrue(Flow.hittable(next), "下一步要立刻可以按，不必等演出結束")
+        Frames.tap(next, until: "進入下一題") { Flow.element(app, "merge.initial.sym_ch").exists }
+        Frames.end()
+    }
+}
+
+/// 第 1 站第 2 題ㄔㄜ沒有例詞，合體後不出現貼紙。
+final class FlowMergeSummonChe: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(stage: "merge_cars", round: 1)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_ch"))
+        Frames.begin()
+        MergeFlow.merge(app, initial: "sym_ch", final: "sym_e")
+        XCTAssertEqual(Flow.element(app, "merge.result").label, "合起來，車")
+        XCTAssertFalse(Flow.element(app, "merge.summon").exists, "ㄔㄜ不該召喚貼紙")
+        XCTAssertTrue(Flow.hittable(Flow.element(app, "unit.next")))
+        Frames.end()
+    }
+}
+
+/// 減少動態效果時仍看得到貼紙，下一步立刻可按。
+final class FlowMergeSummonReduceMotion: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(stage: "merge_cars", reduceMotion: true)
+        Flow.waitHittable(Flow.element(app, "merge.initial.sym_b"))
+        Frames.begin()
+        MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        Frames.until("看到召喚貼紙") { Flow.element(app, "merge.summon").exists }
+        XCTAssertTrue(Flow.element(app, "merge.result").label.contains("變出巴士"))
+        XCTAssertTrue(Flow.hittable(Flow.element(app, "unit.next")))
         Frames.end()
     }
 }
