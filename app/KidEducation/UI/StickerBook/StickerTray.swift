@@ -20,6 +20,7 @@ struct StickerTray: View {
                     .foregroundStyle(Theme.ink)
                     .multilineTextAlignment(.center)
                     .padding(.horizontal, 16)
+                    .padding(.top, 14)
                     .accessibilityIdentifier("stickerbook.empty")
             }
             ScrollView(.horizontal, showsIndicators: false) {
