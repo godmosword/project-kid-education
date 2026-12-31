@@ -55,9 +55,11 @@ struct RootView: View {
                      onCelebrate: model.persistCelebrationIfNeeded)
         } else if model.showsParentGuide {
             ParentGuideView(stations: model.stations, onClose: model.closeParentGuide)
+        } else if model.showsStickerBook {
+            StickerBookView(store: model.stickers, onExit: model.closeStickerBook)
         } else {
             StationMapView(stations: model.stations, speaker: model.narrator, onOpen: model.openStation,
-                           onParentGuide: model.openParentGuide)
+                           onParentGuide: model.openParentGuide, onStickerBook: model.openStickerBook)
         }
     }
 }

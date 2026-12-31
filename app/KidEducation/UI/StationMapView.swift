@@ -26,6 +26,7 @@ struct StationMapView: View {
     let speaker: any LineSpeaker
     let onOpen: (String) -> Void
     let onParentGuide: () -> Void
+    let onStickerBook: () -> Void
     @Environment(\.scenePhase) private var scenePhase
 
     private var current: Station? { stations.first { !$0.isDone } }
@@ -35,7 +36,7 @@ struct StationMapView: View {
         ScrollViewReader { proxy in
             ScrollView {
                 VStack(spacing: 24) {
-                    parentButton
+                    mapActions
                     if current == nil { Bunting() }
                     Text(title.text)
                         .font(PaperCutTheme.font(.title))
@@ -69,7 +70,28 @@ struct StationMapView: View {
         .accessibilityIdentifier("stationmap.home")
     }
 
-    /// 給家長的入口：內文字級、石板灰外框，不用遊戲按鈕的亮橘。跟著內容捲動，才不會蓋到站牌。
+    /// 貼紙簿給孩子，沒有家長閘。「給大人」仍是內文字級、石板灰外框。跟著內容捲動，才不會蓋到站牌。
+    private var mapActions: some View {
+        HStack(alignment: .center, spacing: 12) {
+            stickerBookButton
+            Spacer(minLength: 8)
+            parentButton
+        }
+        .padding(.bottom, -16)
+    }
+
+    private var stickerBookButton: some View {
+        Button(action: onStickerBook) {
+            StickerBookIcon()
+        }
+        .buttonStyle(PaperButtonStyle(shape: RoundedRectangle(cornerRadius: 18),
+                                      face: PaperCutTheme.card, edge: PaperCutTheme.greenEdge, depth: 3))
+        .accessibilityLabel(StickerBookCopy.openLabel)
+        .accessibilityHint(StickerBookCopy.openHint)
+        .accessibilityIdentifier("stickerbook.open")
+    }
+
+    /// 給家長的入口：內文字級、石板灰外框，不用遊戲按鈕的亮橘。
     private var parentButton: some View {
         Button(action: onParentGuide) {
             Text("給大人")
@@ -78,8 +100,6 @@ struct StationMapView: View {
                 .frame(minWidth: Theme.touch, minHeight: Theme.touch)
         }
         .buttonStyle(PaperButtonStyle(shape: Capsule(), face: PaperCutTheme.card, edge: Theme.parent, depth: 3))
-        .frame(maxWidth: .infinity, alignment: .trailing)
-        .padding(.bottom, -16)
         .accessibilityHint("給家長的說明和隱私權政策")
         .accessibilityIdentifier("parent.open")
     }

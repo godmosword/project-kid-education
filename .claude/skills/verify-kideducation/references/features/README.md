@@ -21,6 +21,10 @@
 | `stationmap.title` | 「選一站出發」；全部玩完是「全部完成了」 | 在地圖上 |
 | `station.<集數 id>` | 站牌，例如 `station.ep_06`、`station.st_02` | 在地圖上 |
 | `parent.open` | 地圖右上角「給大人」 | 在地圖上（跟著內容捲動） |
+| `stickerbook.open` | 地圖上方、「給大人」左邊的貼紙簿按鈕 | 在地圖上（跟著內容捲動） |
+| `stickerbook.home`、`stickerbook.camp`、`stickerbook.tray`、`stickerbook.close` | 貼紙簿容器、營地、收納列、點一下離開 | 在貼紙簿 |
+| `stickerbook.empty` | 「玩合體，拿貼紙」 | 貼紙簿裡一張貼紙都沒有時 |
+| `sticker.tray.<id>`、`sticker.placed.<id>` | 收納列或營地上的貼紙，例如 `sticker.tray.sticker_bashi` | 已收集的貼紙；未收集的不出現 |
 | `parent.home`、`parent.close`、`parent.privacy` | 說明頁容器、「回地圖」、隱私權政策區塊 | 在說明頁 |
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
@@ -68,6 +72,11 @@
 | [summon](./summon.md) | `merge-summon`：第 1 站合體成功 → 貼紙冒出 → 下一個 | 可證明：`record --flow merge-summon` |
 | summon | `che-no-summon`：第 1 站ㄔㄜ合體後沒有貼紙 | 可證明：`record --flow merge-summon-che` |
 | summon | `reduce-motion`：減少動態效果時仍看得到貼紙 | 可證明：`record --flow merge-summon-reduce-motion` |
+| [sticker-book](./sticker-book.md) | `empty`：地圖 → 貼紙簿 → 看到溫和引導 → 回地圖 | 可證明：`record --flow sticker-book-empty` |
+| sticker-book | `place`：貼紙簿 → 點選放置 → 拖曳 → 返回 → 再開仍在 | 可證明：`record --flow sticker-book-place` |
+| sticker-book | `move`：拖曳放到營地，再拖回收納列 | 可證明：`record --flow sticker-book-move` |
+| sticker-book | `relaunch`：擺好後關掉 App 再開，貼紙仍在 | 可證明：`record --flow sticker-book-relaunch` |
+| sticker-book | `tray`：11 張貼紙，橫滑收納列到最後一張 → 往上拖進營地 → 再點選放一張 | 可證明：`record --flow sticker-book-tray` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
 | system-states | `background-cover`：進背景遮罩 | needs-flow |
 
@@ -78,5 +87,6 @@
 - [聽聲音找注音](./find-car.md)：聽題、點卡、完成頁。
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
 - [合體召喚貼紙](./summon.md)：第 1–3 站合體成功後冒出紙雕貼紙並收集。
+- [貼紙簿](./sticker-book.md)：探險營地、擺放與收回。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩、輔助使用字級。
