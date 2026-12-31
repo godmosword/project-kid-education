@@ -92,7 +92,7 @@ struct StickerBookTests {
         for word in banned {
             #expect(!text.contains(word), "不該出現「\(word)」")
         }
-        #expect(StickerBookCopy.emptyHint == "去合體變出小東西吧")
+        #expect(StickerBookCopy.emptyHint == "玩合體，拿貼紙")
     }
 
     @Test("貼紙簿畫面用到的字粉圓都有")

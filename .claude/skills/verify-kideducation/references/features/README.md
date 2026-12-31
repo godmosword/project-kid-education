@@ -22,8 +22,8 @@
 | `station.<集數 id>` | 站牌，例如 `station.ep_06`、`station.st_02` | 在地圖上 |
 | `parent.open` | 地圖右上角「給大人」 | 在地圖上（跟著內容捲動） |
 | `stickerbook.open` | 地圖上方、「給大人」左邊的貼紙簿按鈕 | 在地圖上（跟著內容捲動） |
-| `stickerbook.home`、`stickerbook.camp`、`stickerbook.tray`、`stickerbook.close` | 貼紙簿容器、營地、收納列、長按離開 | 在貼紙簿 |
-| `stickerbook.empty` | 「去合體變出小東西吧」 | 貼紙簿裡一張貼紙都沒有時 |
+| `stickerbook.home`、`stickerbook.camp`、`stickerbook.tray`、`stickerbook.close` | 貼紙簿容器、營地、收納列、點一下離開 | 在貼紙簿 |
+| `stickerbook.empty` | 「玩合體，拿貼紙」 | 貼紙簿裡一張貼紙都沒有時 |
 | `sticker.tray.<id>`、`sticker.placed.<id>` | 收納列或營地上的貼紙，例如 `sticker.tray.sticker_bashi` | 已收集的貼紙；未收集的不出現 |
 | `parent.home`、`parent.close`、`parent.privacy` | 說明頁容器、「回地圖」、隱私權政策區塊 | 在說明頁 |
 | `game.classroom` | 一階畫面最外層容器 | 一階遊戲中與一階完成頁 |

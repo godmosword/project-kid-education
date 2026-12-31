@@ -5,7 +5,8 @@ struct StickerCampScenery: View {
     var body: some View {
         GeometryReader { geometry in
             let size = geometry.size
-            PaperCutTheme.hillFront
+            // 天空和地圖同色，白雲才不會像浮在草地上。
+            PaperCutTheme.base
             hill(PaperCutTheme.hillBack, [0.42, 0.36, 0.44, 0.38], in: size)
             hill(PaperCutTheme.hillMiddle, [0.62, 0.56, 0.64, 0.58], in: size)
             hill(PaperCutTheme.hillFront, [0.82, 0.76, 0.84, 0.78], in: size)

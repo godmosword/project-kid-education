@@ -53,9 +53,22 @@ struct StickerBookView: View {
         .accessibilityIdentifier("stickerbook.home")
     }
 
+    /// 點一下就離開：擺放位置隨時存好，誤觸也不會遺失，不必像遊戲關卡那樣長按。
+    private var closeButton: some View {
+        Button(action: onExit) {
+            Image(systemName: "xmark")
+                .font(.title2.bold())
+                .frame(width: Theme.touch, height: Theme.touch)
+        }
+        .buttonStyle(PaperButtonStyle(shape: Circle(), face: PaperCutTheme.card, edge: Theme.cardStroke, depth: 3))
+        .accessibilityLabel(StickerBookCopy.closeLabel)
+        .accessibilityHint(StickerBookCopy.closeHint)
+        .accessibilityIdentifier("stickerbook.close")
+    }
+
     private var topBar: some View {
         HStack {
-            HoldToExitButton(action: onExit, onShortPress: {}, identifier: "stickerbook.close")
+            closeButton
             Spacer()
         }
         .padding(.top, 4)

@@ -3,7 +3,9 @@ import Foundation
 
 /// 貼紙簿畫面用到的固定文案與無障礙名稱。不含數量、鎖頭或「還沒拿到」。
 enum StickerBookCopy {
-    static let emptyHint = "去合體變出小東西吧"
+    static let emptyHint = "玩合體，拿貼紙"
+    static let closeLabel = "離開"
+    static let closeHint = "回地圖"
     static let openLabel = "貼紙簿"
     static let openHint = "打開探險營地，擺放收集到的貼紙"
     static let campLabel = "探險營地"
@@ -31,7 +33,7 @@ enum StickerBookCopy {
 
     /// 畫面文案裡不能出現帶壓力的說法。
     static let visibleStrings = [
-        emptyHint, openLabel, openHint, campLabel, campHint, trayLabel, trayHint,
+        emptyHint, closeLabel, closeHint, openLabel, openHint, campLabel, campHint, trayLabel, trayHint,
         placeAction, returnAction, moveLeft, moveRight, moveUp, moveDown,
     ]
 }
