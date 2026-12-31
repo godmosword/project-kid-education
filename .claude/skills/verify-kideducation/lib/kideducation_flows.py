@@ -35,6 +35,10 @@ FLOWS = {
     "station-nine-next": "FlowStationNineNext",
     "station-last": "FlowStationLast",
     "parent-guide": "FlowParentGuide",
+    "sticker-book-empty": "FlowStickerBookEmpty",
+    "sticker-book-place": "FlowStickerBookPlace",
+    "sticker-book-move": "FlowStickerBookMove",
+    "sticker-book-relaunch": "FlowStickerBookRelaunch",
 }
 FLAG_POLLS = 900        # ×0.2 秒＝180 秒：等測試寫 done／failed（安裝 runner、啟動 App、旁白）
 EXIT_AFTER_FLAG = 150   # ×0.2 秒＝30 秒：旗標出現後等 xcodebuild 收尾；還沒結束就視為卡住

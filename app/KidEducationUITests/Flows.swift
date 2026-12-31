@@ -321,6 +321,103 @@ final class FlowParentGuide: FlowTestCase {
     }
 }
 
+/// 冷啟動打開貼紙簿：還沒有貼紙時看到溫和引導，長按離開回到地圖。
+final class FlowStickerBookEmpty: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch()
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "stickerbook.home").exists && Flow.element(app, "stickerbook.empty").exists
+        }
+        XCTAssertEqual(Flow.element(app, "stickerbook.empty").label, "去合體變出小東西吧")
+        XCTAssertFalse(Flow.element(app, "sticker.tray.sticker_bashi").exists, "還沒收集的貼紙不該出現")
+        XCTAssertFalse(app.staticTexts["給大人"].exists, "貼紙簿不套家長閘")
+        Frames.press(Flow.element(app, "stickerbook.close"), forDuration: 1.6)
+        Frames.until("回到地圖") { Flow.element(app, "stickerbook.open").exists }
+        Frames.end()
+    }
+}
+
+/// 地圖 → 貼紙簿 → 點選放置 → 拖曳搬動 → 返回 → 再開仍在。
+final class FlowStickerBookPlace: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(collectStickers: ["sticker_bashi"])
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "stickerbook.home").exists
+        }
+        let traySticker = Flow.element(app, "sticker.tray.sticker_bashi")
+        XCTAssertEqual(traySticker.label, "巴士")
+        Frames.tap(traySticker, until: "拿起巴士") { traySticker.exists }
+        Frames.tap(Flow.element(app, "stickerbook.camp"), at: CGVector(dx: 0.62, dy: 0.42), until: "放到營地") {
+            Flow.element(app, "sticker.placed.sticker_bashi").exists
+        }
+        XCTAssertFalse(Flow.element(app, "sticker.tray.sticker_bashi").exists)
+        Frames.drag(Flow.element(app, "sticker.placed.sticker_bashi"),
+                    to: Flow.element(app, "stickerbook.camp"),
+                    destOffset: CGVector(dx: 0.38, dy: 0.55))
+        Frames.until("拖曳後仍在營地") { Flow.element(app, "sticker.placed.sticker_bashi").exists }
+        Frames.press(Flow.element(app, "stickerbook.close"), forDuration: 1.6)
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "再開貼紙簿") {
+            Flow.element(app, "sticker.placed.sticker_bashi").exists
+        }
+        Frames.end()
+    }
+}
+
+/// 拖曳放到營地，再拖回收納列；貼紙不會被刪掉。
+final class FlowStickerBookMove: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(collectStickers: ["sticker_bashi", "sticker_huayuan"])
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "sticker.tray.sticker_bashi").exists
+        }
+        XCTAssertEqual(Flow.element(app, "sticker.tray.sticker_huayuan").label, "花園")
+        Frames.drag(Flow.element(app, "sticker.tray.sticker_bashi"),
+                    to: Flow.element(app, "stickerbook.camp"),
+                    destOffset: CGVector(dx: 0.55, dy: 0.48))
+        Frames.until("巴士放到營地") { Flow.element(app, "sticker.placed.sticker_bashi").exists }
+        Frames.drag(Flow.element(app, "sticker.placed.sticker_bashi"),
+                    to: Flow.element(app, "stickerbook.tray"))
+        Frames.until("巴士收回托盤") {
+            Flow.element(app, "sticker.tray.sticker_bashi").exists
+                && !Flow.element(app, "sticker.placed.sticker_bashi").exists
+        }
+        Frames.end()
+    }
+}
+
+/// 關掉 App 再開，擺好的貼紙還在原來的營地上。
+final class FlowStickerBookRelaunch: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        var app = Flow.launch(collectStickers: ["sticker_bashi"])
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.begin()
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "看到貼紙簿") {
+            Flow.element(app, "sticker.tray.sticker_bashi").exists
+        }
+        Frames.tap(Flow.element(app, "sticker.tray.sticker_bashi"))
+        Frames.tap(Flow.element(app, "stickerbook.camp"), at: CGVector(dx: 0.58, dy: 0.4), until: "放到營地") {
+            Flow.element(app, "sticker.placed.sticker_bashi").exists
+        }
+        app.terminate()
+        app = Flow.launch(resetProgress: false)
+        Flow.waitHittable(Flow.element(app, "stickerbook.open"))
+        Frames.tap(Flow.element(app, "stickerbook.open"), until: "重開後貼紙仍在營地") {
+            Flow.element(app, "sticker.placed.sticker_bashi").exists
+        }
+        Frames.end()
+    }
+}
+
 /// `control-kideducation snapshot`：把目前畫面的無障礙元素樹寫到握手資料夾（tree.txt）。
 final class SnapshotTree: FlowTestCase {
     @MainActor

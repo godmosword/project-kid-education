@@ -16,6 +16,8 @@ final class AppModel {
     var mergeStore: MergeStore?
     /// 「給大人」說明頁，只能從地圖打開。
     private(set) var showsParentGuide = false
+    /// 貼紙簿，只能從地圖打開；沒有家長閘。
+    private(set) var showsStickerBook = false
     let narrator: any LineSpeaker
     private(set) var pronunciation: (any PronunciationProvider)?
     /// 這次完成頁是否已寫入進度，避免按鈕離開時再寫一次。
@@ -46,8 +48,9 @@ final class AppModel {
     }
 
     #if DEBUG
-    /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`、`-completeOthers`。
-    /// `-resetProgress` 清除進度與貼紙簿，仍停在地圖；其他三個才會跳進某一站。
+    /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`、`-completeOthers`、`-collectStickers`。
+    /// `-resetProgress` 清除進度與貼紙簿，仍停在地圖；其他參數才會跳進某一站或準備貼紙。
+    /// `-collectStickers` 後面接待收集的貼紙 id（逗號分隔），只用來準備前置狀態。
     /// `-openStage merge_cars` 直接開二階，`-round` 是該階的題號（0 起算）。
     /// `-completeOthers` 把要打開的那一階以外都標成完成，用來準備「差最後一步就全部玩完」。
     /// 驗證 skill 用 `-openEpisode` 這個字串辨識 Debug build，改名要兩邊一起改。
@@ -59,6 +62,11 @@ final class AppModel {
         }
         func intValue(_ name: String) -> Int? {
             value(name).flatMap(Int.init)
+        }
+        if let raw = value("-collectStickers") {
+            for stickerID in raw.split(separator: ",") {
+                stickers.collect(String(stickerID))
+            }
         }
         let episodeID = value("-openEpisode") ?? episodes?.index.episodes.first ?? "ep_06"
         let round = intValue("-round") ?? 0
@@ -124,10 +132,20 @@ final class AppModel {
     /// 說明頁沒有語音，先停掉地圖正在唸的句子。
     func openParentGuide() {
         narrator.stop()
+        showsStickerBook = false
         showsParentGuide = true
     }
 
     func closeParentGuide() { showsParentGuide = false }
+
+    /// 貼紙簿沒有語音，先停掉地圖正在唸的句子。孩子可以直接打開，不必經過家長閘。
+    func openStickerBook() {
+        narrator.stop()
+        showsParentGuide = false
+        showsStickerBook = true
+    }
+
+    func closeStickerBook() { showsStickerBook = false }
 
     /// 點站牌：接到這站第一個還沒完成的玩法；都完成就從找注音開始。
     func openStation(_ id: String) {

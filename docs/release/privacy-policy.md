@@ -14,7 +14,7 @@
 
 - **不連網。** 所有關卡、文字和發音都在裝置上完成，App 不會連到網路，也不會把任何東西傳出裝置。
 - **學習進度只存在這台裝置。** 完成了哪些關卡、得到幾顆星、玩過幾次、上次什麼時候玩，只寫在這台裝置的本機儲存（UserDefaults）裡，用來讓孩子下次接著玩。這些紀錄沒有姓名或年齡。刪除 App 時，這些進度會一起從裝置移除。
-- **貼紙收藏只存在這台裝置。** 合體成功後收集到的紙雕貼紙，只寫在這台裝置的本機儲存（UserDefaults）裡。這些紀錄沒有姓名或年齡，也不會連網。刪除 App 時，貼紙收藏會一起從裝置移除。
+- **貼紙簿只存在這台裝置。** 合體成功後收集到的紙雕貼紙，以及在貼紙簿營地上擺放的位置，只寫在這台裝置的本機儲存（UserDefaults）裡。這些紀錄沒有姓名或年齡，也不會連網。刪除 App 時，貼紙和擺放位置會一起從裝置移除。
 - **發音是裝置內建的語音。** 注音與旁白由 Apple 裝置內建的語音合成在裝置上念出來（不是真人錄音），不需要網路。之後若改用 App 內預錄音檔，也同樣不連網。
 - **不會聽孩子說話。** App 不使用麥克風、相機、照片、定位或通訊錄，所以不會要求這些權限。
 
@@ -28,7 +28,7 @@ Apple 會提供我們 App Store 下載次數等彙總統計。如果家長在裝
 
 ## 兒童隱私
 
-ㄅㄆㄇ冒險島 是為兒童設計的 App。App 不收集孩子的個人資料，因此沒有可供查閱、更正或匯出的個人檔案。家長若要清除學習進度或貼紙收藏，刪除 App 即可。
+ㄅㄆㄇ冒險島 是為兒童設計的 App。App 不收集孩子的個人資料，因此沒有可供查閱、更正或匯出的個人檔案。家長若要清除學習進度或貼紙簿，刪除 App 即可。
 
 ## 政策變更
 
@@ -55,7 +55,7 @@ Applies to: ㄅㄆㄇ冒險島 0.1.0 and all later versions until this policy is
 
 - **No internet.** All lessons, text, and pronunciation stay on the device. The app never connects to the internet and never sends anything off the device.
 - **Learning progress stays on this device.** Completed activities, stars, play counts, and last-played times are stored only on this device (UserDefaults) so a child can continue later. These records contain no names or ages. Deleting the app removes this progress from the device.
-- **Sticker collection stays on this device.** Paper-cut stickers collected after a successful merge are stored only on this device (UserDefaults). These records contain no names or ages, and the app does not use the network for them. Deleting the app removes the sticker collection from the device.
+- **The sticker book stays on this device.** Paper-cut stickers collected after a successful merge, and the places they are put on the sticker-book camp, are stored only on this device (UserDefaults). These records contain no names or ages, and the app does not use the network for them. Deleting the app removes the stickers and their places from the device.
 - **Pronunciation uses the device's built-in voice.** Zhuyin and narration are spoken by the speech synthesis built into Apple devices, on the device itself (not a recorded human voice), without the internet. Bundled audio files, if added later, also stay on the device.
 - **The app does not listen to children.** The app does not use the microphone, camera, photos, location, or contacts, so it never asks for these permissions.
 
@@ -69,7 +69,7 @@ Apple provides us with aggregate App Store statistics such as download counts. I
 
 ## Children's privacy
 
-ㄅㄆㄇ冒險島 is made for children. Because the app does not collect children's personal data, there is no personal profile to review, correct, or export. A parent can clear learning progress or the sticker collection by deleting the app.
+ㄅㄆㄇ冒險島 is made for children. Because the app does not collect children's personal data, there is no personal profile to review, correct, or export. A parent can clear learning progress or the sticker book by deleting the app.
 
 ## Changes to this policy
 

@@ -19,6 +19,8 @@ struct StationMapTests {
             #expect(model.loadError == nil)
             #expect(model.gameStore == nil)
             #expect(model.mergeStore == nil)
+            #expect(!model.showsStickerBook)
+            #expect(!model.showsParentGuide)
             let first = try #require(model.stations.first)
             #expect(first.id == "ep_06")
             #expect(first.number == 1)

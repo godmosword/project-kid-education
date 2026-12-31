@@ -19,6 +19,7 @@ struct HoldToExitButton: View {
     let action: () -> Void
     /// 沒按滿就放手：畫面顯示「按住不放」，同時請外面念出來。
     let onShortPress: () -> Void
+    var identifier = "unit.exit"
     @State private var holding = false
     @State private var showHint = false
     /// 這次按壓已經按滿、離開了。放手時就不用再教「按住不放」。
@@ -60,7 +61,7 @@ struct HoldToExitButton: View {
         .accessibilityLabel("離開")
         .accessibilityHint("馬上回地圖")
         .accessibilityAddTraits(.isButton)
-        .accessibilityIdentifier("unit.exit")
+        .accessibilityIdentifier(identifier)
         // 長按是防止手指誤觸；VoiceOver、切換控制要先選到再啟動，直接離開就好。
         .accessibilityAction(.default, action)
     }
