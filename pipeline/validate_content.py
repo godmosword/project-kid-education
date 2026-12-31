@@ -19,7 +19,8 @@ from jsonschema import Draft202012Validator
 from referencing import Registry, Resource
 
 from content_rules import (
-    Issue, check_course, check_episode, check_episode_index, check_level, check_station_order, check_strings, check_symbols,
+    Issue, check_course, check_episode, check_episode_index, check_level, check_station_order, check_strings,
+    check_summon_assets, check_summon_words, check_symbols,
 )
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -149,6 +150,8 @@ def validate_set(files: list[Path], validators: dict) -> dict[Path, list[Issue]]
     episode_ids = {doc.get("episode_id") for _, doc in episodes if isinstance(doc.get("episode_id"), str)}
     for path, doc in episodes:
         results[path] += check_episode(doc, catalog)
+    for index, issues in check_summon_words([doc for _, doc in episodes]).items():
+        results[episodes[index][0]] += issues
     for path, doc in index_docs:
         results[path] += check_episode_index(doc, episode_ids)
         by_id = {episode.get("episode_id"): (episode_path, episode) for episode_path, episode in episodes}
@@ -185,6 +188,22 @@ def run_content(validators: dict) -> int:
                 print(f"{name}: {issue.code} {issue.path}: {issue.message}")
         else:
             print(f"{name}: OK")
+    episode_docs = []
+    for path in files:
+        if path.parent != CONTENT_DIR / "episodes" or path.name == "index.json":
+            continue
+        doc, issues = load_json(path)
+        if isinstance(doc, dict) and doc.get("kind") == "episode" and not issues:
+            episode_docs.append(doc)
+    asset_issues = check_summon_assets(
+        episode_docs,
+        ROOT / "app" / "KidEducation" / "Assets.xcassets",
+        ROOT / "app" / "KidEducation" / "Art" / "SummonCatalog.swift",
+    )
+    if asset_issues:
+        failed = True
+        for issue in asset_issues:
+            print(f"SummonCatalog: {issue.code} {issue.path}: {issue.message}")
     return 1 if failed else 0
 
 

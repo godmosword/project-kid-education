@@ -25,7 +25,7 @@ C=.claude/skills/verify-kideducation/control-kideducation   # 在 repo 根目錄
   $C launch                                # 從主畫面打開 App（會先關掉舊的）
   ```
 - 啟動參數（**只在 Debug build**，只能用來準備前置狀態，不能當證明本身）：
-  - 冷啟動會停在地圖；`-resetProgress` 只清進度，也停在地圖。
+  - 冷啟動會停在地圖；`-resetProgress` 清除進度與貼紙簿，仍停在地圖。
   - UI 測試的 `Flow.launch(episode:stage:round:completeOthers:)` 可送 `-openEpisode st_02` 選站、送 `-openStage merge_cars` 直接開二階、送 `-round` 直接開一階某一題、送 `-completeOthers` 把其他玩法先標成完成；證明冷啟動路徑時不要帶這些參數。
 - 準備好的判斷：`$C doctor` 回傳 `"ok": true`。App 本身沒有就緒訊號；要等畫面上看得到的最終狀態（見各功能檔），不要用固定秒數當證明。
 - 結束：見 Cleanup。

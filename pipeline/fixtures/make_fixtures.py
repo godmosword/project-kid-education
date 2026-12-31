@@ -175,6 +175,36 @@ def main() -> None:
     station_case("word_round_without_words", ["R-EP-OPTIONS", "R-EP-ORDER", "R-EP-REF"],
                  lambda files: files["st-03.json"]["stages"]["find_car"]["rounds"][0].update(prompt="word", target="w_missing"))
 
+    def add_merge_word_copy(files, source_file, target_file, word_id, round_index=0):
+        source = files[source_file]
+        target = files[target_file]
+        word = deepcopy(next(w for w in source["words"] if w["id"] == word_id))
+        target["words"].append(word)
+        target["stages"]["merge_cars"]["rounds"][round_index]["word"] = word_id
+        return word
+
+    shared = deepcopy(base)
+    add_merge_word_copy(shared, "st-03.json", "st-02.json", "w_shubao")
+    write_case("valid", "summon_shared_word", shared, None)
+
+    bad_id = deepcopy(base)
+    for w in bad_id["st-02.json"]["words"]:
+        if w["id"] == "w_laba":
+            w["id"] = "laba"
+    bad_id["st-02.json"]["stages"]["merge_cars"]["rounds"][0]["word"] = "laba"
+    write_case("invalid", "summon_bad_word_id", bad_id, ["R-EP-SUMMON"])
+
+    conflict = deepcopy(base)
+    copied = add_merge_word_copy(conflict, "st-03.json", "st-02.json", "w_shubao")
+    copied["text"] = "書包袋"
+    write_case("invalid", "summon_conflicting_word", conflict, ["R-EP-SUMMON"])
+
+    duplicate_text = deepcopy(base)
+    copied = add_merge_word_copy(duplicate_text, "st-03.json", "st-02.json", "w_shubao")
+    copied["id"] = "w_shubao_two"
+    duplicate_text["st-02.json"]["stages"]["merge_cars"]["rounds"][0]["word"] = "w_shubao_two"
+    write_case("invalid", "summon_duplicate_text", duplicate_text, ["R-EP-SUMMON"])
+
     print("wrote fixtures")
 
 
