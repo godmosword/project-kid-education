@@ -25,6 +25,7 @@ final class MergeStore {
 
     private let pronunciation: (any PronunciationProvider)?
     private let speaker: any LineSpeaker
+    private let stickers: StickerStore?
     private var playToken = 0
     private var started = false
     private var closed = false
@@ -34,7 +35,7 @@ final class MergeStore {
     /// 這一集沒有二階內容時回傳 nil。
     init?(episode: Episode, catalog: ZhuyinCatalog,
           pronunciation: (any PronunciationProvider)?, speaker: any LineSpeaker,
-          startRound: Int = 0, hasNextStation: Bool = false) {
+          startRound: Int = 0, hasNextStation: Bool = false, stickers: StickerStore? = nil) {
         guard let rounds = episode.mergeCars?.rounds, !rounds.isEmpty else { return nil }
         self.episode = episode
         self.catalog = catalog
@@ -42,6 +43,7 @@ final class MergeStore {
         self.pronunciation = pronunciation
         self.speaker = speaker
         self.hasNextStation = hasNextStation
+        self.stickers = stickers
         roundIndex = min(max(0, startRound), rounds.count - 1)
     }
 
@@ -50,19 +52,23 @@ final class MergeStore {
     var progressID: String { "\(episode.episodeID).\(stageID)" }
     var syllable: EpisodeSyllable? { episode.syllable(id: round.syllable) }
     var word: EpisodeWord? { round.word.flatMap { episode.word(id: $0) } }
-    /// PR 1 先提供對照；PR 2 才會顯示演出並收集。
+    /// 這題對應的貼紙資料；沒有例詞就是 nil。
     var summonEntry: SummonEntry? {
         SummonCatalog.entry(for: round, in: episode)
     }
 
+    /// 這題可以演出並收集的貼紙；沒有詞或圖未入庫就是 nil。
     var summonStickerID: String? {
         SummonCatalog.availableSticker(for: round, in: episode)
     }
     var promptText: String { GuideLine.mergeIntro.text }
-    /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞。
+    /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞，有入庫貼紙再唸「變出○○」。
     var resultLabel: String {
         let merged = "合起來，\(syllable?.ttsText ?? "")"
-        return word.map { "\(merged)。\($0.text)" } ?? merged
+        guard let word else { return merged }
+        let base = "\(merged)。\(word.text)"
+        guard summonStickerID != nil else { return base }
+        return "\(base)。變出\(word.text)"
     }
 
     /// 右邊的車由上到下。正解的位置每題輪流換，不能每次都點同一個位置。
@@ -114,6 +120,7 @@ final class MergeStore {
         if car == round.finalCar {
             isMerged = true
             feedback = "碰！"
+            collectSummonIfNeeded()
             playSyllable()
         } else {
             wrongAttempts += 1
@@ -168,6 +175,12 @@ final class MergeStore {
 
     func resume() {
         if !closed, phase != .celebrate { playSyllable() }
+    }
+
+    /// 合體成功當下就收集，孩子提早按下一步或離開也不會漏收。同一張只收一次。
+    private func collectSummonIfNeeded() {
+        guard let stickerID = summonStickerID else { return }
+        stickers?.collect(stickerID)
     }
 
     private func enterRound() {

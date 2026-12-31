@@ -45,3 +45,21 @@
 | `papercut/fox-cheer.png` | 1024×1024 | 狐狸歡呼，完成頁左邊 |
 | `papercut/bear-cheer.png` | 1024×1024 | 小熊歡呼，完成頁中間 |
 | `papercut/owl-cheer.png` | 1024×1024 | 貓頭鷹歡呼，完成頁右邊 |
+
+### 4. `papercut/stickers/` — 第一批紙雕貼紙母檔
+
+2026-12-31 由 Grok 產生、Kaiyi 核准。洋紅底只為了去背；媽媽、出發、哥哥的底色偏桃紅。進 App 的是去背後的 600×600 透明 PNG：
+
+| 檔案 | 尺寸 | 內容 |
+|---|---|---|
+| `papercut/stickers/sticker_bashi.jpg` | 1024×1024 | 巴士，第 1 站 |
+| `papercut/stickers/sticker_huayuan.jpg` | 1024×1024 | 花園，第 1 站；母檔主體偏下，轉檔時重新置中 |
+| `papercut/stickers/sticker_chedeng.jpg` | 1024×1024 | 車燈，第 1 站 |
+| `papercut/stickers/sticker_laba.jpg` | 1024×1024 | 喇叭，第 2 站 |
+| `papercut/stickers/sticker_heshui.jpg` | 1024×1024 | 喝水，第 2 站 |
+| `papercut/stickers/sticker_shuidi.jpg` | 1024×1024 | 水滴，第 2 站 |
+| `papercut/stickers/sticker_chufa.jpg` | 1024×1024 | 出發，第 2 站 |
+| `papercut/stickers/sticker_mama.jpg` | 1024×1024 | 媽媽（狐狸家庭），第 3 站 |
+| `papercut/stickers/sticker_tiqiu.jpg` | 1024×1024 | 踢球，第 3 站 |
+| `papercut/stickers/sticker_gege.jpg` | 1024×1024 | 哥哥（狐狸家庭），第 3 站 |
+| `papercut/stickers/sticker_shubao.jpg` | 1024×1024 | 書包，第 3 站；第 4 站共用 |

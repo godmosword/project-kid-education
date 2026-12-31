@@ -43,11 +43,10 @@ struct MergeAnimalFace: View {
 struct MergedAnimalsView: View {
     let initial: String
     let final: String
+    /// 375pt 寬的小螢幕兩隻並排剛好放得下；召喚貼紙時再縮小，才不會擠到按鈕。
+    var height: CGFloat = 150
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var joined = false
-
-    /// 375pt 寬的小螢幕兩隻並排剛好放得下。
-    private let height: CGFloat = 150
     private var settled: Bool { joined || reduceMotion }
 
     var body: some View {

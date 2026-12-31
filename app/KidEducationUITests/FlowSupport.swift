@@ -11,13 +11,14 @@ enum Flow {
     /// `stage` 對應 `-openStage`（例如 `merge_cars`），`round` 就是該階的題號。
     /// `completeOthers` 對應 `-completeOthers`：其他玩法都先標成完成。
     static func launch(episode: String? = nil, stage: String? = nil, round: Int? = nil,
-                       completeOthers: Bool = false) -> XCUIApplication {
+                       completeOthers: Bool = false, reduceMotion: Bool = false) -> XCUIApplication {
         let app = XCUIApplication()
         var arguments = ["-resetProgress"]
         if let episode { arguments += ["-openEpisode", episode] }
         if let stage { arguments += ["-openStage", stage] }
         if let round { arguments += ["-round", "\(round)"] }
         if completeOthers { arguments.append("-completeOthers") }
+        if reduceMotion { arguments.append("-reduceMotion") }
         app.launchArguments = arguments
         app.launch()
         return app

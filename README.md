@@ -41,7 +41,7 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 - **保留所有權利，不適用 MIT：** `content/zhuyin/` 與 `content/episodes/`（教學內容）、`design/`、`docs/`。說明見 [content/LICENSE](content/LICENSE)、[design/LICENSE](design/LICENSE)、[docs/LICENSE](docs/LICENSE)。
 - **內嵌字型採 SIL OFL 1.1：** `app/KidEducation/Fonts/` 的 jf open 粉圓，全文在同一個資料夾，不適用 MIT。
 
-紙雕小動物插圖由 Michael 用個人帳號的 Grok 產生，已在地圖頁標示「動物插圖：Created with Grok」，條款查核紀錄見 [docs/art/provenance.md](docs/art/provenance.md)。
+紙雕小動物與第一批紙雕貼紙由 Grok 產生，地圖頁標示「插圖：Created with Grok」（待 Kaiyi 確認），條款查核紀錄見 [docs/art/provenance.md](docs/art/provenance.md)。
 
 根目錄 [LICENSE](LICENSE) 是 MIT 全文。GitHub 會依這個檔辨識成 MIT；教學內容、設計稿與文件仍以各資料夾的 LICENSE 為準。
 

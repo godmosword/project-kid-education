@@ -19,7 +19,7 @@ struct SummonEntry: Equatable, Sendable {
 /// 合體例詞 → 貼紙圖名。清單是固定陣列，課程新增詞時測試會發現沒同步。
 enum SummonCatalog {
     /// pipeline/validate_content.py 會讀取這一行，必須保持單行
-    static let available: Set<String> = []
+    static let available: Set<String> = ["sticker_bashi", "sticker_huayuan", "sticker_chedeng", "sticker_laba", "sticker_heshui", "sticker_shuidi", "sticker_chufa", "sticker_mama", "sticker_tiqiu", "sticker_gege", "sticker_shubao"]
 
     /// 詞 id 必須符合 w_ 後接一個以上的小寫英數片段，片段之間只能有一個底線。
     /// 例如 w_bashi -> sticker_bashi；不符合就回傳 nil。

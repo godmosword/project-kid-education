@@ -36,6 +36,7 @@
 | `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
 | `merge.initial.<符號 id>`、`merge.final.<符號 id>` | 左邊的注音、右邊的注音（干擾也用後者） | 二階合體之前 |
 | `merge.result` | 合體後的車＋注音（部分題目另加詞） | 二階該題合體後 |
+| `merge.summon` | 合體成功後冒出的紙雕貼紙 | 第 1–3 站有例詞且圖已入庫的題目合體後 |
 | `merge.next`、`merge.playAgain` | 下一站（最後一站是「回地圖」）、再玩合體 | 二階完成頁 |
 | `game.playAgain` | 完成頁再玩一次 | 一階完成頁 |
 | `lesson.celebrate` | 完成慶祝頁 | 一局完成後（兩階共用） |
@@ -64,6 +65,9 @@
 | [merge-cars](./merge-cars.md) | `from-find-car`：冷啟動 → 地圖 → 第 1 站 → 玩合體 → 合起第一題 | 可證明：`record --flow merge-cars-from-find-car` |
 | merge-cars | `wrong-then-right`：順序點反 → 點干擾車 → 點對 | 可證明：`record --flow merge-cars-wrong-then-right` |
 | merge-cars、progress | `complete-hold-exit`：打完二階、完成頁長按離開 | 可證明：`record --flow merge-cars-complete-hold-exit` |
+| [summon](./summon.md) | `merge-summon`：第 1 站合體成功 → 貼紙冒出 → 下一個 | 可證明：`record --flow merge-summon` |
+| summon | `che-no-summon`：第 1 站ㄔㄜ合體後沒有貼紙 | 可證明：`record --flow merge-summon-che` |
+| summon | `reduce-motion`：減少動態效果時仍看得到貼紙 | 可證明：`record --flow merge-summon-reduce-motion` |
 | [system-states](./system-states.md) | `dynamic-type`：輔助使用字級下打完整階 | 可證明：`sim text-size --size ax2` 後跑 `record --flow find-car-complete-hold-exit`／`merge-cars-complete-hold-exit`，錄完改回 `--size default` |
 | system-states | `background-cover`：進背景遮罩 | needs-flow |
 
@@ -73,5 +77,6 @@
 - [給大人](./parent-guide.md)：家長說明與隱私權政策。
 - [聽聲音找注音](./find-car.md)：聽題、點卡、完成頁。
 - [兩台車車合體](./merge-cars.md)：聽音節、先點聲母車再點韻母車、合體、完成頁。
+- [合體召喚貼紙](./summon.md)：第 1–3 站合體成功後冒出紙雕貼紙並收集。
 - [進度](./progress.md)：本機保存。
 - [系統狀態](./system-states.md)：進背景遮罩、輔助使用字級。

@@ -140,13 +140,26 @@ struct MergeCarsView: View {
     }
 
     private var result: some View {
-        VStack(spacing: 8) {
-            MergedAnimalsView(initial: store.glyph(of: store.round.initialCar), final: store.glyph(of: store.round.finalCar))
+        let summoning = store.summonStickerID != nil
+        let compact = typeSize.isAccessibilitySize
+        return VStack(spacing: summoning ? 4 : 8) {
+            MergedAnimalsView(
+                initial: store.glyph(of: store.round.initialCar),
+                final: store.glyph(of: store.round.finalCar),
+                height: summoning ? (compact ? 84 : 108) : 150
+            )
             Text(store.syllable?.zhuyin ?? "")
-                .font(PaperCutTheme.fixedFont(size: 72))
+                .font(PaperCutTheme.fixedFont(size: summoning ? (compact ? 40 : 52) : 72))
                 .foregroundStyle(Theme.ink)
             if let word = store.word {
                 Text(word.text).font(PaperCutTheme.font(.title)).foregroundStyle(Theme.ink)
+            }
+            if let stickerID = store.summonStickerID, let entry = store.summonEntry {
+                SummonView(
+                    stickerID: stickerID,
+                    motion: entry.motion,
+                    height: compact ? 80 : 112
+                )
             }
         }
         .frame(maxWidth: .infinity)

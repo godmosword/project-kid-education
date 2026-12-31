@@ -134,6 +134,7 @@
 | 例字與詞彙圖卡 | 1:1 | `1024 × 1024`（或 `1254 × 1254`） | `600 × 600 px` | 透明背景優先；場景型單色底由 `ArtView` 自動裁 12pt 圓角 | `img_word_baba`、`img_word_tuzi` |
 | 地圖島嶼插圖 | 1:1 或 4:3 | 最長邊 ≥ 1024 px | 寬 `600 px` | 透明 PNG（方便放在奶油底色地圖上） | `img_island_lvl1`～`img_island_lvl4` |
 | 慶祝／星星／貼紙 | 1:1 | `1024 × 1024` | `400 × 400 px` | 透明 PNG（貼紙可含白色描邊） | `img_ui_celebrate_star` |
+| 紙雕貼紙物件 | 1:1 | `1024 × 1024` | `600 × 600 px`（四周留 8px 透明邊） | 透明 PNG；白色描邊由 SwiftUI 畫，不畫進圖裡 | `sticker_bashi`、`sticker_huayuan` |
 | App Icon | 1:1 | `1024 × 1024` | `1024 × 1024 px` | **不透明滿版**（不可含 alpha 透明通道）；只放一個 ㄅ，用內嵌的粉圓字型排版 | `AppIcon` |
 
 - **透明邊處理**：含透明背景的 PNG 在縮放進 `app/KidEducation/Assets.xcassets` 前，須先做預乘透明度（premultiplied alpha）處理，避免深色或淺色底合成時出現灰黑髒邊。

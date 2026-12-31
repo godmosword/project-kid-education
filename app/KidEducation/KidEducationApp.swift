@@ -24,6 +24,16 @@ struct RootView: View {
             // 放在最外層：一階與二階切換時，舊畫面可能比新畫面晚消失，不能由它把常亮關掉。
             .onAppear { UIApplication.shared.isIdleTimerDisabled = true }
             .onDisappear { UIApplication.shared.isIdleTimerDisabled = false }
+            .environment(\.forceReduceMotion, Self.debugReduceMotion)
+    }
+
+    /// UI 測試用：`-reduceMotion` 強制走減少動態效果分支。只在 Debug 生效。
+    private static var debugReduceMotion: Bool {
+        #if DEBUG
+        ProcessInfo.processInfo.arguments.contains("-reduceMotion")
+        #else
+        false
+        #endif
     }
 
     /// 這一集沒有二階時是 nil。獨立成有型別的屬性：在 ViewBuilder 裡寫「方法 : nil」編譯器推不出型別。

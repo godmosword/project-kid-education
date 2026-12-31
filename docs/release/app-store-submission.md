@@ -30,7 +30,7 @@
 - **年齡分級問卷：** 內容類題目都選「無／否」（沒有暴力、恐怖、成人主題、賭博、不受限的網頁瀏覽、使用者產生內容或聊天）。「為兒童製作（Made for Kids）」選「是」，年齡帶依上方定案填寫。問卷會改版，送審前照最新版逐題確認。
 - **出口合規（加密）：** App **不使用任何加密**，也不發任何網路請求（轉型前舊版的 CryptoKit 核准碼檢查已移除）。`app/project.yml` 已設定 `INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO`。若 App Store Connect 詢問是否使用非豁免加密，填「否」。
 - **價格與內購：** 目前沒有 App 內購買。首版免費（Michael 2026-12-28 決定）；之後若加入內購，要先補家長閘並更新本檔。
-- **App 說明要保留的標示：** 「動物插圖：Created with Grok」（沿用目前圖片時）。
+- **App 說明要保留的標示：** 「插圖：Created with Grok」（待 Kaiyi 確認；沿用目前圖片時）。
 
 ## Kids Category 規定對照
 
