@@ -26,6 +26,9 @@ jobs:
       - name: 驗證 content/zhuyin 與 content/episodes
         run: python pipeline/validate_content.py
 
+      - name: 貼紙素材檢查的單元測試
+        run: python -m unittest discover -s pipeline -p "test_summon_assets.py"
+
       - name: 正反例必須和產生器一致
         run: |
           python pipeline/fixtures/make_fixtures.py

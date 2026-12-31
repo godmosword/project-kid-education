@@ -10,6 +10,7 @@ final class AppModel {
     private(set) var episodes: EpisodeCatalog?
     private(set) var loadError: String?
     let progress: ProgressStore
+    let stickers: StickerStore
     /// 一階與二階同時最多一個有值；都沒有就是在地圖上。
     var gameStore: GameStore?
     var mergeStore: MergeStore?
@@ -22,8 +23,10 @@ final class AppModel {
 
     /// `speaker`、`pronunciation` 只給測試換成假的；沒給就用裝置端系統語音。
     init(progress: ProgressStore = ProgressStore(), speaker: (any LineSpeaker)? = nil,
-         pronunciation injected: (any PronunciationProvider)? = nil) {
+         pronunciation injected: (any PronunciationProvider)? = nil,
+         stickers: StickerStore = StickerStore()) {
         self.progress = progress
+        self.stickers = stickers
         // 旁白和發音用同一種來源，才不會一半真人、一半系統語音。
         narrator = speaker ?? Narrator(files: PronunciationSettings.provider == .bundledAudio ? BundledAudioFiles() : nil)
         do {
@@ -44,13 +47,13 @@ final class AppModel {
 
     #if DEBUG
     /// 驗證用啟動參數：`-resetProgress`、`-openEpisode`、`-openStage`、`-round`、`-completeOthers`。
-    /// `-resetProgress` 只清進度，仍停在地圖；其他三個才會跳進某一站。
+    /// `-resetProgress` 清除進度與貼紙簿，仍停在地圖；其他三個才會跳進某一站。
     /// `-openStage merge_cars` 直接開二階，`-round` 是該階的題號（0 起算）。
     /// `-completeOthers` 把要打開的那一階以外都標成完成，用來準備「差最後一步就全部玩完」。
     /// 驗證 skill 用 `-openEpisode` 這個字串辨識 Debug build，改名要兩邊一起改。
     private func openFromLaunchArguments() {
         let arguments = ProcessInfo.processInfo.arguments
-        if arguments.contains("-resetProgress") { progress.reset() }
+        if arguments.contains("-resetProgress") { resetLocalDataForDebug() }
         func value(_ name: String) -> String? {
             arguments.firstIndex(of: name).flatMap { arguments.indices.contains($0 + 1) ? arguments[$0 + 1] : nil }
         }
@@ -68,6 +71,12 @@ final class AppModel {
         } else if arguments.contains("-openEpisode") || arguments.contains("-round") {
             startFindCar(episodeID: episodeID, startRound: round)
         }
+    }
+
+    /// 測試用：同時清掉進度與貼紙簿。
+    func resetLocalDataForDebug() {
+        progress.reset()
+        stickers.reset()
     }
 
     private func completeStages(except openID: String) {

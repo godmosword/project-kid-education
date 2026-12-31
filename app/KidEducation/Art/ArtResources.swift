@@ -22,7 +22,9 @@ enum ArtResources {
     }
 
     /// 不在內容 JSON 裡、執行期才會用到的圖（吉祥物「點點」與紙雕小動物）。
+    /// 貼紙圖只登錄在 `SummonCatalog.available`，不要加進 `Content.migrated` 或 `Content.pending`。
     static let runtime: Set<String> = Set(["char_diandian", "char_diandian_cheer"] + cardAnimals + mergeRunners + cheerAnimals)
+        .union(SummonCatalog.available)
 
     /// 找注音的卡片動物，由第一張卡到第三張卡。
     /// 「狐」是ㄏ開頭、「貓」是ㄇ開頭，所以ㄏ一定在第一張；三張卡時ㄇ在第三張。順序不要改。

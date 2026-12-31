@@ -58,3 +58,5 @@ pipeline/.venv/bin/python pipeline/validate_content.py --fixtures
 | R-EP-MERGE | 二階車的種類不對（左聲母、右韻母），或干擾車數量不對、和正解相同（第 1 題 0 台，之後每題 1 台） |
 | R-EP-ORDER | 第 2 站起，合體用到了還沒教過的注音 |
 | R-EP-IMAGE | 圖 key 不是 `car_*` 或 `prop_*` |
+| R-EP-SUMMON | 合體例詞的 id 不能推導成貼紙名，或跨站的詞與貼紙不是一一對應 |
+| R-EP-SUMMON-ASSET | 已登錄的貼紙與 Asset Catalog 內的 `sticker_*` 圖不一致 |

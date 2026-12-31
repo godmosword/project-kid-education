@@ -50,6 +50,14 @@ final class MergeStore {
     var progressID: String { "\(episode.episodeID).\(stageID)" }
     var syllable: EpisodeSyllable? { episode.syllable(id: round.syllable) }
     var word: EpisodeWord? { round.word.flatMap { episode.word(id: $0) } }
+    /// PR 1 先提供對照；PR 2 才會顯示演出並收集。
+    var summonEntry: SummonEntry? {
+        SummonCatalog.entry(for: round, in: episode)
+    }
+
+    var summonStickerID: String? {
+        SummonCatalog.availableSticker(for: round, in: episode)
+    }
     var promptText: String { GuideLine.mergeIntro.text }
     /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞。
     var resultLabel: String {

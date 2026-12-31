@@ -5,9 +5,11 @@
 
 from __future__ import annotations
 
+import json
 import re
 import unicodedata
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Any, Iterator
 
 EXPECTED_SYMBOLS = (
@@ -38,6 +40,9 @@ PROSE_KEYS = frozenset({
 })
 ZHUYIN_GLYPHS = frozenset(EXPECTED_SYMBOLS)
 IMAGE_KEY = re.compile(r"^(car|prop)_[a-z0-9_]+$")
+SUMMON_WORD_ID = re.compile(r"w_[a-z0-9]+(?:_[a-z0-9]+)*")
+SUMMON_AVAILABLE_LINE = re.compile(r"^\s*static let available: Set<String> = \[(.*)\]\s*$")
+SUMMON_AVAILABLE_ITEMS = re.compile(r'^\s*(?:"[^"]+"(?:\s*,\s*"[^"]+")*)?\s*$')
 
 
 @dataclass(frozen=True)
@@ -440,6 +445,168 @@ def _check_merge_cars(doc: dict, catalog: dict | None) -> list[Issue]:
             issues.append(Issue("R-EP-MERGE", f"{path}.final_car", "右邊的車必須是介音、韻母或結合韻"))
         elif syllable is not None and [initial, *compounds.get(final, [final])] != (syllable.get("parts") or []):
             issues.append(Issue("R-EP-SPELL", path, "兩台車合起來和音節不一致"))
+    return issues
+
+
+def sticker_id_for_word(word_id: str) -> str | None:
+    if not isinstance(word_id, str) or not SUMMON_WORD_ID.fullmatch(word_id):
+        return None
+    return "sticker_" + word_id[2:]
+
+
+def check_summon_words(episodes: list[dict]) -> dict[int, list[Issue]]:
+    """合體例詞必須能推導成貼紙，且跨站的詞與貼紙一一對應。"""
+    issues: dict[int, list[Issue]] = {}
+    first_by_id: dict[str, tuple[str, object, object]] = {}
+    first_text: dict[object, str] = {}
+
+    for index, doc in enumerate(episodes):
+        if not isinstance(doc, dict):
+            continue
+        episode_id = doc.get("episode_id") if isinstance(doc.get("episode_id"), str) else ""
+        words = doc.get("words") if isinstance(doc.get("words"), list) else []
+        word_index: dict[str, int] = {}
+        word_map: dict[str, dict] = {}
+        for word_i, word in enumerate(words):
+            if isinstance(word, dict) and isinstance(word.get("id"), str) and word["id"] not in word_map:
+                word_index[word["id"]] = word_i
+                word_map[word["id"]] = word
+        stages = doc.get("stages") if isinstance(doc.get("stages"), dict) else {}
+        merge = stages.get("merge_cars") if isinstance(stages.get("merge_cars"), dict) else {}
+        rounds = merge.get("rounds") if isinstance(merge.get("rounds"), list) else []
+        seen_in_episode: set[str] = set()
+        for round_ in rounds:
+            if not isinstance(round_, dict) or "word" not in round_:
+                continue
+            word_id = round_.get("word")
+            if not isinstance(word_id, str) or word_id in seen_in_episode:
+                continue
+            word = word_map.get(word_id)
+            if word is None:
+                continue
+            seen_in_episode.add(word_id)
+            word_i = word_index[word_id]
+            if not SUMMON_WORD_ID.fullmatch(word_id):
+                issues.setdefault(index, []).append(
+                    Issue("R-EP-SUMMON", f"$.words[{word_i}].id", f"詞 id 不能推導成貼紙名：{word_id}")
+                )
+            text, zhuyin = word.get("text"), word.get("zhuyin")
+            previous = first_by_id.get(word_id)
+            if previous is None:
+                first_by_id[word_id] = (episode_id, text, zhuyin)
+            elif text != previous[1] or zhuyin != previous[2]:
+                issues.setdefault(index, []).append(
+                    Issue(
+                        "R-EP-SUMMON",
+                        f"$.words[{word_i}]",
+                        f"詞 {word_id} 的文字或注音和先前的 {previous[0]} 不同",
+                    )
+                )
+            if text in first_text and first_text[text] != word_id:
+                issues.setdefault(index, []).append(
+                    Issue("R-EP-SUMMON", f"$.words[{word_i}]", f"同一個詞對到不同詞 id：{text}")
+                )
+            elif text not in first_text:
+                first_text[text] = word_id
+    return issues
+
+
+def _merge_sticker_ids(episodes: list[dict]) -> set[str]:
+    stickers: set[str] = set()
+    for doc in episodes:
+        if not isinstance(doc, dict):
+            continue
+        words = {
+            word.get("id"): word
+            for word in (doc.get("words") if isinstance(doc.get("words"), list) else [])
+            if isinstance(word, dict) and isinstance(word.get("id"), str)
+        }
+        stages = doc.get("stages") if isinstance(doc.get("stages"), dict) else {}
+        merge = stages.get("merge_cars") if isinstance(stages.get("merge_cars"), dict) else {}
+        rounds = merge.get("rounds") if isinstance(merge.get("rounds"), list) else []
+        for round_ in rounds:
+            if not isinstance(round_, dict):
+                continue
+            word_id = round_.get("word")
+            if not isinstance(word_id, str) or word_id not in words:
+                continue
+            sticker_id = sticker_id_for_word(word_id)
+            if sticker_id is not None:
+                stickers.add(sticker_id)
+    return stickers
+
+
+def _parse_available_line(swift_catalog: Path) -> tuple[list[str] | None, list[Issue]]:
+    try:
+        text = swift_catalog.read_text(encoding="utf-8")
+    except OSError as error:
+        return None, [Issue("R-EP-SUMMON-ASSET", str(swift_catalog), f"讀不到 SummonCatalog：{error}")]
+    matches = [SUMMON_AVAILABLE_LINE.match(line) for line in text.splitlines()]
+    found = [match for match in matches if match is not None]
+    if len(found) != 1:
+        return None, [Issue("R-EP-SUMMON-ASSET", str(swift_catalog), "找不到單行的 available 清單")]
+    inner = found[0].group(1)
+    if not SUMMON_AVAILABLE_ITEMS.fullmatch(inner):
+        return None, [Issue("R-EP-SUMMON-ASSET", str(swift_catalog), "available 清單必須是逗號分隔的雙引號字串")]
+    ids = re.findall(r'"([^"]+)"', inner)
+    return ids, []
+
+
+def check_summon_assets(episodes: list[dict], asset_dir: Path, swift_catalog: Path) -> list[Issue]:
+    """正式內容的貼紙登錄必須和 Asset Catalog 的 sticker_* 圖一致。"""
+    issues: list[Issue] = []
+    available, parse_issues = _parse_available_line(swift_catalog)
+    issues += parse_issues
+    known = _merge_sticker_ids(episodes)
+    registered: list[str] = available or []
+    if available is not None:
+        seen: set[str] = set()
+        for sticker_id in registered:
+            if sticker_id in seen:
+                issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"available 重複登錄：{sticker_id}"))
+            seen.add(sticker_id)
+            if sticker_id not in known:
+                issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"available 的 id 不對應任何合體詞：{sticker_id}"))
+
+    imagesets = {
+        path.name[: -len(".imageset")]
+        for path in asset_dir.rglob("sticker_*.imageset")
+        if path.is_dir()
+    } if asset_dir.exists() else set()
+    registered_set = set(registered)
+    if available is not None:
+        missing = sorted(registered_set - imagesets)
+        extra = sorted(imagesets - registered_set)
+        for sticker_id in missing:
+            issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"已登錄但缺少圖：{sticker_id}"))
+        for sticker_id in extra:
+            issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"有未登錄的貼紙圖：{sticker_id}"))
+
+        for sticker_id in registered:
+            imageset = next((path for path in asset_dir.rglob(f"{sticker_id}.imageset") if path.is_dir()), None)
+            if imageset is None:
+                continue
+            contents = imageset / "Contents.json"
+            if not contents.is_file():
+                issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"{sticker_id} 缺少 Contents.json"))
+                continue
+            try:
+                payload = json.loads(contents.read_text(encoding="utf-8"))
+            except (OSError, json.JSONDecodeError) as error:
+                issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"{sticker_id} 的 Contents.json 無法讀取：{error}"))
+                continue
+            images = payload.get("images") if isinstance(payload, dict) else None
+            filenames = [
+                image.get("filename")
+                for image in (images if isinstance(images, list) else [])
+                if isinstance(image, dict) and isinstance(image.get("filename"), str) and image.get("filename")
+            ]
+            if not filenames:
+                issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"{sticker_id} 的 Contents.json 沒有圖檔"))
+                continue
+            for filename in filenames:
+                if not (imageset / filename).is_file():
+                    issues.append(Issue("R-EP-SUMMON-ASSET", sticker_id, f"{sticker_id} 缺少圖檔：{filename}"))
     return issues
 
 
