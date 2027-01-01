@@ -13,11 +13,12 @@ final class SystemTTSProvider: NSObject, PronunciationProvider, AVSpeechSynthesi
     private let synthesizer = AVSpeechSynthesizer()
     private var pending: [ObjectIdentifier: Pending] = [:]
     private var generation = 0
-    let hasChineseVoice: Bool
+    private let voice: ChineseVoice
+    var hasChineseVoice: Bool { voice.isInstalled }
 
-    init(speech: ZhuyinSpeechText) {
+    init(speech: ZhuyinSpeechText, voice: ChineseVoice? = nil) {
         self.speech = speech
-        hasChineseVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language == "zh-TW" }
+        self.voice = voice ?? ChineseVoice()
         super.init()
         synthesizer.delegate = self
         try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio)
@@ -26,6 +27,7 @@ final class SystemTTSProvider: NSObject, PronunciationProvider, AVSpeechSynthesi
 
     func play(_ item: PronunciationItem) async {
         stop()
+        voice.refreshIfMissing()
         guard canPlay(item), let text = speech.text(for: item) else { return }
         let mine = generation
         let utterance = AVSpeechUtterance(string: text)

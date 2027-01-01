@@ -30,14 +30,16 @@ final class AppModel {
         self.progress = progress
         self.stickers = stickers
         // 旁白和發音用同一種來源，才不會一半真人、一半系統語音。
-        narrator = speaker ?? Narrator(files: PronunciationSettings.provider == .bundledAudio ? BundledAudioFiles() : nil)
+        let voice = ChineseVoice()
+        narrator = speaker ?? Narrator(files: PronunciationSettings.provider == .bundledAudio ? BundledAudioFiles() : nil,
+                                       voice: voice)
         do {
             let loaded = try ContentLoader.bundledCatalog()
             catalog = loaded
             let loadedEpisodes = try ContentLoader.bundledEpisodes(catalog: loaded)
             episodes = loadedEpisodes
             pronunciation = injected ?? PronunciationFactory.make(catalog: loaded, words: loadedEpisodes.wordSpeech,
-                                                                     syllables: loadedEpisodes.syllableSpeech)
+                                                                     syllables: loadedEpisodes.syllableSpeech, voice: voice)
             if loadedEpisodes.index.episodes.isEmpty { loadError = "找不到可以玩的站" }
         } catch {
             loadError = "\(error)"

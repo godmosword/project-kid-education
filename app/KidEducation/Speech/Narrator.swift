@@ -31,14 +31,15 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
     private var generation = 0
     private var progress: ((SpeechProgress) -> Void)?
     /// 裝置沒有中文語音時只顯示文字，不叫系統下載語音。
-    let hasChineseVoice: Bool
+    private var hasChineseVoice: Bool { voice.isInstalled }
+    private let voice: ChineseVoice
     private let files: BundledAudioFiles?
     private let player = AudioFilePlayer()
 
     /// `files` 是 nil 時一律用系統語音。
-    init(files: BundledAudioFiles? = nil) {
+    init(files: BundledAudioFiles? = nil, voice: ChineseVoice? = nil) {
         self.files = files
-        hasChineseVoice = AVSpeechSynthesisVoice.speechVoices().contains { $0.language == "zh-TW" }
+        self.voice = voice ?? ChineseVoice()
         super.init()
         synthesizer.delegate = self
         // 只播放：靜音開關開著也聽得到；不會要求麥克風
@@ -48,6 +49,7 @@ final class Narrator: NSObject, LineSpeaker, AVSpeechSynthesizerDelegate {
 
     func speak(_ lines: [SpeechLine], userInitiated: Bool, progress: @escaping (SpeechProgress) -> Void) async {
         stop()
+        voice.refreshIfMissing()
         let mine = generation
         // VoiceOver 開著時，自動旁白改請 VoiceOver 念（避免兩個聲音搶話）；孩子自己按的仍用系統語音念
         let voiceOver = UIAccessibility.isVoiceOverRunning
