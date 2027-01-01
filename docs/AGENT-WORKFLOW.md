@@ -34,6 +34,10 @@ L0／L1 是 AGENTS.md「先計畫再動手」的例外：可直接做，但做�
 - Reduce Motion、Dynamic Type、VoiceOver
 - 觸控目標大小、字級、間距（孩子的手指與閱讀能力）
 
+設計審分兩輪：先只看畫面作答，再拿規格核對。做法照 [KID-DESIGN-REVIEW.md](KID-DESIGN-REVIEW.md)。
+
+改到提示、角色、選取樣式或卡片順序，但不在上面清單時，也要照同一份手冊做一次盲審（Michael 2027-01-01 核准）。一般文案和顏色微調由作者自查即可。
+
 ## `/agent-plan`：只規劃，不實作、不 commit
 
 - **使用時機**：L2／L3，或 Michael 明確要求 Plan。L0／L1 不建 Plan。
@@ -52,7 +56,7 @@ L0／L1 是 AGENTS.md「先計畫再動手」的例外：可直接做，但做�
   - L3：Claude Code 實作，並做三審。
 - **同一檔案**：不能讓多個 agent 同時修改；顧問一律 readonly，不得改檔。
 - **子任務 prompt**：必須包含 Goal、Context paths、Constraints、Do NOT、Verification、Deliverable。
-- **審查 UI 改動**：審查 prompt 要附證據連結（evidence repo 的 raw 連結）和對應的功能檔、`design-map.md`，請審查者對照設計稿列出不一致。
+- **審查 UI 改動**：審查 prompt 要附證據連結（evidence repo 的 raw 連結）和對應的功能檔、`design-map.md`，請審查者對照設計稿列出不一致，並依 [KID-DESIGN-REVIEW.md](KID-DESIGN-REVIEW.md) 回報。盲審第一輪例外：只給畫面和任務，答完才附上這些資料。
 - **驗證**：挑最小集合。
   - 只改文件或規則：確認連結與路徑正確。
   - 改到 `app/`：`cd app && xcodegen generate`，再 `xcodebuild -project KidEducation.xcodeproj -scheme KidEducation -destination 'generic/platform=iOS Simulator' build`。

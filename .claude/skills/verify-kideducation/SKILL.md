@@ -70,7 +70,7 @@ $C drive --flow find-car-wrong-then-right              # 只跑、不截圖：�
 - 語音：模擬器可能沒有 zh-TW 語音，這時字會一次全部顯示（CRITICAL-9 的路徑）；影片沒有聲音。截圖與影片**證明不了語音**，只能證明畫面。
 - 旁白時間不固定：等畫面出現最終狀態，不要只睡固定秒數就宣稱完成。
 - **Xcode 27 的限制（2026-09 實測）**：
-  - UI 測試執行期間**不能用 `simctl` 錄影**，否則 `xcodebuild` 會一直卡在收尾（"waiting for test log to finish recording"）。所以真實點擊的證據用「測試裡的截圖接成縮時影片」（見 Evidence）。
+  - UI 測試執行期間**不能用 `simctl` 錄影**，否則 `xcodebuild` 會一直卡在收尾（"waiting for test log to finish recording"）。所以真實點擊的證據用「測試裡的截圖接成縮時影片」（見 Evidence）。後來查到卡住和收尾的診斷有關，已經關掉；GitHub 的 `playthrough` 就是邊測邊錄。Mac 上還沒重測，`record --flow` 仍不錄影。
   - 即使不錄影，`xcodebuild` 偶爾也會在測試結束後卡住（常見於重開模擬器、重新 build 後的第一次）。CLI 以測試自己寫的 `done`／`failed` 判斷通過；旗標出現 30 秒後還沒結束，就停掉 `xcodebuild` 並重開專用模擬器（輸出 `"xcodebuild_hung": true`）。卡住後不重開，之後每次都會卡。
 - Mac 閒置睡著時模擬器會停住，測試會慢到逾時：CLI 用 `caffeinate -i` 包住 UI 測試；手動跑 `xcodebuild test` 時也要這樣做。
 - 一般跑 App 的單元測試時略過 UI 測試：`xcodebuild … test -skip-testing:KidEducationUITests`。
@@ -112,6 +112,12 @@ $C record stop --run $RUN --name map-launch      # ≤20 秒、h264；另產 GIF
 - 改到的畫面要對照 `references/design-map.md` 的設計稿，列出新的差異。
 - 每個證據都寫明 feature id 和進入點（`run new --feature --entry`）。
 - 回歸掃描：依 `references/features/README.md` 由上而下走。
+
+**設計審查（孩子看不看得懂）：** 規則在 [`docs/KID-DESIGN-REVIEW.md`](../../../docs/KID-DESIGN-REVIEW.md)。
+
+- 錄之前：寫一行「誰、想做什麼、從哪裡進、看到什麼算完成」。
+- 錄之後：照手冊決定要自查還是盲審，把結果填進 PR。盲審的圖從 MP4 逐格挑沒有橘框的；`evidence frames` 常抽到有橘框的格，只用來檢查隱私。
+- 每日維護不做設計審查。
 
 **發布到證據 repo（PR 用）：**
 
