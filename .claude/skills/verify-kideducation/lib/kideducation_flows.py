@@ -24,6 +24,7 @@ FLOWS = {
     "find-car-play-again": "FlowFindCarPlayAgain",
     "merge-cars-from-find-car": "FlowMergeCarsFromFindCar",
     "merge-cars-wrong-then-right": "FlowMergeCarsWrongThenRight",
+    "merge-cars-no-voice": "FlowMergeCarsNoVoice",
     "merge-cars-complete-hold-exit": "FlowMergeCarsCompleteHoldExit",
     "merge-cars-next": "FlowMergeCarsNext",
     "merge-summon": "FlowMergeSummon",

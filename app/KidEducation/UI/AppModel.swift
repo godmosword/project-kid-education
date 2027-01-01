@@ -30,7 +30,7 @@ final class AppModel {
         self.progress = progress
         self.stickers = stickers
         // 旁白和發音用同一種來源，才不會一半真人、一半系統語音。
-        let voice = ChineseVoice()
+        let voice = ChineseVoice(lookup: Self.voiceLookup)
         narrator = speaker ?? Narrator(files: PronunciationSettings.provider == .bundledAudio ? BundledAudioFiles() : nil,
                                        voice: voice)
         do {
@@ -47,6 +47,14 @@ final class AppModel {
         #if DEBUG
         openFromLaunchArguments()
         #endif
+    }
+
+    /// 驗證用：`-noChineseVoice` 當成手機沒有中文語音，只在 Debug 生效。
+    private static var voiceLookup: @MainActor () -> Bool {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains("-noChineseVoice") { return { false } }
+        #endif
+        return ChineseVoice.systemLookup
     }
 
     #if DEBUG

@@ -11,9 +11,10 @@ enum Flow {
     /// `stage` 對應 `-openStage`（例如 `merge_cars`），`round` 就是該階的題號。
     /// `completeOthers` 對應 `-completeOthers`：其他玩法都先標成完成。
     /// `collectStickers` 對應 `-collectStickers`：先把指定貼紙放進收納列。
+    /// `noChineseVoice` 對應 `-noChineseVoice`：當成手機沒有中文語音。
     /// `resetProgress` 為 false 時不重設，用來證明關掉 App 再開，擺放還在。
     static func launch(episode: String? = nil, stage: String? = nil, round: Int? = nil,
-                       completeOthers: Bool = false, reduceMotion: Bool = false,
+                       completeOthers: Bool = false, reduceMotion: Bool = false, noChineseVoice: Bool = false,
                        collectStickers: [String] = [], resetProgress: Bool = true) -> XCUIApplication {
         let app = XCUIApplication()
         var arguments: [String] = []
@@ -23,6 +24,7 @@ enum Flow {
         if let round { arguments += ["-round", "\(round)"] }
         if completeOthers { arguments.append("-completeOthers") }
         if reduceMotion { arguments.append("-reduceMotion") }
+        if noChineseVoice { arguments.append("-noChineseVoice") }
         if !collectStickers.isEmpty {
             arguments += ["-collectStickers", collectStickers.joined(separator: ",")]
         }

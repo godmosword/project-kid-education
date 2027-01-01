@@ -48,7 +48,7 @@
 >
 > On launch, a map shows ten stations, all available from the start; scroll down to see them all. Each sign shows the Zhuyin symbols taught there, and the first unfinished station is marked "玩這站" (Play this one). Tap a station to play its first unfinished activity. (1) "Listen and find": the app says a Zhuyin sound and the child taps the matching card; there are four questions. (2) "Merge" (玩合體): the child taps the initial card on the left, then the final card on the right, to blend them into a syllable; there are four questions. A wrong tap only invites another try. After each activity a celebration page offers the next step ("玩合體", "下一站", or "回地圖") or a replay. To leave an activity, press and hold the X button in the top-left corner for 1.5 seconds; a short tap shows a gentle reminder so young children do not exit by accident.
 >
-> If the device has no Chinese (Taiwan) voice installed, the find activity shows the target symbol in writing and asks an adult to install the voice.
+> If the device has no Chinese (Taiwan) voice installed, the find activity shows the target symbol in writing, the merge activity writes which two symbols to combine, and both ask an adult to install the voice.
 >
 > Learning progress (activity IDs, stars, completion, play counts, and last-played time only—no names, ages, or personal data) is saved locally on the device via `UserDefaults` (`CA92.1`) and removed if the app is deleted. The app is iPhone portrait only (running in iPhone compatibility mode on iPad), makes zero network requests, does not access the microphone or speech recognition, collects no data, and contains no ads, analytics, third-party SDKs, external links, or in-app purchases.
 >

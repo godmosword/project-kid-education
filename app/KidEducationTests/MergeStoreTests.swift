@@ -107,6 +107,47 @@ struct MergeStoreTests {
         #expect(store.isMerged)
     }
 
+    @Test("沒有中文語音時寫出題目，點錯寫出要找的注音；有語音就換回來")
+    func writesQuestionWithoutVoice() async throws {
+        let voice = MockPronunciationProvider()
+        voice.available = false
+        let store = try makeStore(startRound: 1, pronunciation: voice)
+        store.start()
+        try await settle(store)
+        #expect(store.needsVoice)
+        #expect(store.promptText == "把ㄔ和ㄜ合起來")
+        #expect(store.spokenPrompt == "把吃和鵝合起來")
+        store.selectInitial()
+        store.selectFinal(try #require(store.round.distractors.first))
+        #expect(store.feedback == "再試一次，找ㄜ")
+        #expect(store.spokenFeedback == "再試一次，找鵝")
+        try await settle(store)
+        // 答錯後才裝好語音：寫出來的答案不能留著。
+        voice.available = true
+        #expect(!store.needsVoice)
+        #expect(store.feedback == "再試一次")
+        #expect(store.promptText == GuideLine.mergeIntro.text)
+    }
+
+    @Test("每一站都寫得出合體題目")
+    func everyRoundHasWrittenQuestion() throws {
+        let voice = MockPronunciationProvider()
+        voice.available = false
+        let episodes = try RepoContent.episodes()
+        let catalog = try RepoContent.catalog()
+        for id in episodes.index.episodes {
+            let episode = try #require(episodes.episode(id: id))
+            for index in try #require(episode.mergeCars).rounds.indices {
+                let store = try #require(MergeStore(episode: episode, catalog: catalog, pronunciation: voice,
+                                                    speaker: ImmediateSpeaker(), startRound: index))
+                let initial = store.glyph(of: store.round.initialCar), final = store.glyph(of: store.round.finalCar)
+                #expect(!initial.isEmpty && !final.isEmpty)
+                #expect(store.promptText == "把\(initial)和\(final)合起來")
+                #expect(initial + final == store.syllable?.zhuyin)
+            }
+        }
+    }
+
     @Test("語音還在唸時可以選聲母車，韻母車先鎖住")
     func finalsLockedWhilePlaying() async throws {
         let store = try makeStore(startRound: 1, pronunciation: HeldPronunciation())

@@ -61,7 +61,11 @@ struct MergeCarsView: View {
         case .play:
             VStack(spacing: 12) {
                 heading
-                if !typeSize.isAccessibilitySize { listenButton }
+                if store.needsVoice, !store.isMerged {
+                    InstallVoiceHint().accessibilitySortPriority(4)
+                }
+                // 沒有語音時大喇叭按了沒聲音，位置讓給提示，小螢幕才放得下兩張卡；頂列仍可按。
+                if !typeSize.isAccessibilitySize, !store.needsVoice { listenButton }
                 if store.isMerged { result } else { cars }
             }
             .accessibilityElement(children: .contain)
@@ -84,6 +88,7 @@ struct MergeCarsView: View {
                 headingText(store.promptText).hidden().accessibilityHidden(true)
             }
             headingText(store.feedback ?? store.promptText)
+                .accessibilityLabel(store.spokenFeedback ?? store.spokenPrompt)
                 .accessibilityAddTraits(.isHeader)
                 .accessibilityIdentifier(store.feedback == nil ? "merge.prompt" : "feedback")
                 .accessibilityFocused($focus, equals: .prompt)

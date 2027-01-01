@@ -6,6 +6,7 @@
 
 - `from-find-car`：一階第 1 題點卡片之前，或一階完成頁，按「玩合體」進入。不必先玩完一階。
 - `wrong-then-right`：先點韻母車顯示「先點左邊這張」，不扣星；選了聲母車後點干擾車顯示「再試一次」並重唸，聲母車維持已選；點對就合體。
+- `no-voice`：手機沒有中文（台灣）語音時，題目寫「把ㄅ和ㄚ合起來」，點錯寫「再試一次，找ㄚ」，並請大人安裝語音。
 - `complete-hold-exit`：完成頁依點到干擾車的次數給星星，寫入 `ep_06.merge_cars`。長按 X 回地圖，「再玩合體」從第 1 題重來。
 - `next`：完成頁主按鈕是「下一站」，最後一站是「回地圖」。語音會說按上面橘色的按鈕，見 [progress](./progress.md)。
 
@@ -19,6 +20,7 @@
 
 - `record --flow merge-cars-from-find-car`：冷啟動、點第 1 站、按「玩合體」、合起第一題。
 - `record --flow merge-cars-wrong-then-right`：從第 2 題開始，順序點反、點干擾車、再點對。
+- `record --flow merge-cars-no-voice`：用 `-noChineseVoice` 準備，從地圖進合體，看第 1、2 題的文字題目、點錯、再點對。375×667 的一般字級和 ax2 都要看：兩張韻母卡不用捲動。
 - `record --flow merge-cars-complete-hold-exit`：打完 4 題、完成頁長按離開回地圖。
 - `record --flow merge-cars-next`：打完第 1 站最後一題，按「下一站」進入第 2 站。
 - `record --flow merge-summon`：合起第 1 題後看到召喚貼紙，再按「下一個」。細節見 [summon](./summon.md)。
@@ -34,6 +36,7 @@
 - 選卡是坐著的動物加注音：聲母一定是狐狸，正解和干擾一樣是小熊，圖不會透露答案。動物 VoiceOver 不唸。
 - 「輪到我」是虛線粗框加手指，「已選」是實線粗框加箭頭；點錯或順序點反時該台車會左右輕晃一次（減少動態效果時不動）。
 - 輔助使用字級下題目區的大喇叭（`listen.play`）不顯示，只剩頂列的「再念一次」（`unit.replay`）；車卡也會縮小，見 [system-states](./system-states.md)。
+- 沒有中文語音時，大喇叭（`listen.play`）不顯示，位置給 `voice.hint`；合體後提示收起來。裝好語音切回 App，文字題目和寫出來的答案會換回聽音的版本。模擬器可能沒有這個語音，看到這個畫面不是錯誤。
 - 車卡的虛線框只代表「輪到我」，不是裝飾縫線。大喇叭播放中有一圈深色粗框。
 - 完成頁是狐狸、小熊、貓頭鷹歡呼，下面是最後一題的聲母和韻母。
 - `-openStage merge_cars` 只能準備前置狀態，不能證明入口。

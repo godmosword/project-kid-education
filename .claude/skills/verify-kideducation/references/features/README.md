@@ -30,14 +30,15 @@
 | `merge.classroom` | 二階畫面最外層容器 | 二階遊戲中與二階完成頁 |
 | `findcar.home` | 找注音畫面容器 | 一階作答中 |
 | `findcar.prompt` | 題目文字「聽一聽，找注音」（沒有中文語音時是「找出ㄅ」） | 一階作答中、還沒有回饋時；有回饋時換成 `feedback` |
-| `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
+| `listen.play` | 再聽一次（題目區大喇叭） | 一階作答中；二階作答中也有，但沒有中文語音時或輔助使用字級下不顯示（改用頂列的 `unit.replay`） |
 | `option.<id>` | 注音卡，例如 `option.sym_b` | 一階作答中；語音還在唸時是 disabled，唸完才能點 |
-| `feedback` | 回饋文字（答對了！／再試一次／先點左邊這張／碰！） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
+| `feedback` | 回饋文字（答對了！／再試一次／先點左邊這張／碰！；二階沒有中文語音時，點錯是「再試一次，找ㄜ」） | 作答之後。兩階都是**題目文字本身換成回饋**，所以同一個元素的 identifier 會從 `findcar.prompt`／`merge.prompt` 變成 `feedback` |
 | `unit.replay` | 頂列再念一次 | 遊戲中（兩階共用頂列）；完成頁不出現 |
 | `unit.next` | 下一個／完成 | 該題答對（或合體）後 |
 | `game.toMerge` | 玩合體 | 一階第 1 題點卡片之前（喇叭旁），以及一階完成頁 |
 | `merge.home` | 二階作答區容器 | 二階作答中（合體後仍在） |
-| `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」 | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
+| `merge.prompt` | 二階題目文字「聽一聽，把注音合起來」（沒有中文語音時是「把ㄅ和ㄚ合起來」，無障礙標籤用發音字「把玻和阿合起來」） | 二階作答中、**還沒有回饋時**；有回饋時這個 identifier 會換成 `feedback` |
+| `voice.hint` | 請大人安裝中文（台灣）語音的提示 | 沒有中文語音時：一階作答中、二階合體之前 |
 | `merge.initial.<符號 id>`、`merge.final.<符號 id>` | 左邊的注音、右邊的注音（干擾也用後者） | 二階合體之前 |
 | `merge.result` | 合體後的車＋注音（部分題目另加詞） | 二階該題合體後 |
 | `merge.summon` | 合體成功後冒出的紙雕貼紙 | 第 1–3 站有例詞且圖已入庫的題目合體後 |
@@ -68,6 +69,7 @@
 | [progress](./progress.md) | 完成頁長按離開 → 地圖 → 同一站接到合體 | 可證明：`record --flow find-car-complete-hold-exit` |
 | [merge-cars](./merge-cars.md) | `from-find-car`：冷啟動 → 地圖 → 第 1 站 → 玩合體 → 合起第一題 | 可證明：`record --flow merge-cars-from-find-car` |
 | merge-cars | `wrong-then-right`：順序點反 → 點干擾車 → 點對 | 可證明：`record --flow merge-cars-wrong-then-right` |
+| merge-cars | `no-voice`：沒有中文語音 → 玩合體 → 寫出題目 → 點錯 → 點對 | 可證明：`record --flow merge-cars-no-voice` |
 | merge-cars、progress | `complete-hold-exit`：打完二階、完成頁長按離開 | 可證明：`record --flow merge-cars-complete-hold-exit` |
 | [summon](./summon.md) | `merge-summon`：第 1 站合體成功 → 貼紙冒出 → 下一個 | 可證明：`record --flow merge-summon` |
 | summon | `che-no-summon`：第 1 站ㄔㄜ合體後沒有貼紙 | 可證明：`record --flow merge-summon-che` |
