@@ -55,6 +55,9 @@ final class GameStore {
     /// 作答畫面的「玩合體」只在第 1 題還沒點過車時出現，避免玩到一半誤觸。
     var isUntouched: Bool { phase == .play && roundIndex == 0 && !tapped }
 
+    /// 現在要框起來、加手指的卡。還在唸時卡片不能點，先收起來，唸完才出現（和二階一樣）。
+    var visibleHint: String? { inputLocked ? nil : hintOption }
+
     var canAdvance: Bool { phase == .play && outcome != nil }
 
     var promptText: String {

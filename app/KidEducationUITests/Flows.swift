@@ -24,6 +24,11 @@ final class FlowFindCarWrongThenRight: FlowTestCase {
         Frames.tap(Flow.element(app, "option.sym_h"), until: "看到再試一次") {
             Flow.element(app, "feedback").exists
         }
+        // 手指唸完才出現；多截一格，影片裡才有沒畫橘框的提示畫面。
+        Frames.until("唸完後正解出現手指") {
+            Flow.element(app, "option.sym_b").value as? String == "點這個"
+        }
+        Frames.snap()
         Frames.tap(Flow.element(app, "option.sym_b"), until: "看到下一步") {
             Flow.element(app, "unit.next").exists
         }

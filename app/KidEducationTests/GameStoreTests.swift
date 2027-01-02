@@ -67,10 +67,33 @@ struct GameStoreTests {
             #expect(store.hintOption == "sym_b")
             #expect(store.hintCounts["sym_b"] == count)
             try await waitUntilUnlocked(store)
+            #expect(store.visibleHint == "sym_b")
         }
         #expect(voice.played == Array(repeating: .symbol("sym_b"), count: 3))
         #expect(store.learnedGlyphs == ["ㄅ", "ㄏ", "ㄔ", "ㄉ"])
         #expect(store.spokenName(of: "sym_b") == "玻")
+    }
+
+    @Test("答錯的手指等唸完、卡片可以點才出現；重唸時先收起來")
+    func hintShowsOnlyWhenTappable() async throws {
+        let voice = LoggingPronunciation(VoiceLog())
+        let store = try makeStore(pronunciation: voice)
+        store.start()
+        try await waitUntilUnlocked(store)
+        voice.held = true
+        store.select("sym_h")
+        #expect(store.hintOption == "sym_b")
+        #expect(store.visibleHint == nil)
+        store.pause()
+        #expect(store.visibleHint == "sym_b")
+        store.replay()
+        #expect(store.visibleHint == nil)
+        store.pause()
+        #expect(store.visibleHint == "sym_b")
+        store.select("sym_b")
+        #expect(store.visibleHint == nil)
+        store.pause()
+        #expect(store.visibleHint == nil)
     }
 
     @Test("沒有中文語音時，題目直接寫出要找的注音")
