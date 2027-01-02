@@ -72,7 +72,7 @@ struct FindCarView: View {
     }
 
     private func optionButton(_ id: String) -> some View {
-        let hinting = store.hintOption == id
+        let hinting = store.visibleHint == id
         // 語音還在唸時點了沒有作用，先變淡，孩子才不會以為壞掉；答對後由 `state` 決定濃淡。
         let waiting = store.inputLocked && store.outcome == nil
         // 喇叭只亮在答對的卡：答錯後唸的是正解，亮在點錯的卡上會讓孩子配錯音。
