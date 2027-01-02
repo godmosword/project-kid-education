@@ -245,13 +245,18 @@ struct Wobble: ViewModifier {
             content.keyframeAnimator(initialValue: CGFloat.zero, trigger: count) { view, x in
                 view.offset(x: x)
             } keyframes: { _ in
-                KeyframeTrack {
-                    LinearKeyframe(-8, duration: 0.09)
-                    LinearKeyframe(8, duration: 0.14)
-                    LinearKeyframe(-5, duration: 0.12)
-                    SpringKeyframe(0, duration: 0.2)
-                }
+                Self.track
             }
+        }
+    }
+
+    /// 最後一格用線性，時間到剛好回到 0；彈簧只給 0.2 秒會停在半路，卡片就偏左。
+    nonisolated static var track: KeyframeTrack<CGFloat, CGFloat, some KeyframeTrackContent<CGFloat>> {
+        KeyframeTrack {
+            LinearKeyframe(-8, duration: 0.09)
+            LinearKeyframe(8, duration: 0.14)
+            LinearKeyframe(-5, duration: 0.12)
+            LinearKeyframe(0, duration: 0.12)
         }
     }
 }
