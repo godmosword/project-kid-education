@@ -17,9 +17,11 @@ final class MergeStore {
     private(set) var isMerged = false
     /// 只計點到干擾車的次數；順序點反只提示，不扣星。
     private(set) var wrongAttempts = 0
-    private(set) var feedback: String?
+    private var feedbackKind: Feedback?
     private(set) var isPlaying = false
     private(set) var starsEarned = 0
+    private enum Feedback { case leftFirst, tryAgain, merged }
+
     /// 每張卡輕晃的次數；數字變了畫面就晃一次。
     private(set) var wobbles: [String: Int] = [:]
 
@@ -61,7 +63,33 @@ final class MergeStore {
     var summonStickerID: String? {
         SummonCatalog.availableSticker(for: round, in: episode)
     }
-    var promptText: String { GuideLine.mergeIntro.text }
+    var promptText: String { promptText(naming: glyph(of:)) }
+    /// 給 VoiceOver 唸的題目，注音改用發音字。
+    var spokenPrompt: String { promptText(naming: spokenName(of:)) }
+    /// 依語音狀態即時算：家長裝好語音後，寫出來的答案不會留在畫面上。
+    var feedback: String? { feedbackText(naming: glyph(of:)) }
+    var spokenFeedback: String? { feedbackText(naming: spokenName(of:)) }
+
+    /// 這支手機唸不出題目的音節（沒有中文語音）。題目改用寫的，並請大人安裝語音。
+    var needsVoice: Bool {
+        guard let syllable else { return false }
+        return pronunciation?.canPlay(.syllable(syllable.audioKey)) != true
+    }
+
+    private func promptText(naming name: @MainActor (String) -> String) -> String {
+        needsVoice ? "把\(name(round.initialCar))和\(name(round.finalCar))合起來" : GuideLine.mergeIntro.text
+    }
+
+    private func feedbackText(naming name: @MainActor (String) -> String) -> String? {
+        switch feedbackKind {
+        case nil: nil
+        case .leftFirst: GuideLine.leftFirst.text
+        // 回饋會換掉題目，沒有聲音時要再寫一次要找什麼。
+        case .tryAgain: needsVoice ? "\(GuideLine.tryAgain.text)，找\(name(round.finalCar))" : GuideLine.tryAgain.text
+        case .merged: "碰！"
+        }
+    }
+
     /// 合體結果給 VoiceOver 唸的句子；這題有詞就接著唸詞，有入庫貼紙再唸「變出○○」。
     var resultLabel: String {
         let merged = "合起來，\(syllable?.ttsText ?? "")"
@@ -106,25 +134,25 @@ final class MergeStore {
     func selectInitial() {
         guard phase == .play, !isMerged, !initialSelected else { return }
         initialSelected = true
-        feedback = nil
+        feedbackKind = nil
     }
 
     func selectFinal(_ car: String) {
         guard phase == .play, !isMerged, !finalsLocked, finals.contains(car) else { return }
         guard initialSelected else {
-            feedback = GuideLine.leftFirst.text
+            feedbackKind = .leftFirst
             wobbles[round.initialCar, default: 0] += 1
             perform { [weak self] _ in await self?.speaker.say(.leftFirst) }
             return
         }
         if car == round.finalCar {
             isMerged = true
-            feedback = "碰！"
+            feedbackKind = .merged
             collectSummonIfNeeded()
             playSyllable()
         } else {
             wrongAttempts += 1
-            feedback = GuideLine.tryAgain.text
+            feedbackKind = .tryAgain
             wobbles[car, default: 0] += 1
             perform { [weak self] token in
                 await self?.speaker.say(.tryAgain)
@@ -186,7 +214,7 @@ final class MergeStore {
     private func enterRound() {
         initialSelected = false
         isMerged = false
-        feedback = nil
+        feedbackKind = nil
         wobbles = [:]
         playSyllable()
     }

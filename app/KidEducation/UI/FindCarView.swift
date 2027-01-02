@@ -32,10 +32,7 @@ struct FindCarView: View {
             .accessibilityIdentifier(store.feedback == nil ? "findcar.prompt" : "feedback")
             .accessibilityFocused(focus, equals: .prompt)
         if store.needsVoice {
-            Text("聽不到聲音？請大人在「設定」安裝中文（台灣）語音")
-                .font(PaperCutTheme.font(.body))
-                .foregroundStyle(Theme.ink)
-                .multilineTextAlignment(.center)
+            InstallVoiceHint()
         }
     }
 

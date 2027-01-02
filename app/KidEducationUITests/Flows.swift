@@ -123,9 +123,40 @@ final class FlowMergeCarsWrongThenRight: FlowTestCase {
         Frames.tap(head, until: "聲母車已選") { head.isSelected }
         XCTAssertEqual(head.frame.minY, top, accuracy: 0.5, "選了聲母後卡片移動了")
         Frames.tap(Flow.element(app, "merge.final.sym_a"), until: "看到再試一次") {
-            MergeFlow.feedback(app, is: "再試一次")
+            // 模擬器沒有中文語音時，後面會多寫要找的注音。
+            MergeFlow.feedback(app, is: "再試一次") || MergeFlow.feedback(app, is: "再試一次，找鵝")
         }
         XCTAssertEqual(head.frame.minY, top, accuracy: 0.5, "點錯後卡片移動了")
+        Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "合體") { Flow.element(app, "merge.result").exists }
+        Frames.end()
+    }
+}
+
+/// 手機沒有中文語音：從第 1 站進合體，第 1、2 題都寫出題目；點錯寫出要找的注音，再點對。
+final class FlowMergeCarsNoVoice: FlowTestCase {
+    @MainActor
+    func testFlow() {
+        let app = Flow.launch(noChineseVoice: true)
+        Flow.waitHittable(Flow.element(app, "station.ep_06"))
+        Frames.begin()
+        Flow.openFirstStation(app)
+        Frames.tap(Flow.element(app, "game.toMerge"), until: "第 1 題寫出題目") {
+            MergeFlow.prompt(app, is: "把玻和阿合起來")
+        }
+        XCTAssertTrue(Flow.element(app, "voice.hint").exists, "要請大人安裝語音")
+        XCTAssertFalse(Flow.element(app, "listen.play").exists, "沒有語音時不顯示大喇叭")
+        MergeFlow.merge(app, initial: "sym_b", final: "sym_a")
+        XCTAssertFalse(Flow.element(app, "voice.hint").exists, "合體後不顯示提示")
+        Frames.tap(Flow.element(app, "unit.next"), until: "第 2 題寫出題目") {
+            MergeFlow.prompt(app, is: "把吃和鵝合起來")
+        }
+        let head = Flow.element(app, "merge.initial.sym_ch")
+        Frames.tap(head, until: "聲母車已選") { head.isSelected }
+        // 兩張韻母卡都要不用捲動就點得到。
+        XCTAssertTrue(Flow.hittable(Flow.element(app, "merge.final.sym_e")))
+        Frames.tap(Flow.element(app, "merge.final.sym_a"), until: "點錯寫出要找的注音") {
+            MergeFlow.feedback(app, is: "再試一次，找鵝")
+        }
         Frames.tap(Flow.element(app, "merge.final.sym_e"), until: "合體") { Flow.element(app, "merge.result").exists }
         Frames.end()
     }
@@ -258,6 +289,12 @@ private enum MergeFlow {
     /// 還沒有回饋時元素不存在，直接讀 label 會讓測試失敗。
     static func feedback(_ app: XCUIApplication, is text: String) -> Bool {
         let element = Flow.element(app, "feedback")
+        return element.exists && element.label == text
+    }
+
+    /// 無障礙標籤用發音字，不是注音字形。
+    static func prompt(_ app: XCUIApplication, is text: String) -> Bool {
+        let element = Flow.element(app, "merge.prompt")
         return element.exists && element.label == text
     }
 
