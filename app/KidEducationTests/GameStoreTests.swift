@@ -67,6 +67,7 @@ struct GameStoreTests {
             #expect(store.hintOption == "sym_b")
             #expect(store.hintCounts["sym_b"] == count)
             try await waitUntilUnlocked(store)
+            #expect(store.visibleHint == "sym_b")
         }
         #expect(voice.played == Array(repeating: .symbol("sym_b"), count: 3))
         #expect(store.learnedGlyphs == ["ㄅ", "ㄏ", "ㄔ", "ㄉ"])
